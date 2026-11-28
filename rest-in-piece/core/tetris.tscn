@@ -110,6 +110,7 @@ tile_set = SubResource("TileSet_wvnxi")
 
 [node name="SoundFX" type="AudioStreamPlayer2D" parent="." unique_id=1562634289]
 volume_db = -10.0
+bus = &"Efeitos"
 
 [node name="Musica" type="AudioStreamPlayer" parent="." unique_id=125907588]
 stream = ExtResource("52_kknpv")

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://ui/scenes/tela_controles.gd" id="1_controles"]
 [ext_resource type="Theme" path="res://ui/themes/rest_in_piece.tres" id="2_tema"]
 [ext_resource type="Script" path="res://ui/animacao_botao.gd" id="3_animacao"]
+[ext_resource type="Script" path="res://ui/teclado_interativo.gd" id="4_teclado"]
 
 [node name="TelaControles" type="Control"]
 visible = false
@@ -35,18 +36,33 @@ theme_type_variation = &"Modal"
 
 [node name="Conteudo" type="VBoxContainer" parent="Painel"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 10
 
 [node name="Titulo" type="Label" parent="Painel/Conteudo"]
 layout_mode = 2
 theme_type_variation = &"ResultadoPixel"
-theme_override_font_sizes/font_size = 40
-text = "CONTROLES"
+theme_override_font_sizes/font_size = 36
+text = "EDITAR CONTROLES"
 
 [node name="Subtitulo" type="Label" parent="Painel/Conteudo"]
 layout_mode = 2
 theme_type_variation = &"SecundarioPixel"
-text = "TECLADO E MOUSE"
+text = "Clique nas teclas para personalizar os comandos."
+
+[node name="TecladoInterativo" type="Control" parent="Painel/Conteudo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 270)
+layout_mode = 2
+script = ExtResource("4_teclado")
+
+[node name="Mensagem" type="Label" parent="Painel/Conteudo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"Secundario"
+theme_override_font_sizes/font_size = 18
+text = "Clique numa tecla da lista para trocar. Use uma tecla física ou o teclado desenhado."
+autowrap_mode = 3
 
 [node name="Cabecalho" type="HBoxContainer" parent="Painel/Conteudo"]
 layout_mode = 2
@@ -76,7 +92,7 @@ horizontal_scroll_mode = 0
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
 [node name="Rodape" type="HBoxContainer" parent="Painel/Conteudo"]
 layout_mode = 2
@@ -86,11 +102,19 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"Secundario"
 theme_override_font_sizes/font_size = 18
-text = "Esc para voltar"
+text = "Esc: voltar • Botão direito: remover alternativa"
+
+[node name="RestaurarControles" type="Button" parent="Painel/Conteudo/Rodape"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "RESTAURAR TECLAS"
+script = ExtResource("3_animacao")
 
 [node name="Voltar" type="Button" parent="Painel/Conteudo/Rodape"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(220, 64)
+custom_minimum_size = Vector2(180, 56)
 layout_mode = 2
 theme_type_variation = &"PrimarioPixel"
 text = "VOLTAR"

@@ -4,6 +4,7 @@
 [ext_resource type="Theme" path="res://ui/themes/rest_in_piece.tres" id="2_tema"]
 [ext_resource type="Script" path="res://ui/animacao_botao.gd" id="3_animacao"]
 [ext_resource type="PackedScene" path="res://ui/scenes/tela_controles.tscn" id="4_controles"]
+[ext_resource type="PackedScene" path="res://ui/scenes/tela_configuracoes.tscn" id="5_configuracoes"]
 
 [node name="MenuPause" type="CanvasLayer"]
 process_mode = 3
@@ -84,7 +85,14 @@ script = ExtResource("3_animacao")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-text = "CONTROLES"
+text = "EDITAR CONTROLES"
+script = ExtResource("3_animacao")
+
+[node name="Configuracoes" type="Button" parent="TelaPausa/Centro/Painel/Conteudo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "CONFIGURAÇÕES"
 script = ExtResource("3_animacao")
 
 [node name="VoltarAoMenu" type="Button" parent="TelaPausa/Centro/Painel/Conteudo"]
@@ -109,4 +117,7 @@ text = "Esc também retoma a partida"
 horizontal_alignment = 1
 
 [node name="TelaControles" parent="TelaPausa" instance=ExtResource("4_controles")]
+layout_mode = 1
+
+[node name="TelaConfiguracoes" parent="TelaPausa" instance=ExtResource("5_configuracoes")]
 layout_mode = 1

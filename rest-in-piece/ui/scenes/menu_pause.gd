@@ -7,18 +7,24 @@ const CAMINHO_MENU_PRINCIPAL: String = "res://ui/menu_inicial.tscn"
 @onready var tela_pausa: Control = $TelaPausa
 @onready var botao_retomar: Button = %RetomarJogo
 @onready var botao_controles: Button = %Controles
+@onready var botao_configuracoes: Button = %Configuracoes
 @onready var botao_menu: Button = %VoltarAoMenu
 @onready var botao_sair: Button = %SairDoJogo
 @onready var centro_pausa: Control = $TelaPausa/Centro
 @onready var tela_controles: Control = $TelaPausa/TelaControles
+@onready var tela_configuracoes: Control = $TelaPausa/TelaConfiguracoes
+var _controles_pelas_configuracoes: bool = false
 
 
 func _ready() -> void:
 	botao_retomar.pressed.connect(retomar_jogo)
 	botao_controles.pressed.connect(mostrar_controles)
+	botao_configuracoes.pressed.connect(mostrar_configuracoes)
 	botao_menu.pressed.connect(voltar_ao_menu)
 	botao_sair.pressed.connect(sair_do_jogo)
 	tela_controles.fechou.connect(_quando_controles_fechados)
+	tela_configuracoes.fechou.connect(_quando_configuracoes_fechadas)
+	tela_configuracoes.editar_controles_solicitado.connect(_editar_controles_pelas_configuracoes)
 
 
 func _process(_delta: float) -> void:
@@ -26,10 +32,15 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not event.is_action_pressed("pausar"):
+	if not event.is_action_pressed("pausar") and not event.is_action_pressed("ui_cancel"):
 		return
-	if tela_controles.visible:
-		tela_controles.fechar()
+	if tela_configuracoes.visible:
+		tela_configuracoes.fechar()
+	elif tela_controles.visible:
+		if tela_controles.esta_editando():
+			tela_controles.cancelar_edicao()
+		else:
+			tela_controles.fechar()
 	elif tela_pausa.visible:
 		retomar_jogo()
 	elif tabuleiro.jogo_rodando and not get_tree().paused:
@@ -52,8 +63,12 @@ func pausar_jogo() -> void:
 func retomar_jogo() -> void:
 	if not tela_pausa.visible:
 		return
-	if tela_controles.visible:
-		tela_controles.fechar()
+	_controles_pelas_configuracoes = false
+	tela_configuracoes.hide()
+	tela_controles.cancelar_edicao()
+	tela_controles.hide()
+	centro_pausa.show()
+	Configuracoes.salvar()
 	tela_pausa.hide()
 	get_tree().paused = false
 
@@ -61,13 +76,37 @@ func retomar_jogo() -> void:
 func mostrar_controles() -> void:
 	if not tela_pausa.visible:
 		return
+	_controles_pelas_configuracoes = false
 	centro_pausa.hide()
 	tela_controles.abrir()
 
 
 func _quando_controles_fechados() -> void:
+	if _controles_pelas_configuracoes:
+		_controles_pelas_configuracoes = false
+		tela_configuracoes.abrir()
+		tela_configuracoes.botao_editar_controles.grab_focus()
+		return
 	centro_pausa.show()
 	botao_controles.grab_focus()
+
+
+func mostrar_configuracoes() -> void:
+	if not tela_pausa.visible:
+		return
+	centro_pausa.hide()
+	tela_configuracoes.abrir()
+
+
+func _quando_configuracoes_fechadas() -> void:
+	centro_pausa.show()
+	botao_configuracoes.grab_focus()
+
+
+func _editar_controles_pelas_configuracoes() -> void:
+	_controles_pelas_configuracoes = true
+	tela_configuracoes.hide()
+	tela_controles.abrir()
 
 
 func voltar_ao_menu() -> void:

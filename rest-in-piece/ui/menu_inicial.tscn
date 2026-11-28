@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://dtqvo4n3jagms" path="res://ui/themes/rest_in_piece.tres" id="2_tema"]
 [ext_resource type="Script" uid="uid://c8x1cijnwscbn" path="res://ui/animacao_botao.gd" id="3_animacao"]
 [ext_resource type="PackedScene" path="res://ui/scenes/tela_controles.tscn" id="4_controles"]
+[ext_resource type="PackedScene" path="res://ui/scenes/tela_configuracoes.tscn" id="5_configuracoes"]
 
 [node name="MenuInicial" type="Control" unique_id=1435540006]
 layout_mode = 3
@@ -88,7 +89,7 @@ script = ExtResource("3_animacao")
 [node name="Controles" type="Button" parent="Menu/ContainerBotoes" unique_id=1883300675]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-text = "Controles"
+text = "Editar controles"
 script = ExtResource("3_animacao")
 
 [node name="Creditos" type="Button" parent="Menu/ContainerBotoes" unique_id=1933205961]
@@ -212,5 +213,7 @@ autowrap_mode = 3
 
 [node name="TelaControles" parent="." unique_id=1201779897 instance=ExtResource("4_controles")]
 layout_mode = 1
+
+[node name="TelaConfiguracoes" parent="." instance=ExtResource("5_configuracoes")]
 
 [connection signal="pressed" from="Creditos/ContainerCreditos/Titulo/FecharCreditos" to="." method="_quando_botao_fechar_creditos_pressionado"]

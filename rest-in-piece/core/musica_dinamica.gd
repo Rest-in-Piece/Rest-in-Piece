@@ -172,7 +172,7 @@ func _criar_bus() -> void:
 		var indice: int = AudioServer.bus_count
 		AudioServer.add_bus(indice)
 		AudioServer.set_bus_name(indice, NOME_BUS)
-		AudioServer.set_bus_send(indice, "Master")
+		AudioServer.set_bus_send(indice, "Musica")
 	bus = NOME_BUS
 
 

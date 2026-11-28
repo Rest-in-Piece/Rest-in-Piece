@@ -4,9 +4,13 @@ class_name MenuIncial
 const CENA_DO_JOGO: String = "res://core/tetris.tscn"
 
 @onready var tela_controles: Control = $TelaControles
+@onready var tela_configuracoes: Control = $TelaConfiguracoes
+var _controles_pelas_configuracoes: bool = false
 
 func _ready() -> void:
 	tela_controles.fechou.connect(_quando_controles_fechados)
+	tela_configuracoes.fechou.connect(_quando_configuracoes_fechadas)
+	tela_configuracoes.editar_controles_solicitado.connect(_editar_controles_pelas_configuracoes)
 	for _botao in $Menu/ContainerBotoes.get_children():
 		if _botao is Button:
 			_botao.pressed.connect(_quando_botao_menu_precionado.bind(_botao))
@@ -23,8 +27,10 @@ func _quando_botao_menu_precionado(_botao: Button) -> void:
 		"AbrirPacote":
 			pass
 		"Configuraçoes":
-			pass
+			$Menu.hide()
+			tela_configuracoes.abrir()
 		"Controles":
+			_controles_pelas_configuracoes = false
 			$Menu.hide()
 			tela_controles.abrir()
 		"Creditos":
@@ -45,5 +51,21 @@ func _quando_botao_fechar_creditos_pressionado() -> void:
 
 
 func _quando_controles_fechados() -> void:
+	if _controles_pelas_configuracoes:
+		_controles_pelas_configuracoes = false
+		tela_configuracoes.abrir()
+		tela_configuracoes.botao_editar_controles.grab_focus()
+		return
 	$Menu.show()
 	$Menu/ContainerBotoes/Controles.grab_focus()
+
+
+func _quando_configuracoes_fechadas() -> void:
+	$Menu.show()
+	$"Menu/ContainerBotoes/Configuraçoes".grab_focus()
+
+
+func _editar_controles_pelas_configuracoes() -> void:
+	_controles_pelas_configuracoes = true
+	tela_configuracoes.hide()
+	tela_controles.abrir()
