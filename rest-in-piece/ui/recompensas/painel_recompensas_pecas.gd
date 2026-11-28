@@ -199,6 +199,8 @@ func _criar_botao_peca(peca: Peca) -> Button:
 	rotulo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	caixa.add_child(rotulo)
 	
+	IndicadorPontosPeca.anexar_a(botao, peca)
+	
 	return botao
 
 

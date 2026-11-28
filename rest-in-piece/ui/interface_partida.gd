@@ -2,6 +2,7 @@
 extends Control
 
 const LARGURA_PAINEL: float = 272.0
+const LARGURA_PAINEL_PONTUACAO: float = 420.0
 const ESPACO: float = 32.0
 const TAMANHO_TABULEIRO_PADRAO := Vector2(491.52, 901.12)
 
@@ -35,7 +36,7 @@ func _organizar() -> void:
 	_definir_rect("LabelReliquias", origem - Vector2(0, 126), Vector2(tamanho.x, 24))
 	_definir_rect("PanelContainer", origem - Vector2(0, 96), Vector2(tamanho.x, 80))
 	_definir_rect("Panel2", esquerdo, Vector2(LARGURA_PAINEL, 176))
-	_definir_rect("PainelPontuacao", esquerdo + Vector2(0, 192), Vector2(LARGURA_PAINEL, 196))
+	_definir_rect("PainelPontuacao", esquerdo + Vector2(LARGURA_PAINEL - LARGURA_PAINEL_PONTUACAO, 192), Vector2(LARGURA_PAINEL_PONTUACAO, 196))
 	_definir_rect("Panel", direito, Vector2(LARGURA_PAINEL, 256))
 	_definir_rect("PainelReserva", direito + Vector2(0, 272), Vector2(LARGURA_PAINEL, 176))
 	var tooltip: Control = _hud.get_node("PainelInfoReliquia")

@@ -36,6 +36,29 @@ extends Node
 ## imprime no console (só em build de debug) a tabela das primeiras fases
 @export var imprimir_previa_ao_iniciar: bool = false
 
+@export_category("Animação de pontuação")
+## true: o tabuleiro congela enquanto os pontos são acumulados. false: o jogo continua rodando
+## e a animação fica por cima
+@export var pausar_tempo_ao_pontuar: bool = true
+## só congela se a jogada tiver pelo menos esta quantidade de linhas (completas ou explodidas).
+## Jogadas sem linhas (ex: relíquia que dá pontos na hora) nunca congelam
+@export_range(1, 4) var linhas_minimas_para_pausar: int = 1
+@export_range(0.25, 3.0, 0.05) var velocidade_da_animacao: float = 1.0
+## quanto a intensidade sobe a cada linha animada (velocidade, balanço, pops e tom do som)
+@export_range(0.0, 1.0, 0.05) var intensidade_por_linha: float = 0.35
+@export var cor_fichas: Color = Color(0.16, 0.45, 0.92)
+@export var cor_multiplicador: Color = Color(0.8, 0.14902, 0.286275)
+## pontos deslocando até o acumulador (0,93 s)
+@export var som_deslocamento_pontos: AudioStream
+## acumulador x multiplicador (0,69 s)
+@export var som_uniao_fichas_e_multiplicador: AudioStream
+## resultado + pontuação atual (0,83 s)
+@export var som_uniao_com_pontuacao: AudioStream
+@export_range(-40.0, 30.0, 0.5, "suffix:dB") var volume_sons_pontuacao_db: float = 0.0
+## variação aleatória do tom a cada disparo (0.06 = ±6%)
+@export_range(0.0, 0.3, 0.01) var variacao_de_tom_sons: float = 0.06
+
+
 
 const QUANTIDADE_DE_RECOMPENSAS: int = 3
 const QUANTIDADE_DE_CONJUNTOS: int = 3
@@ -51,6 +74,7 @@ const COPIAS_INICIAIS_POR_FORMATO: int = 2
 var pontuacao: int = 0
 var velocidade_atual: float = 1.0
 
+var _congelamentos: int = 0
 var indice_fase: int = 0
 var modo_infinito: bool = false
 # a fase em andamento (do .tres no modo Padrão, gerada no Infinito)
@@ -105,11 +129,12 @@ func _ready():
 	EfeitosDeReliquiaNoTabuleiro.instalar(tabuleiro)
 	CamadaDeEfeitosVisuais.instalar(tabuleiro, gerenciador_reliquias.obter_efeitos_visuais)
 	
+	_configurar_animacao_pontuacao()
 	iniciar_novo_jogo()
 
 
 func _process(delta: float):
-	if not tabuleiro.jogo_rodando or gerenciador_reliquias.reliquias.is_empty():
+	if not tabuleiro.jogo_rodando or tabuleiro.congelado or gerenciador_reliquias.reliquias.is_empty():
 		return
 	
 	var contexto := ContextoDeTempo.new()
@@ -165,6 +190,9 @@ func iniciar_novo_jogo():
 # começa uma FASE: zera o que é da fase (pontuação, limite de peças, velocidade, tabuleiro)
 # e mantém o que é da partida (bolsa de peças e relíquias)
 func _iniciar_fase():
+	hud.cancelar_animacao_pontuacao()
+	_resetar_congelamento()
+	
 	pontuacao = 0
 	velocidade_atual = fase.velocidade_inicial
 	linhas_pendentes = []
@@ -292,31 +320,72 @@ func _on_peca_travada(peca: Peca, casas_hard_drop: int):
 	contexto.linhas = linhas_pendentes
 	contexto.tipo_spin = tipo_spin_pendente
 	contexto.casas_hard_drop = casas_hard_drop
+	contexto.registro = RegistroDePontuacao.new()
+	contexto.registro.posicoes_peca.assign(tabuleiro.posicoes_ultima_peca)
 	
 	linhas_pendentes = []
 	tipo_spin_pendente = ""
 	
 	_aplicar_bonus_base_de_spin(contexto)
 	gerenciador_reliquias.processar_pontuacao(contexto)
-	
 	AutoBus.jogada_resolvida.emit(contexto)
 	
-	var pontos: int = contexto.obter_pontuacao_final()
-	if pontos > 0:
-		pontuacao += pontos
-		hud.atualizar_pontuacao(pontuacao)
-	
-	# o limite é verificado DEPOIS da pontuação, que pode conceder peças extras
+	# a lógica é atualizada na hora; só a EXIBIÇÃO espera a animação
+	pontuacao += contexto.obter_pontuacao_final()
 	pecas_posicionadas += 1
 	pecas_extras_da_partida += contexto.pecas_extras
 	_atualizar_hud_pecas()
 	
-	# a meta vence a fase NA HORA. Ela tem prioridade sobre o limite: se a última peça
-	# atingiu a meta, é vitória
+	# o congelamento precisa começar AGORA (dentro do signal), antes de o tabuleiro criar a próxima peça
+	var congelou: bool = _congelar_se_necessario(contexto)
+	var completou: bool = await hud.animar_pontuacao(contexto)
+	if congelou:
+		_descongelar_tabuleiro()
+	if not completou:
+		return  # cancelada: nova partida, derrota ou fim de fase
+	
+	# a meta vence a fase NA HORA e tem prioridade sobre o limite de peças
 	if pontuacao >= fase.meta:
 		_concluir_fase()
 	elif pecas_posicionadas >= obter_pecas_maximas():
 		_perder_partida()
+
+
+func _congelar_se_necessario(contexto: ContextoPontuacao) -> bool:
+	if not contexto.registro.tem_matematica():
+		return false
+	# jogada que decide a fase: sempre congela, senão o jogador continuaria jogando enquanto a
+	# animação decide se ele ganhou ou perdeu
+	var decisiva: bool = pontuacao >= fase.meta or pecas_posicionadas >= obter_pecas_maximas()
+	var quer_pausar: bool = pausar_tempo_ao_pontuar and contexto.linhas.size() >= linhas_minimas_para_pausar
+	if not decisiva and not quer_pausar:
+		return false
+	_congelamentos += 1
+	tabuleiro.congelar()
+	return true
+
+func _descongelar_tabuleiro() -> void:
+	_congelamentos = maxi(_congelamentos - 1, 0)
+	if _congelamentos == 0:
+		tabuleiro.descongelar()
+
+func _resetar_congelamento() -> void:
+	_congelamentos = 0
+	tabuleiro.descongelar()
+
+
+func _configurar_animacao_pontuacao() -> void:
+	var animador: AnimadorDePontuacao = hud.animador_pontuacao
+	animador.converter_posicao = _posicao_da_celula_na_tela
+	animador.velocidade_global = velocidade_da_animacao
+	animador.intensidade_por_linha = intensidade_por_linha
+	animador.cor_fichas = cor_fichas
+	animador.cor_multiplicador = cor_multiplicador
+	animador.configurar_sons(som_deslocamento_pontos, som_uniao_fichas_e_multiplicador,
+			som_uniao_com_pontuacao, volume_sons_pontuacao_db, variacao_de_tom_sons)
+
+func _posicao_da_celula_na_tela(celula: Vector2i) -> Vector2:
+	return tabuleiro.to_global(tabuleiro.map_to_local(celula))
 
 
 # todo spin concede um bônus base, com ou sem relíquias e com ou sem linhas destruídas.
@@ -336,6 +405,10 @@ func _on_fim_de_jogo():
 # pausa o jogo e entrega a sequência de vitória e recompensas ao HUD. O jogo só continua
 # quando o HUD avisa (transicao_de_fase_concluida)
 func _concluir_fase():
+	hud.cancelar_animacao_pontuacao()
+	hud.atualizar_pontuacao(pontuacao)   # mostra o valor real caso tenha cortado uma animação
+	_resetar_congelamento()
+	
 	if not som_passar_fase.is_empty():
 		sound_fx.stream = som_passar_fase.pick_random()
 		sound_fx.volume_db = volume_passar_fase_db
@@ -408,6 +481,9 @@ func _on_recompensa_reliquia_escolhida(reliquia: Reliquia):
 
 
 func _perder_partida():
+	hud.cancelar_animacao_pontuacao()
+	hud.atualizar_pontuacao(pontuacao)   # mostra o valor real caso tenha cortado uma animação
+	_resetar_congelamento()
 	tabuleiro.parar_jogo()
 	hud.mostrar_tela_derrota(indice_fase + 1 if modo_infinito else 0)
 	AutoBus.partida_perdida.emit(pontuacao)

@@ -51,6 +51,8 @@ var _conjuntos_oferecidos: Array[ConjuntoDePecas] = []
 var _bolsa_atual: Array[Peca] = []
 var _tile_set_pecas: TileSet
 
+var animador_pontuacao: AnimadorDePontuacao
+
 
 func _ready() -> void:
 	botao_novo_jogo.pressed.connect(_on_botao_novo_jogo_pressed)
@@ -66,13 +68,22 @@ func _ready() -> void:
 	escolha_tipo_recompensa.tipo_escolhido.connect(_on_tipo_recompensa_escolhido)
 	painel_recompensas_pecas.conjunto_confirmado.connect(_on_conjunto_confirmado)
 	painel_recompensas_pecas.remocao_confirmada.connect(_on_remocao_confirmada)
+	_criar_animador_de_pontuacao()
+
+
+func _criar_animador_de_pontuacao() -> void:
+	animador_pontuacao = AnimadorDePontuacao.new()
+	add_child(animador_pontuacao)
+	animador_pontuacao.configurar($PainelPontuacao, label_pontuacao)
+	animador_pontuacao.mostrar_pontuacao = _mostrar_pontuacao
+	animador_pontuacao.localizar_reliquia = _obter_centro_da_reliquia
 
 func _on_botao_novo_jogo_pressed():
 	solicitou_novo_jogo.emit()
 
 func atualizar_pontuacao(valor: int):
-	label_pontuacao.text = str(valor)
-	ajustar_valores_numericos.call_deferred()
+	_mostrar_pontuacao(valor)
+	animador_pontuacao.sincronizar_pontuacao(valor)
 
 func atualizar_meta(valor: int):
 	label_meta.text = str(valor)
@@ -83,6 +94,26 @@ func atualizar_rotulo_da_fase(texto: String):
 
 func atualizar_pecas(posicionadas: int, maximas: int):
 	label_pecas.text = "%d / %d" % [posicionadas, maximas]
+
+
+func _mostrar_pontuacao(valor: int) -> void:
+	label_pontuacao.text = str(valor)
+	ajustar_valores_numericos.call_deferred()
+
+func animar_pontuacao(contexto: ContextoPontuacao) -> bool:
+	return await animador_pontuacao.tocar(contexto)
+
+func cancelar_animacao_pontuacao() -> void:
+	animador_pontuacao.cancelar()
+
+
+func _obter_centro_da_reliquia(reliquia: Reliquia) -> Vector2:
+	for slot in lista_reliquias.get_children():
+		var card := slot as ReliquiaSlot
+		if card != null and card.reliquia == reliquia:
+			return card.get_global_rect().get_center()
+	return Vector2.INF
+
 
 func esconder_telas_de_fim():
 	label_perdeu.hide()

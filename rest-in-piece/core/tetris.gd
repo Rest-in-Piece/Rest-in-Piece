@@ -76,6 +76,7 @@ var peca_armazenada_atlas: Vector2i
 var pode_armazenar: bool = true
 
 var jogo_rodando : bool
+var congelado: bool = false
 
 # variaveis pro tileMap
 var peca_atlas : Vector2i
@@ -89,7 +90,7 @@ var posicoes_ultima_peca: Array[Vector2i] = []
 
 
 func _process(delta: float) -> void:
-	if not jogo_rodando:
+	if not jogo_rodando or congelado:
 		return
 	# peças que fixam sozinhas (ex: fantasma) não esperam o atraso de fixação
 	if peca.fixa_ao_apoiar() and not pode_mover(Vector2i.DOWN):
@@ -139,6 +140,7 @@ func _processar_queda_sem_atraso(passo_tempo: float):
 
 
 func novo_jogo():
+	congelado = false
 	jogo_rodando = true
 	camada_fantasma.clear()
 	etapas_queda = 0.0
@@ -214,6 +216,7 @@ func _processar_inputs(passo_tempo: float):
 		criar_peca()
 
 func parar_jogo():
+	congelado = false
 	jogo_rodando = false
 	camada_projecao.clear()
 	_parar_movimento_lateral()
@@ -845,14 +848,14 @@ func obter_posicoes_da_peca_atual() -> Array[Vector2i]:
 	return posicoes
 
 
+func congelar() -> void:
+	congelado = true
 
-
-
-
-
-
-# colocar retorno visual visual na peça caindo de acordo com
-# as relíquias equipadas
-
-# # dinamismo. Tempo é pequeno. Sentou, se divertiu
-# não precisa ser jogo com rejogabilidade infinita (20 min)
+func descongelar() -> void:
+	congelado = false
+	# tecla lateral apertada durante o congelamento: retoma o movimento
+	if direcao_lateral == Vector2i.ZERO:
+		if Input.is_action_pressed("mover_esquerda"):
+			_iniciar_movimento_lateral(Vector2i.LEFT, false)
+		elif Input.is_action_pressed("mover_direita"):
+			_iniciar_movimento_lateral(Vector2i.RIGHT, false)

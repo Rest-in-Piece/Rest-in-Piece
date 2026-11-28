@@ -73,6 +73,12 @@ theme_type_variation = &"Primario"
 text = "Modo Padrão"
 script = ExtResource("3_animacao")
 
+[node name="ModoInfinito" type="Button" parent="Menu/ContainerBotoes"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "Modo Infinito"
+script = ExtResource("3_animacao")
+
 [node name="Configuraçoes" type="Button" parent="Menu/ContainerBotoes" unique_id=2048110154]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2

@@ -82,6 +82,7 @@ func _criar_mini_card(peca: Peca, tile_set: TileSet) -> Control:
 	textura.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	textura.custom_minimum_size = TAMANHO_TEXTURA_PECA
 	textura.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	IndicadorPontosPeca.anexar_a(textura, peca)
 	caixa.add_child(textura)
 	
 	var rotulo := Label.new()

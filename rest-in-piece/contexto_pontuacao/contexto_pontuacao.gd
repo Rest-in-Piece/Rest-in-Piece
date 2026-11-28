@@ -24,6 +24,14 @@ var zerado: bool = false
 # usado pelo gerenciador pra saber se a relíquia atual participou da pontuação
 var ativou_reliquia: bool = false
 
+# partitura da jogada, pra animação de pontuação (criada pelo GameManager)
+var registro: RegistroDePontuacao
+
+# alterações feitas pelos métodos abaixo que ainda NÃO viraram passos do registro. O
+# GerenciadorDeReliquias as consome logo depois de cada hook, atribuindo-as à relíquia
+# que acabou de rodar. Cada uma guarda fichas/multiplicador logo após a alteração
+var alteracoes: Array[PassoDePontuacao] = []
+
 var linhas_destruidas: int:
 	get:
 		var quantidade: int = 0
@@ -38,27 +46,32 @@ func adicionar_fichas(valor: float):
 		return
 	fichas += valor
 	ativou_reliquia = true
+	_registrar_alteracao(PassoDePontuacao.Tipo.SOMAR_FICHAS, valor)
 
 func adicionar_multiplicador(valor: float):
 	if zerado:
 		return
 	multiplicador += valor
 	ativou_reliquia = true
+	_registrar_alteracao(PassoDePontuacao.Tipo.SOMAR_MULTIPLICADOR, valor)
 
 func multiplicar_multiplicador(fator: float):
 	if zerado:
 		return
 	multiplicador *= fator
 	ativou_reliquia = true
+	_registrar_alteracao(PassoDePontuacao.Tipo.MULTIPLICAR_MULTIPLICADOR, fator)
 
 func adicionar_pecas_extras(quantidade: int):
 	pecas_extras += quantidade
 	ativou_reliquia = true
 
 func zerar():
+	var fichas_perdidas: float = fichas
 	fichas = 0.0
 	zerado = true
 	ativou_reliquia = true
+	_registrar_alteracao(PassoDePontuacao.Tipo.SOMAR_FICHAS, -fichas_perdidas)
 
 # pra relíquias que alteram outra coisa (ex: o buff permanente de uma peça)
 func marcar_ativacao():
@@ -74,3 +87,21 @@ func somar_pontos_das_linhas():
 
 func obter_pontuacao_final() -> int:
 	return int(round(fichas * multiplicador))
+
+
+# alterações sem efeito (somar 0, multiplicar por 1) não valem um passo na animação
+func _registrar_alteracao(tipo: PassoDePontuacao.Tipo, valor: float) -> void:
+	var sem_efeito: bool
+	if tipo == PassoDePontuacao.Tipo.MULTIPLICAR_MULTIPLICADOR:
+		sem_efeito = is_equal_approx(valor, 1.0)
+	else:
+		sem_efeito = is_zero_approx(valor)
+	if sem_efeito:
+		return
+	
+	var passo := PassoDePontuacao.new()
+	passo.tipo = tipo
+	passo.valor = valor
+	passo.fichas_apos = fichas
+	passo.multiplicador_apos = multiplicador
+	alteracoes.append(passo)
