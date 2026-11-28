@@ -77,10 +77,9 @@ func atualizar_pontuacao(valor: int):
 func atualizar_meta(valor: int):
 	label_meta.text = str(valor)
 	ajustar_valores_numericos.call_deferred()
-	var indice = get_parent().get("indice_fase")
-	var fases = get_parent().get("fases")
-	if indice != null and fases is Array:
-		label_fase_atual.text = "FASE %02d / %02d" % [indice + 1, fases.size()]
+
+func atualizar_rotulo_da_fase(texto: String):
+	label_fase_atual.text = texto
 
 func atualizar_pecas(posicionadas: int, maximas: int):
 	label_pecas.text = "%d / %d" % [posicionadas, maximas]
@@ -95,7 +94,8 @@ func esconder_telas_de_fim():
 	painel_recompensas_pecas.esconder()
 	_sincronizar_modal()
 
-func mostrar_tela_derrota():
+func mostrar_tela_derrota(fase_alcancada: int = 0):
+	label_perdeu.text = "Você Perdeu!" if fase_alcancada <= 0 else "Você Perdeu!\nFase %d" % fase_alcancada
 	label_perdeu.show()
 	botao_novo_jogo.show()
 	_sincronizar_modal()

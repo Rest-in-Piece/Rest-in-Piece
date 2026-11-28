@@ -1,6 +1,8 @@
 extends Control
 class_name MenuIncial
 
+const CENA_DO_JOGO: String = "res://core/tetris.tscn"
+
 @onready var tela_controles: Control = $TelaControles
 
 func _ready() -> void:
@@ -13,7 +15,9 @@ func _ready() -> void:
 func _quando_botao_menu_precionado(_botao: Button) -> void:
 	match _botao.name:
 		"NovoJogo":
-			get_tree().change_scene_to_file("res://core/tetris.tscn")
+			_iniciar_partida(ConfigPartida.Modo.PADRAO)
+		"ModoInfinito":
+			_iniciar_partida(ConfigPartida.Modo.INFINITO)
 		"Inventario":
 			pass
 		"AbrirPacote":
@@ -28,6 +32,11 @@ func _quando_botao_menu_precionado(_botao: Button) -> void:
 			$Menu.hide()
 		"Sair":
 			get_tree().quit()
+
+
+func _iniciar_partida(modo: ConfigPartida.Modo) -> void:
+	ConfigPartida.modo = modo
+	get_tree().change_scene_to_file(CENA_DO_JOGO)
 
 
 func _quando_botao_fechar_creditos_pressionado() -> void:

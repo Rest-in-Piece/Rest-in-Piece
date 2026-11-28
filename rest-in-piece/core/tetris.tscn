@@ -26,6 +26,7 @@
 [ext_resource type="AudioStream" uid="uid://dfmsy7hppdj40" path="res://assets/audio/sound_fx/slumber.mp3" id="19_kknpv"]
 [ext_resource type="Texture2D" uid="uid://cn33xnpa65hkj" path="res://entities/pecas/texturas/areia.svg" id="21_areia_tiles"]
 [ext_resource type="Resource" uid="uid://dutbciutp6sug" path="res://entities/pecas/peca_bomba.tres" id="24_kknpv"]
+[ext_resource type="Resource" path="res://modo_infinito/config_modo_infinito.tres" id="25_2kqy1"]
 [ext_resource type="Resource" uid="uid://l02b6fdwtjps" path="res://entities/pecas/peca_vidro_i.tres" id="27_be5gn"]
 [ext_resource type="Resource" uid="uid://byl3fdfuio1u0" path="res://entities/pecas/iniciais/pecas_iniciais_basicas_e_areia_e_vidro.tres" id="30_be5gn"]
 [ext_resource type="Resource" uid="uid://bo4axfoyhkolh" path="res://entities/pecas/peca_areia_j.tres" id="33_2kqy1"]
@@ -75,11 +76,14 @@ som_passar_fase = Array[AudioStreamMP3]([ExtResource("19_kknpv")])
 volume_completar_linha_db = 15.0
 volume_passar_fase_db = 15.0
 tipos_especiais_de_peca = Array[ExtResource("9_kier8")]([ExtResource("33_2kqy1"), ExtResource("38_k8mt6"), ExtResource("27_be5gn"), ExtResource("24_kknpv")])
+config_modo_infinito = ExtResource("25_2kqy1")
+forcar_modo_infinito = true
+imprimir_previa_ao_iniciar = true
 
 [node name="HUD" parent="." unique_id=1894945411 instance=ExtResource("3_yo8nm")]
 unique_name_in_owner = true
 
-[node name="MenuPause" parent="." instance=ExtResource("54_pause")]
+[node name="MenuPause" parent="." unique_id=1745513206 instance=ExtResource("54_pause")]
 
 [node name="TabuleiroTileMap" type="TileMapLayer" parent="." unique_id=1250284640]
 z_index = 2

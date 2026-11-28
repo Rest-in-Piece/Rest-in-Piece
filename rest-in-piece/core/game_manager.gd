@@ -28,6 +28,14 @@ extends Node
 ## Cada conjunto oferecido é de UM tipo, então tipos repetidos (mesmo nome) contam como um só
 @export var tipos_especiais_de_peca: Array[Peca]
 
+@export_category("Modo Infinito")
+## parâmetros de escala do modo Infinito. Vazio = usa os valores padrão do ConfigModoInfinito
+@export var config_modo_infinito: ConfigModoInfinito
+## marque pra jogar o Infinito rodando a cena direto no editor (ignora o menu)
+@export var forcar_modo_infinito: bool = false
+## imprime no console (só em build de debug) a tabela das primeiras fases
+@export var imprimir_previa_ao_iniciar: bool = false
+
 
 const QUANTIDADE_DE_RECOMPENSAS: int = 3
 const QUANTIDADE_DE_CONJUNTOS: int = 3
@@ -44,10 +52,12 @@ var pontuacao: int = 0
 var velocidade_atual: float = 1.0
 
 var indice_fase: int = 0
-# a fase em andamento. O resto do código lê "fase" normalmente
+var modo_infinito: bool = false
+# a fase em andamento (do .tres no modo Padrão, gerada no Infinito)
+var _fase_atual: Fase
 var fase: Fase:
 	get:
-		return fases[indice_fase]
+		return _fase_atual
 
 var gerenciador_reliquias: GerenciadorDeReliquias = GerenciadorDeReliquias.new()
 
@@ -127,7 +137,16 @@ func _aplicar_substituicao_de_peca(contexto: ContextoDeTempo):
 # A bolsa inicial é EXATAMENTE a lista "pecas" exportada no tetris.gd (TabuleiroTileMap):
 # cada elemento vira uma cópia na bolsa, então repetir um .tres lá = mais cópias
 func iniciar_novo_jogo():
+	modo_infinito = forcar_modo_infinito or ConfigPartida.modo == ConfigPartida.Modo.INFINITO
+	if modo_infinito:
+		if config_modo_infinito == null:
+			config_modo_infinito = ConfigModoInfinito.new()
+		if imprimir_previa_ao_iniciar and OS.is_debug_build():
+			print(config_modo_infinito.gerar_previa())
+	
 	indice_fase = 0
+	# precisa vir antes das relíquias: elas disparam _aplicar_regras, que lê "fase"
+	_fase_atual = _criar_fase(indice_fase)
 	
 	# a bolsa precisa ser resetada antes das relíquias, que disparam o recálculo
 	bolsa_de_pecas.clear()
@@ -157,6 +176,7 @@ func _iniciar_fase():
 	# o HUD reseta os visuais (o contador de peças é atualizado em _aplicar_regras)
 	hud.atualizar_pontuacao(pontuacao)
 	hud.atualizar_meta(fase.meta)
+	hud.atualizar_rotulo_da_fase(_obter_rotulo_da_fase())
 	hud.esconder_telas_de_fim()
 	hud.limpar_peca_armazenada()
 	
@@ -171,11 +191,12 @@ func _avancar_para_proxima_fase():
 		return
 	
 	indice_fase += 1
+	_fase_atual = _criar_fase(indice_fase)
 	_iniciar_fase()
 
 
 func _existe_proxima_fase() -> bool:
-	return indice_fase + 1 < fases.size()
+	return modo_infinito or indice_fase + 1 < fases.size()
 
 
 func _obter_nome_da_fase() -> String:
@@ -388,7 +409,7 @@ func _on_recompensa_reliquia_escolhida(reliquia: Reliquia):
 
 func _perder_partida():
 	tabuleiro.parar_jogo()
-	hud.mostrar_tela_derrota()
+	hud.mostrar_tela_derrota(indice_fase + 1 if modo_infinito else 0)
 	AutoBus.partida_perdida.emit(pontuacao)
 
 
@@ -484,3 +505,15 @@ func _on_recompensa_conjunto_escolhido(pecas: Array[Peca]) -> void:
 
 func _on_recompensa_peca_removida(peca: Peca) -> void:
 	remover_peca_da_bolsa(peca)
+
+
+func _criar_fase(indice: int) -> Fase:
+	if modo_infinito:
+		return config_modo_infinito.gerar_fase(indice + 1)
+	return fases[indice]
+
+
+func _obter_rotulo_da_fase() -> String:
+	if modo_infinito:
+		return "FASE %02d - INFINITO" % (indice_fase + 1)
+	return "FASE %02d / %02d" % [indice_fase + 1, fases.size()]

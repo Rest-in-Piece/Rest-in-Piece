@@ -44,6 +44,8 @@ offset_left = -400.0
 offset_top = -420.0
 offset_right = 400.0
 offset_bottom = -310.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_type_variation = &"TituloMenu"
 text = "Rest in Piece"
 horizontal_alignment = 1
@@ -60,13 +62,15 @@ offset_left = -260.0
 offset_top = -260.0
 offset_right = 260.0
 offset_bottom = 252.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 12
 
 [node name="NovoJogo" type="Button" parent="Menu/ContainerBotoes" unique_id=1611514081]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 theme_type_variation = &"Primario"
-text = "Novo Jogo"
+text = "Modo Padrão"
 script = ExtResource("3_animacao")
 
 [node name="Configuraçoes" type="Button" parent="Menu/ContainerBotoes" unique_id=2048110154]
@@ -75,7 +79,7 @@ layout_mode = 2
 text = "Configurações"
 script = ExtResource("3_animacao")
 
-[node name="Controles" type="Button" parent="Menu/ContainerBotoes"]
+[node name="Controles" type="Button" parent="Menu/ContainerBotoes" unique_id=1883300675]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Controles"
@@ -109,6 +113,8 @@ offset_left = -200.0
 offset_top = -68.0
 offset_right = 200.0
 offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
 theme_type_variation = &"Secundario"
 text = "versão 0.1"
 horizontal_alignment = 1
@@ -133,6 +139,8 @@ offset_left = -380.0
 offset_top = -400.0
 offset_right = 380.0
 offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 24
 
 [node name="Titulo" type="Label" parent="Creditos/ContainerCreditos" unique_id=52615767]
@@ -153,6 +161,8 @@ anchor_bottom = 0.5
 offset_left = -56.0
 offset_top = -28.0
 offset_bottom = 28.0
+grow_horizontal = 0
+grow_vertical = 2
 tooltip_text = "Fechar créditos"
 text = "X"
 script = ExtResource("3_animacao")
@@ -194,6 +204,7 @@ Equipe de Design:
 - Paulo"
 autowrap_mode = 3
 
-[node name="TelaControles" parent="." instance=ExtResource("4_controles")]
+[node name="TelaControles" parent="." unique_id=1201779897 instance=ExtResource("4_controles")]
+layout_mode = 1
 
 [connection signal="pressed" from="Creditos/ContainerCreditos/Titulo/FecharCreditos" to="." method="_quando_botao_fechar_creditos_pressionado"]

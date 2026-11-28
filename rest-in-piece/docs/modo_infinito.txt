@@ -1,0 +1,55 @@
+
+MODO INFINITO
+=============
+
+Mesma estrutura do modo Padrão (meta de pontuação + limite de peças + recompensa a cada
+fase), mas sem fase final: a cada fase vencida a próxima é GERADA com parâmetros mais
+difíceis. O jogo só termina quando o jogador perde.
+
+
+COMO FUNCIONA
+-------------
+  Menu inicial -> ConfigPartida.modo (core/config_partida.gd, dados estáticos)
+		|
+		v
+  GameManager.iniciar_novo_jogo lê o modo (modo_infinito = true/false)
+		|
+		v
+  _criar_fase(indice):  Padrão   -> fases[indice]                     (.tres)
+						Infinito -> config_modo_infinito.gerar_fase(indice + 1)
+
+  - O resto do jogo continua lendo "fase" normalmente: só a ORIGEM da Fase muda.
+  - indice_fase conta as fases vencidas (0 = fase 1), também no modo Infinito.
+  - _existe_proxima_fase() é sempre true no modo Infinito, então a vitória da fase sempre
+	leva à tela de recompensas e nunca à vitória final.
+  - Bolsa de peças e relíquias seguem a regra de sempre: só resetam em iniciar_novo_jogo.
+
+
+PARÂMETROS (levels/config_modo_infinito.gd, tudo @export)
+---------------------------------------------------------
+  Meta        meta = meta_inicial x crescimento_exponencial^passos
+					 + crescimento_linear x passos      (arredondada)
+  Peças       diminui pecas_removidas_por_reducao a cada fases_por_reducao_de_pecas,
+			  nunca abaixo de pecas_minimas
+  Velocidade  velocidade_inicial + aumento por fase, com teto (velocidade_maxima)
+  Aceleração  aceleração por linha, com teto
+  Fixação     total_etapas_fixacao diminui por fase, com piso; max_resets_fixacao
+			  diminui 1 a cada N fases, com piso
+  ("passos" = número da fase - 1)
+
+Para balancear: GameManager > Modo Infinito > Config Modo Infinito (arraste
+levels/config_modo_infinito.tres, ou deixe vazio pra usar os valores padrão) e marque
+"Imprimir Previa Ao Iniciar" pra ver a tabela das primeiras fases no console.
+Pra jogar o modo direto da cena (sem passar pelo menu), marque "Forcar Modo Infinito".
+
+
+COMO ESCALAR OUTRO PARÂMETRO DA FASE
+------------------------------------
+  1. @export do valor inicial (e do ritmo/limite) no ConfigModoInfinito
+  2. uma linha em ConfigModoInfinito.gerar_fase preenchendo o campo da Fase
+  3. uma coluna em gerar_previa e uma checagem em tests/test_modo_infinito.gd
+
+
+TESTE
+-----
+godot --headless --path rest-in-piece --script res://tests/test_modo_infinito.gd

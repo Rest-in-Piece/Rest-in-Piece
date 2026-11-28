@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="ConfigModoInfinito" format=3 uid="uid://ytfjjk6d6a17"]
+
+[ext_resource type="Script" uid="uid://n4hjio7fbt8y" path="res://modo_infinito/config_modo_infinito.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
