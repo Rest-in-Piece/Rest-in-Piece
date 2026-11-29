@@ -29,7 +29,9 @@
 [ext_resource type="Resource" uid="uid://c08uth3g2u3jr" path="res://entities/pecas/peca_z.tres" id="27_kohmn"]
 [ext_resource type="Script" uid="uid://cr7j46vgd4b62" path="res://entities/pecas/iniciais/lista_pecas_iniciais.gd" id="28_554li"]
 
+[ext_resource type="Resource" path="res://entities/pecas/peca_cofre_o.tres" id="29_cofre"]
+
 [resource]
 script = ExtResource("28_554li")
-pecas = Array[ExtResource("1_5bu5q")]([ExtResource("2_h3ole"), ExtResource("3_qy5ep"), ExtResource("4_m7kc4"), ExtResource("5_bwcie"), ExtResource("6_jccwb"), ExtResource("7_206v2"), ExtResource("8_vm2do"), ExtResource("9_75ucf"), ExtResource("10_tpf0x"), ExtResource("11_57l4h"), ExtResource("12_btslx"), ExtResource("13_xw17n"), ExtResource("14_tss45"), ExtResource("15_kv36j"), ExtResource("16_f70pk"), ExtResource("17_qtpkq"), ExtResource("18_j1jxy"), ExtResource("19_xjl6l"), ExtResource("20_7r2jv"), ExtResource("21_smff2"), ExtResource("22_w8eda"), ExtResource("23_vcabf"), ExtResource("24_75p3q"), ExtResource("25_dtndt"), ExtResource("26_axdqg"), ExtResource("27_kohmn")])
+pecas = Array[ExtResource("1_5bu5q")]([ExtResource("2_h3ole"), ExtResource("3_qy5ep"), ExtResource("4_m7kc4"), ExtResource("5_bwcie"), ExtResource("6_jccwb"), ExtResource("7_206v2"), ExtResource("8_vm2do"), ExtResource("9_75ucf"), ExtResource("10_tpf0x"), ExtResource("11_57l4h"), ExtResource("12_btslx"), ExtResource("13_xw17n"), ExtResource("14_tss45"), ExtResource("15_kv36j"), ExtResource("16_f70pk"), ExtResource("17_qtpkq"), ExtResource("18_j1jxy"), ExtResource("19_xjl6l"), ExtResource("20_7r2jv"), ExtResource("21_smff2"), ExtResource("22_w8eda"), ExtResource("23_vcabf"), ExtResource("24_75p3q"), ExtResource("25_dtndt"), ExtResource("26_axdqg"), ExtResource("27_kohmn"), ExtResource("29_cofre")])
 metadata/_custom_type_script = "uid://cr7j46vgd4b62"

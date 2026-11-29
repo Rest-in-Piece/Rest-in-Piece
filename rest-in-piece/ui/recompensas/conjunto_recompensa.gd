@@ -13,6 +13,7 @@ const ESCALA_HOVER: Vector2 = Vector2(1.04, 1.04)
 const DURACAO_SELECAO: float = 0.15
 const DURACAO_HOVER: float = 0.12
 const TAMANHO_TEXTURA_PECA: Vector2 = Vector2(96, 96)
+const AGRUPAMENTO = preload("res://ui/recompensas/agrupamento_pecas.gd")
 
 @onready var titulo: Label = $Margem/Conteudo/Titulo
 @onready var container_pecas: HBoxContainer = $Margem/Conteudo/Pecas
@@ -46,8 +47,8 @@ func configurar(nome_do_tipo: String, texto_descricao: String, novas_pecas: Arra
 	for filho in container_pecas.get_children():
 		container_pecas.remove_child(filho)
 		filho.queue_free()
-	for peca in pecas:
-		container_pecas.add_child(_criar_mini_card(peca, tile_set))
+	for grupo in AGRUPAMENTO.agrupar(pecas):
+		container_pecas.add_child(_criar_mini_card(grupo["peca"], tile_set, grupo["quantidade"]))
 	
 	_reiniciar_estado()
 
@@ -69,7 +70,7 @@ func definir_selecionado(ativo: bool) -> void:
 		_tween_selecao.tween_callback(selecao.hide)
 
 
-func _criar_mini_card(peca: Peca, tile_set: TileSet) -> Control:
+func _criar_mini_card(peca: Peca, tile_set: TileSet, quantidade: int = 1) -> Control:
 	var caixa := VBoxContainer.new()
 	caixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	caixa.add_theme_constant_override("separation", 6)
@@ -86,7 +87,7 @@ func _criar_mini_card(peca: Peca, tile_set: TileSet) -> Control:
 	caixa.add_child(textura)
 	
 	var rotulo := Label.new()
-	rotulo.text = peca.tipo_peca
+	rotulo.text = "%s ×%d" % [peca.tipo_peca, quantidade] if quantidade > 1 else peca.tipo_peca
 	rotulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rotulo.theme_type_variation = &"Claro"
 	rotulo.mouse_filter = Control.MOUSE_FILTER_IGNORE

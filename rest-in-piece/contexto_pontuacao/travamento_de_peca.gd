@@ -12,6 +12,7 @@ var casas_hard_drop: int = 0  # casas que a peça desceu usando hard drop
 
 var posicoes_peca: Array[Vector2i] = []
 var efeitos_visuais: Array[EfeitoVisual] = []  # vem das relíquias
+var reserva_de_pontos: ReservaDePontos  # saldo compartilhado pelos blocos desta colocação
 
 # bônus somados aos valores que cada quadradinho recebe da peça
 var pontos_extras_por_bloco: int = 0

@@ -14,12 +14,17 @@ extends Resource
 @export_category("Pontuação")
 @export var pontos_por_bloco: int = 10
 @export var multiplicador_por_bloco: float = 1.0
+## Cofre: fichas guardadas por cada outra peça posicionada. Zero desativa o acúmulo.
+## O saldo só entra na pontuação quando o último bloco desta colocação é eliminado.
+@export_range(0, 10000, 1) var fichas_guardadas_por_peca: int = 0
 
 @export_category("Efeitos visuais")
 @export var efeitos: Array[EfeitoDePeca] = []
 @export var efeitos_visuais: Array[EfeitoVisual] = []
 
 @export_category("Recompensa")
+## Mantém o formato do modelo ao gerar conjuntos de recompensa.
+@export var formato_fixo: bool = false
 ## nome do tipo especial mostrado na recompensa (ex: "Areia"). O formato é somado sozinho
 @export var nome_do_tipo_especial: String = ""
 @export_multiline var descricao: String = ""

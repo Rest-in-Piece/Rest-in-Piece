@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Peca" format=3]
+
+[ext_resource type="Script" path="res://entities/pecas/peca.gd" id="1_peca"]
+
+[resource]
+script = ExtResource("1_peca")
+nome = "Cofre_O"
+coords_no_atlas = Vector2i(0, 0)
+id_fonte_tiles = 3
+pontos_por_bloco = 0
+fichas_guardadas_por_peca = 10
+formato_fixo = true
+nome_do_tipo_especial = "Cofre"
+descricao = "Existe apenas no formato O e seus blocos têm zero pontos base. Guarda 10 fichas por peça posicionada depois dela e resgata o saldo quando seu último bloco é eliminado."
+tipo_peca = "O"
+angulo_0 = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(0, -1), Vector2i(-1, -1)])
+angulo_90 = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(0, -1), Vector2i(-1, -1)])
+angulo_180 = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(0, -1), Vector2i(-1, -1)])
+angulo_270 = Array[Vector2i]([Vector2i(-1, 0), Vector2i(0, 0), Vector2i(0, -1), Vector2i(-1, -1)])

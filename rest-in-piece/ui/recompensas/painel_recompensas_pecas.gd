@@ -25,6 +25,7 @@ const ESCALA_INICIAL: Vector2 = Vector2(0.85, 0.85)
 const PECAS_MINIMAS_NA_BOLSA: int = 1
 const TAMANHO_BOTAO_PECA: Vector2 = Vector2(170, 150)
 const TAMANHO_TEXTURA_PECA: Vector2 = Vector2(120, 80)
+const AGRUPAMENTO = preload("res://ui/recompensas/agrupamento_pecas.gd")
 
 @onready var area_telas: Control = %AreaTelas
 @onready var tela_conjuntos: Control = %TelaConjuntos
@@ -163,16 +164,19 @@ func _preparar_grade_bolsa() -> void:
 	ordenadas.sort_custom(func(a: Peca, b: Peca) -> bool:
 		return a.obter_nome_para_exibicao() < b.obter_nome_para_exibicao())
 	
-	for peca in ordenadas:
-		grade_bolsa.add_child(_criar_botao_peca(peca))
+	for grupo in AGRUPAMENTO.agrupar(ordenadas):
+		grade_bolsa.add_child(_criar_botao_peca(grupo["peca"], grupo["quantidade"]))
 
 
-func _criar_botao_peca(peca: Peca) -> Button:
+func _criar_botao_peca(peca: Peca, quantidade: int = 1) -> Button:
 	var botao := Button.new()
 	botao.toggle_mode = true
 	botao.button_group = _grupo_bolsa
 	botao.custom_minimum_size = TAMANHO_BOTAO_PECA
 	botao.set_meta(&"peca", peca)
+	botao.set_meta(&"quantidade", quantidade)
+	if quantidade > 1:
+		botao.tooltip_text = "%d cópias na bolsa. Confirmar remove apenas uma cópia." % quantidade
 	botao.toggled.connect(_on_botao_bolsa_alternado)
 	
 	var caixa := VBoxContainer.new()
@@ -194,6 +198,8 @@ func _criar_botao_peca(peca: Peca) -> Button:
 	
 	var rotulo := Label.new()
 	rotulo.text = peca.obter_nome_para_exibicao()
+	if quantidade > 1:
+		rotulo.text += " ×%d" % quantidade
 	rotulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rotulo.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	rotulo.mouse_filter = Control.MOUSE_FILTER_IGNORE

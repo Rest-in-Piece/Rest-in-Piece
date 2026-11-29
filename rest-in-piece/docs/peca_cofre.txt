@@ -1,0 +1,36 @@
+PEÇA COFRE
+==========
+
+Modelo: entities/pecas/peca_cofre_o.tres (formato O).
+Parâmetro no Inspector: fichas_guardadas_por_peca, inicialmente 10.
+Seus quatro blocos têm zero pontos base: eliminar um bloco não rende as fichas
+normais. O ganho próprio do Cofre vem apenas do resgate do saldo acumulado.
+
+Cada colocação cria uma ReservaDePontos independente, compartilhada apenas pelos
+blocos daquela colocação. O saldo começa em zero e cresce uma vez por cada outra
+peça posicionada, inclusive a jogada que elimina seu último bloco. Hold, rotação,
+queda, tempo e projeção não acumulam fichas.
+
+Limpar só parte da peça não resgata o saldo; os blocos restantes continuam guardando
+o valor. Quando o último bloco desaparece (linha, bomba ou outro efeito), o saldo
+é resgatado uma única vez. Ele entra nas fichas da jogada antes das relíquias e dos
+multiplicadores normais, com um passo próprio na animação de pontuação.
+
+Exemplo: Cofre posicionado, depois três peças posicionadas = 30 fichas guardadas.
+Se a terceira jogada eliminar seu último bloco, ela recebe +30 fichas além da
+pontuação normal. Uma peça que é limpa imediatamente ao entrar não guarda fichas.
+
+Nova fase ou nova partida esvazia o tabuleiro e descarta as reservas sem pontuar.
+O recurso Peca e os EfeitoDePeca não guardam estado de execução nem saldo. O acúmulo
+é uma propriedade de pontuação da Peca, gerenciada pelo GameManager; efeitos físicos
+(por exemplo Areia) continuam independentes e podem ser combinados com ela.
+
+O Cofre faz parte da bolsa inicial configurada na cena e do catálogo de recompensas.
+Ele existe apenas no formato O: formato_fixo = true mantém o modelo também nas
+recompensas. Um conjunto de Cofres entrega três cópias independentes do mesmo O.
+Nas telas de recompensa e remoção, cópias idênticas aparecem agrupadas num único O,
+com a quantidade indicada por ×3, ×4 etc. O agrupamento não altera a bolsa nem o
+conjunto recebido; confirmar uma remoção retira somente uma cópia. Cofres com buffs
+ou propriedades diferentes continuam separados para permitir a escolha correta.
+A bolinha vermelha continua exibindo zero: representa os pontos base por bloco,
+e não as 10 fichas guardadas por cada nova peça posicionada.

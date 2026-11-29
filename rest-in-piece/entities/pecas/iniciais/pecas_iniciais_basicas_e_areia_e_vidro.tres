@@ -19,7 +19,9 @@
 [ext_resource type="Resource" uid="uid://h880f1iuhun8" path="res://entities/pecas/peca_vidro_j.tres" id="16_e81hx"]
 [ext_resource type="Resource" uid="uid://brl4o8rx0wu4t" path="res://entities/pecas/peca_vidro_l.tres" id="17_4c5db"]
 
+[ext_resource type="Resource" path="res://entities/pecas/peca_cofre_o.tres" id="18_cofre"]
+
 [resource]
 script = ExtResource("9_2lr3v")
-pecas = Array[ExtResource("1_5ybxp")]([ExtResource("2_yfq6n"), ExtResource("3_hsgf0"), ExtResource("4_2nqu3"), ExtResource("5_d688e"), ExtResource("6_e8g4f"), ExtResource("7_2e5s6"), ExtResource("8_jf76l"), ExtResource("9_7xobv"), ExtResource("10_o8hr0"), ExtResource("11_ia4aj"), ExtResource("12_6dg8t"), ExtResource("13_o2jve"), ExtResource("14_0yq85"), ExtResource("15_woncj"), ExtResource("16_e81hx"), ExtResource("17_4c5db")])
+pecas = Array[ExtResource("1_5ybxp")]([ExtResource("2_yfq6n"), ExtResource("3_hsgf0"), ExtResource("4_2nqu3"), ExtResource("5_d688e"), ExtResource("6_e8g4f"), ExtResource("7_2e5s6"), ExtResource("8_jf76l"), ExtResource("9_7xobv"), ExtResource("10_o8hr0"), ExtResource("11_ia4aj"), ExtResource("12_6dg8t"), ExtResource("13_o2jve"), ExtResource("14_0yq85"), ExtResource("15_woncj"), ExtResource("16_e81hx"), ExtResource("17_4c5db"), ExtResource("18_cofre")])
 metadata/_custom_type_script = "uid://cr7j46vgd4b62"

@@ -492,6 +492,11 @@ func _origem_do_passo(passo: PassoDePontuacao, registro: RegistroDePontuacao) ->
 		var centro: Vector2 = localizar_reliquia.call(passo.reliquia)
 		if centro != Vector2.INF:
 			return centro
+	if not passo.posicoes.is_empty():
+		var soma: Vector2 = Vector2.ZERO
+		for posicao in passo.posicoes:
+			soma += _posicao_do_bloco(posicao)
+		return soma / float(passo.posicoes.size())
 	return _centro_da_peca(registro)
 
 

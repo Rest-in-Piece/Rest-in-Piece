@@ -104,6 +104,8 @@ var pecas_extras_da_partida: int = 0  # somadas ao limite por efeitos (ex: relí
 # informações da jogada atual, consumidas quando a peça trava
 var linhas_pendentes: Array[LinhaPontuada] = []
 var tipo_spin_pendente: String = ""
+# Reservas que existiam antes da colocação atual e suas posições para a animação.
+var _reservas_da_jogada: Dictionary = {}
 
 func _ready():
 	assert(not fases.is_empty(), "defina ao menos uma fase em 'fases' no GameManager")
@@ -116,6 +118,7 @@ func _ready():
 	tabuleiro.peca_armazenada_alterada.connect(_on_peca_armazenada_alterada)
 	tabuleiro.spin_realizado.connect(_on_spin_realizado)
 	tabuleiro.peca_travando.connect(gerenciador_reliquias.processar_travamento)
+	tabuleiro.peca_travando.connect(_on_peca_travando)
 	tabuleiro.peca_travada.connect(_on_peca_travada)
 	gerenciador_reliquias.reliquias_alteradas.connect(_aplicar_regras)
 	gerenciador_reliquias.reliquias_alteradas.connect(_atualizar_hud_reliquias)
@@ -198,6 +201,7 @@ func _iniciar_fase():
 	linhas_pendentes = []
 	tipo_spin_pendente = ""
 	peca_armazenada = null
+	_reservas_da_jogada.clear()
 	pecas_posicionadas = 0
 	pecas_extras_da_partida = 0
 	
@@ -312,6 +316,37 @@ func _on_peca_armazenada_alterada(peca: Peca, _atlas_coords: Vector2i):
 	gerenciador_reliquias.processar_armazenamento(peca)
 
 
+func _on_peca_travando(travamento: TravamentoDePeca) -> void:
+	_reservas_da_jogada.clear()
+	for posicao in tabuleiro.blocos_fixados:
+		var reserva: ReservaDePontos = tabuleiro.blocos_fixados[posicao].reserva_de_pontos
+		if reserva == null or reserva.resgatada:
+			continue
+		if not _reservas_da_jogada.has(reserva):
+			# Uma vez por peça posicionada, independentemente dos blocos restantes.
+			reserva.acumular()
+			_reservas_da_jogada[reserva] = []
+		_reservas_da_jogada[reserva].append(posicao)
+	if travamento.peca.fichas_guardadas_por_peca > 0:
+		travamento.reserva_de_pontos = ReservaDePontos.new()
+		travamento.reserva_de_pontos.fichas_por_peca = travamento.peca.fichas_guardadas_por_peca
+
+
+func _resgatar_reservas_eliminadas(contexto: ContextoPontuacao) -> void:
+	var sobreviventes: Dictionary = {}
+	for bloco in tabuleiro.blocos_fixados.values():
+		if bloco.reserva_de_pontos != null:
+			sobreviventes[bloco.reserva_de_pontos] = true
+	for reserva: ReservaDePontos in _reservas_da_jogada:
+		if sobreviventes.has(reserva):
+			continue
+		var fichas: int = reserva.resgatar()
+		if fichas > 0:
+			contexto.adicionar_fichas(fichas)
+			contexto.alteracoes[-1].posicoes.assign(_reservas_da_jogada[reserva])
+	_reservas_da_jogada.clear()
+
+
 # toda peça que trava gera uma pontuação, com ou sem linhas destruídas
 func _on_peca_travada(peca: Peca, casas_hard_drop: int):
 	var contexto := ContextoPontuacao.new()
@@ -327,6 +362,7 @@ func _on_peca_travada(peca: Peca, casas_hard_drop: int):
 	tipo_spin_pendente = ""
 	
 	_aplicar_bonus_base_de_spin(contexto)
+	_resgatar_reservas_eliminadas(contexto)
 	gerenciador_reliquias.processar_pontuacao(contexto)
 	AutoBus.jogada_resolvida.emit(contexto)
 	
@@ -519,14 +555,14 @@ func _obter_conjuntos_de_pecas() -> Array[ConjuntoDePecas]:
 	return conjuntos
 
 
-# um conjunto = o tipo especial em PECAS_POR_CONJUNTO formatos diferentes sorteados
+# um conjunto = o tipo especial em formatos sorteados, ou cópias do seu formato fixo
 func _criar_conjunto(tipo_especial: Peca, formatos: Array[Peca]) -> ConjuntoDePecas:
 	var conjunto := ConjuntoDePecas.new()
 	conjunto.nome_do_tipo = tipo_especial.nome_do_tipo_especial if tipo_especial.nome_do_tipo_especial != "" else tipo_especial.nome
 	conjunto.descricao = tipo_especial.descricao
 	
-	# a bomba tem formato próprio: o conjunto é de bombas iguais
-	if tipo_especial.tipo_peca == "BOMBA":
+	# modelos de formato fixo (como o Cofre) e a bomba mantêm sua própria geometria
+	if tipo_especial.formato_fixo or tipo_especial.tipo_peca == "BOMBA":
 		for i in range(PECAS_POR_CONJUNTO):
 			conjunto.pecas.append(tipo_especial.criar_copia())
 		return conjunto
@@ -543,7 +579,7 @@ func _obter_formatos_comuns() -> Array[Peca]:
 	var formatos: Array[Peca] = []
 	var vistos: Dictionary = {}
 	for peca in tabuleiro.pecas.pecas:
-		if peca == null or not peca.efeitos.is_empty() or peca.tipo_peca == "BOMBA":
+		if peca == null or not peca.efeitos.is_empty() or peca.fichas_guardadas_por_peca > 0 or peca.tipo_peca == "BOMBA":
 			continue
 		if vistos.has(peca.tipo_peca):
 			continue
@@ -555,8 +591,8 @@ func _obter_formatos_comuns() -> Array[Peca]:
 # o tipo especial dá efeitos e visual; o formato dá tipo_peca e os ângulos
 func _criar_peca_de_recompensa(tipo_especial: Peca, formato: Peca) -> Peca:
 	var peca: Peca = tipo_especial.criar_copia()
-	if tipo_especial.tipo_peca == "BOMBA":
-		return peca  # a bomba tem formato próprio
+	if tipo_especial.formato_fixo or tipo_especial.tipo_peca == "BOMBA":
+		return peca
 	
 	peca.tipo_peca = formato.tipo_peca
 	peca.tabela_srs = "AUTO"

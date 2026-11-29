@@ -34,6 +34,8 @@
 [ext_resource type="AudioStream" uid="uid://cq3a5v3404b88" path="res://assets/audio/sound_track/2 Coral Reef/Week 26 - Seaside CORAL REEF.ogg" id="52_kknpv"]
 [ext_resource type="Script" uid="uid://b6glre0wt30xj" path="res://core/musica_dinamica.gd" id="53_8ropk"]
 [ext_resource type="PackedScene" path="res://ui/scenes/menu_pause.tscn" id="54_pause"]
+[ext_resource type="Resource" path="res://entities/pecas/peca_cofre_o.tres" id="55_cofre"]
+[ext_resource type="Texture2D" path="res://entities/pecas/texturas/cofre.svg" id="56_cofre_tiles"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uppkp"]
 texture = ExtResource("1_uppkp")
@@ -60,11 +62,17 @@ texture = ExtResource("21_areia_tiles")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cofre"]
+texture = ExtResource("56_cofre_tiles")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_wvnxi"]
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_uppkp")
 sources/1 = SubResource("TileSetAtlasSource_bomba")
 sources/2 = SubResource("TileSetAtlasSource_areia")
+sources/3 = SubResource("TileSetAtlasSource_cofre")
 
 [node name="GameManager" type="Node2D" unique_id=380485723]
 script = ExtResource("1_oismu")
@@ -75,7 +83,7 @@ som_completar_linha = Array[AudioStreamMP3]([ExtResource("17_kt7iu"), ExtResourc
 som_passar_fase = Array[AudioStreamMP3]([ExtResource("19_kknpv")])
 volume_completar_linha_db = 15.0
 volume_passar_fase_db = 15.0
-tipos_especiais_de_peca = Array[ExtResource("9_kier8")]([ExtResource("33_2kqy1"), ExtResource("38_k8mt6"), ExtResource("27_be5gn"), ExtResource("24_kknpv")])
+tipos_especiais_de_peca = Array[ExtResource("9_kier8")]([ExtResource("33_2kqy1"), ExtResource("38_k8mt6"), ExtResource("27_be5gn"), ExtResource("24_kknpv"), ExtResource("55_cofre")])
 config_modo_infinito = ExtResource("25_2kqy1")
 forcar_modo_infinito = true
 imprimir_previa_ao_iniciar = true
