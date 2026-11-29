@@ -74,7 +74,7 @@ theme_type_variation = &"Primario"
 text = "Modo Padrão"
 script = ExtResource("3_animacao")
 
-[node name="ModoInfinito" type="Button" parent="Menu/ContainerBotoes"]
+[node name="ModoInfinito" type="Button" parent="Menu/ContainerBotoes" unique_id=1460422810]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Modo Infinito"
@@ -214,6 +214,7 @@ autowrap_mode = 3
 [node name="TelaControles" parent="." unique_id=1201779897 instance=ExtResource("4_controles")]
 layout_mode = 1
 
-[node name="TelaConfiguracoes" parent="." instance=ExtResource("5_configuracoes")]
+[node name="TelaConfiguracoes" parent="." unique_id=868135968 instance=ExtResource("5_configuracoes")]
+layout_mode = 1
 
 [connection signal="pressed" from="Creditos/ContainerCreditos/Titulo/FecharCreditos" to="." method="_quando_botao_fechar_creditos_pressionado"]

@@ -11,6 +11,8 @@ const CAMINHO_MENU_PRINCIPAL: String = "res://ui/menu_inicial.tscn"
 @onready var botao_menu: Button = %VoltarAoMenu
 @onready var botao_sair: Button = %SairDoJogo
 @onready var centro_pausa: Control = $TelaPausa/Centro
+@onready var paineis: HBoxContainer = $TelaPausa/Centro/Paineis
+@onready var consulta_partida: PanelContainer = $TelaPausa/Centro/Paineis/ConsultaPartida
 @onready var tela_controles: Control = $TelaPausa/TelaControles
 @onready var tela_configuracoes: Control = $TelaPausa/TelaConfiguracoes
 var _controles_pelas_configuracoes: bool = false
@@ -25,6 +27,8 @@ func _ready() -> void:
 	tela_controles.fechou.connect(_quando_controles_fechados)
 	tela_configuracoes.fechou.connect(_quando_configuracoes_fechadas)
 	tela_configuracoes.editar_controles_solicitado.connect(_editar_controles_pelas_configuracoes)
+	tela_pausa.resized.connect(_ajustar_paineis)
+	_ajustar_paineis()
 
 
 func _process(_delta: float) -> void:
@@ -56,7 +60,9 @@ func pausar_jogo() -> void:
 	# Só esta camada continua ativa; tabuleiro, relíquias, animações e áudio pausam juntos.
 	get_tree().paused = true
 	aviso.hide()
+	_atualizar_consulta()
 	tela_pausa.show()
+	_ajustar_paineis.call_deferred()
 	botao_retomar.grab_focus()
 
 
@@ -88,6 +94,7 @@ func _quando_controles_fechados() -> void:
 		tela_configuracoes.botao_editar_controles.grab_focus()
 		return
 	centro_pausa.show()
+	_atualizar_consulta()
 	botao_controles.grab_focus()
 
 
@@ -100,7 +107,19 @@ func mostrar_configuracoes() -> void:
 
 func _quando_configuracoes_fechadas() -> void:
 	centro_pausa.show()
+	_atualizar_consulta()
 	botao_configuracoes.grab_focus()
+
+
+func _atualizar_consulta() -> void:
+	var jogo: Node = get_parent()
+	consulta_partida.atualizar(jogo.gerenciador_reliquias.reliquias,
+			jogo.bolsa_de_pecas, tabuleiro.tile_set)
+
+
+func _ajustar_paineis() -> void:
+	paineis.custom_minimum_size = Vector2(minf(1740.0, maxf(0.0, tela_pausa.size.x - 64.0)),
+			minf(860.0, maxf(0.0, tela_pausa.size.y - 64.0)))
 
 
 func _editar_controles_pelas_configuracoes() -> void:

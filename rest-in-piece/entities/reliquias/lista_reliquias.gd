@@ -13,6 +13,7 @@ signal reliquia_hover_iniciado(reliquia: Reliquia)
 signal reliquia_hover_encerrado
 
 const CENA_RELIQUIA_SLOT: PackedScene = preload("uid://4ba84tlnc5s8")
+const AGRUPAMENTO = preload("res://ui/reliquias/agrupamento_reliquias.gd")
 
 ## SÓ PARA O EDITOR: arraste os .tres aqui pra montar o visual. Em jogo é ignorado
 @export var reliquias_de_preview: Array[Reliquia] = []:
@@ -39,15 +40,33 @@ func _ready() -> void:
 func exibir(reliquias: Array[Reliquia]) -> void:
 	limpar()
 	
-	for reliquia in reliquias:
-		if reliquia == null:  # elemento vazio no array da prévia
-			continue
-		
+	for grupo in AGRUPAMENTO.agrupar(reliquias):
 		var slot := CENA_RELIQUIA_SLOT.instantiate() as ReliquiaSlot
 		add_child(slot)
-		slot.configurar(reliquia)
+		slot.configurar_grupo(grupo["reliquias"])
 		slot.hover_iniciado.connect(reliquia_hover_iniciado.emit)
 		slot.hover_encerrado.connect(reliquia_hover_encerrado.emit)
+
+
+func obter_quantidade_total() -> int:
+	var quantidade: int = 0
+	for slot: ReliquiaSlot in get_children():
+		quantidade += slot.reliquias.size()
+	return quantidade
+
+
+func obter_slot(reliquia: Reliquia) -> ReliquiaSlot:
+	for slot: ReliquiaSlot in get_children():
+		if slot.reliquias.has(reliquia):
+			return slot
+	return null
+
+
+func obter_slot_do_tipo(reliquia: Reliquia) -> ReliquiaSlot:
+	for slot: ReliquiaSlot in get_children():
+		if AGRUPAMENTO.mesmo_tipo(slot.reliquia, reliquia):
+			return slot
+	return null
 
 
 func limpar() -> void:

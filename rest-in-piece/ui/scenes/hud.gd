@@ -108,10 +108,9 @@ func cancelar_animacao_pontuacao() -> void:
 
 
 func _obter_centro_da_reliquia(reliquia: Reliquia) -> Vector2:
-	for slot in lista_reliquias.get_children():
-		var card := slot as ReliquiaSlot
-		if card != null and card.reliquia == reliquia:
-			return card.get_global_rect().get_center()
+	var slot: ReliquiaSlot = lista_reliquias.obter_slot(reliquia)
+	if slot != null:
+		return slot.get_global_rect().get_center()
 	return Vector2.INF
 
 
@@ -186,16 +185,16 @@ func _animar_label_fase_vencida(nome_da_fase: String) -> void:
 
 
 func _on_reliquia_escolhida_no_painel(reliquia: Reliquia, textura_origem: TextureRect) -> void:
-	var slots_antes: int = lista_reliquias.get_child_count()
+	var quantidade_antes: int = lista_reliquias.obter_quantidade_total()
 	
 	# o GameManager adquire a relíquia dentro deste emit (signals são síncronos), e a lista
 	# de relíquias já se reconstrói com ela antes da próxima linha
 	recompensa_reliquia_escolhida.emit(reliquia)
 	
-	# se o limite de relíquias impediu a aquisição, não há slot novo pra animar
-	var reliquia_entrou: bool = lista_reliquias.get_child_count() > slots_antes
+	# Uma cópia aceita aumenta a quantidade mesmo quando seu tipo já tem um slot.
+	var reliquia_entrou: bool = lista_reliquias.obter_quantidade_total() > quantidade_antes
 	if reliquia_entrou:
-		await _animar_reliquia_ate_a_lista(textura_origem)
+		await _animar_reliquia_ate_a_lista(textura_origem, reliquia)
 	
 	await get_tree().create_timer(PAUSA_APOS_VOO_RELIQUIA).timeout
 	await painel_recompensas.ocultar_com_animacao()
@@ -203,9 +202,9 @@ func _on_reliquia_escolhida_no_painel(reliquia: Reliquia, textura_origem: Textur
 	transicao_de_fase_concluida.emit()
 
 
-# a textura do card "voa" até a textura do slot novo, que foi o último a entrar na lista
-func _animar_reliquia_ate_a_lista(textura_origem: TextureRect) -> void:
-	var slot := lista_reliquias.get_child(-1) as ReliquiaSlot
+# A textura voa para o grupo correspondente, inclusive ao receber uma cópia repetida.
+func _animar_reliquia_ate_a_lista(textura_origem: TextureRect, reliquia: Reliquia) -> void:
+	var slot: ReliquiaSlot = lista_reliquias.obter_slot_do_tipo(reliquia)
 	if slot == null:
 		return
 	var textura_destino: TextureRect = slot.textura_rect
@@ -271,6 +270,9 @@ func atualizar_reliquias(reliquias: Array[Reliquia]):
 
 func mostrar_info_reliquia(reliquia: Reliquia):
 	label_nome_reliquia.text = reliquia.nome
+	var slot: ReliquiaSlot = lista_reliquias.obter_slot(reliquia)
+	if slot != null and slot.reliquias.size() > 1:
+		label_nome_reliquia.text += " %dx" % slot.reliquias.size()
 	label_descricao_reliquia.text = reliquia.descricao
 	painel_info_reliquia.show()
 	painel_info_reliquia.reset_size()

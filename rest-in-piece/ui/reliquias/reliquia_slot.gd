@@ -1,7 +1,7 @@
 
 
 @tool
-# card de UMA relíquia equipada. SÓ exibe a textura e avisa quando o mouse entra/sai.
+# card de um tipo de relíquia equipada, com a quantidade de cópias.
 # Quem mostra nome e descrição é o HUD. É @tool pra aparecer na prévia do editor.
 
 class_name ReliquiaSlot
@@ -11,8 +11,11 @@ signal hover_iniciado(reliquia: Reliquia)
 signal hover_encerrado
 
 @onready var textura_rect: TextureRect = %Textura
+@onready var marcador_quantidade: PanelContainer = %MarcadorQuantidade
+@onready var label_quantidade: Label = %Quantidade
 
 var reliquia: Reliquia
+var reliquias: Array[Reliquia] = []
 var _tween_ativacao: Tween
 
 
@@ -26,8 +29,15 @@ func _ready() -> void:
 
 
 func configurar(nova_reliquia: Reliquia) -> void:
-	reliquia = nova_reliquia
+	configurar_grupo([nova_reliquia])
+
+
+func configurar_grupo(copias: Array[Reliquia]) -> void:
+	reliquias.assign(copias)
+	reliquia = reliquias[0]
 	textura_rect.texture = reliquia.textura
+	label_quantidade.text = "%dx" % reliquias.size()
+	marcador_quantidade.visible = reliquias.size() > 1
 
 
 func _on_mouse_entered() -> void:
@@ -39,9 +49,9 @@ func _on_mouse_exited() -> void:
 	hover_encerrado.emit()
 
 
-# o gerenciador emite a MESMA instância que guarda, então comparar referência funciona
+# Qualquer instância do grupo pode ativar o mesmo ícone.
 func _on_reliquia_ativada(reliquia_ativada: Reliquia) -> void:
-	if reliquia_ativada != reliquia:
+	if not reliquias.has(reliquia_ativada):
 		return
 	
 	if _tween_ativacao != null and _tween_ativacao.is_valid():
