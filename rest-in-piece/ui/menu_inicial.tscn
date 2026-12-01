@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c8x1cijnwscbn" path="res://ui/animacao_botao.gd" id="3_animacao"]
 [ext_resource type="PackedScene" path="res://ui/scenes/tela_controles.tscn" id="4_controles"]
 [ext_resource type="PackedScene" path="res://ui/scenes/tela_configuracoes.tscn" id="5_configuracoes"]
+[ext_resource type="PackedScene" path="res://ui/tutorial/tela_tutorial.tscn" id="6_tutorial"]
 
 [node name="MenuInicial" type="Control" unique_id=1435540006]
 layout_mode = 3
@@ -62,7 +63,7 @@ anchor_bottom = 0.5
 offset_left = -260.0
 offset_top = -260.0
 offset_right = 260.0
-offset_bottom = 252.0
+offset_bottom = 404.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
@@ -78,6 +79,18 @@ script = ExtResource("3_animacao")
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Modo Infinito"
+script = ExtResource("3_animacao")
+
+[node name="Tutorial" type="Button" parent="Menu/ContainerBotoes"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "Tutorial"
+script = ExtResource("3_animacao")
+
+[node name="Guia" type="Button" parent="Menu/ContainerBotoes"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "Guia do jogo"
 script = ExtResource("3_animacao")
 
 [node name="Configuraçoes" type="Button" parent="Menu/ContainerBotoes" unique_id=2048110154]
@@ -215,6 +228,9 @@ autowrap_mode = 3
 layout_mode = 1
 
 [node name="TelaConfiguracoes" parent="." unique_id=868135968 instance=ExtResource("5_configuracoes")]
+layout_mode = 1
+
+[node name="TelaTutorial" parent="." instance=ExtResource("6_tutorial")]
 layout_mode = 1
 
 [connection signal="pressed" from="Creditos/ContainerCreditos/Titulo/FecharCreditos" to="." method="_quando_botao_fechar_creditos_pressionado"]

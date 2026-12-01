@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/tutorial/tela_tutorial.gd" id="1_tutorial"]
+[ext_resource type="Theme" path="res://ui/themes/rest_in_piece.tres" id="2_tema"]
+[ext_resource type="Script" path="res://ui/animacao_botao.gd" id="3_animacao"]
+
+[node name="TelaTutorial" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_tutorial")
+
+[node name="Veu" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.08, 0.12, 0.94)
+
+[node name="Painel" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 70.0
+offset_right = 1740.0
+offset_bottom = 1010.0
+theme_type_variation = &"Modal"
+
+[node name="Conteudo" type="VBoxContainer" parent="Painel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Cabecalho" type="HBoxContainer" parent="Painel/Conteudo"]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="Painel/Conteudo/Cabecalho"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ResultadoPixel"
+theme_override_font_sizes/font_size = 40
+text = "TUTORIAL"
+
+[node name="Progresso" type="Label" parent="Painel/Conteudo/Cabecalho"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecundarioPixel"
+theme_override_font_sizes/font_size = 24
+text = "01 / 06"
+vertical_alignment = 1
+
+[node name="Descricao" type="Label" parent="Painel/Conteudo"]
+layout_mode = 2
+theme_type_variation = &"Secundario"
+text = "Conheça as regras, explore os efeitos e prepare sua próxima jogada."
+autowrap_mode = 3
+
+[node name="Corpo" type="HBoxContainer" parent="Painel/Conteudo"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 28
+
+[node name="Indice" type="VBoxContainer" parent="Painel/Conteudo/Corpo"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Rotulo" type="Label" parent="Painel/Conteudo/Corpo/Indice"]
+layout_mode = 2
+theme_type_variation = &"SecundarioPixel"
+text = "ESCOLHA UM ASSUNTO"
+
+[node name="Navegacao" type="VBoxContainer" parent="Painel/Conteudo/Corpo/Indice"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Dica" type="Label" parent="Painel/Conteudo/Corpo/Indice"]
+layout_mode = 2
+theme_type_variation = &"Secundario"
+text = "Use o mouse ou Tab e Enter para navegar.\n\nEsc volta ao menu."
+autowrap_mode = 3
+
+[node name="Secao" type="VBoxContainer" parent="Painel/Conteudo/Corpo"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="TituloSecao" type="Label" parent="Painel/Conteudo/Corpo/Secao"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TituloClaro"
+theme_override_font_sizes/font_size = 32
+text = "PRIMEIROS PASSOS"
+autowrap_mode = 3
+
+[node name="Resumo" type="Label" parent="Painel/Conteudo/Corpo/Secao"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Secundario"
+autowrap_mode = 3
+
+[node name="Rolagem" type="ScrollContainer" parent="Painel/Conteudo/Corpo/Secao"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+
+[node name="ConteudoSecao" type="VBoxContainer" parent="Painel/Conteudo/Corpo/Secao/Rolagem"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Rodape" type="HBoxContainer" parent="Painel/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Voltar" type="Button" parent="Painel/Conteudo/Rodape"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 60)
+layout_mode = 2
+text = "VOLTAR AO MENU"
+script = ExtResource("3_animacao")
+
+[node name="EditarControles" type="Button" parent="Painel/Conteudo/Rodape"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+text = "EDITAR CONTROLES"
+script = ExtResource("3_animacao")
+
+[node name="Espaco" type="Control" parent="Painel/Conteudo/Rodape"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Anterior" type="Button" parent="Painel/Conteudo/Rodape"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 60)
+layout_mode = 2
+text = "ANTERIOR"
+script = ExtResource("3_animacao")
+
+[node name="Proximo" type="Button" parent="Painel/Conteudo/Rodape"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 60)
+layout_mode = 2
+theme_type_variation = &"PrimarioPixel"
+text = "PRÓXIMO"
+script = ExtResource("3_animacao")

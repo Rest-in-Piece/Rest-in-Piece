@@ -105,6 +105,11 @@ func _ready() -> void:
 	_som_uniao_pontuacao = _criar_som()
 
 
+func _exit_tree() -> void:
+	# Uma troca de cena também cancela as esperas e os voos ainda em andamento.
+	cancelar()
+
+
 # liga o animador ao painel de pontuação. Abre espaço, à direita do número da pontuação, pro
 # acumulador e o multiplicador: o label da pontuação passa a morar numa linha (HBox) ao lado
 # de uma área reservada

@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://core/tetris.tscn" id="1_partida"]
+[ext_resource type="Script" path="res://ui/tutorial/tutorial_jogavel.gd" id="2_tutorial"]
+[ext_resource type="Theme" path="res://ui/themes/rest_in_piece.tres" id="3_tema"]
+[ext_resource type="Script" path="res://ui/tutorial/indicador_teclas.gd" id="4_teclas"]
+
+[node name="TutorialJogavel" instance=ExtResource("1_partida")]
+script = ExtResource("2_tutorial")
+forcar_modo_infinito = false
+imprimir_previa_ao_iniciar = false
+pausar_tempo_ao_pontuar = false
+
+[node name="AlvosTutorial" type="TileMapLayer" parent="TabuleiroTileMap"]
+modulate = Color(1, 0.3, 0.55, 0.55)
+z_index = 2
+texture_filter = 1
+collision_enabled = false
+navigation_enabled = false
+
+[node name="Guia" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Painel" type="PanelContainer" parent="Guia"]
+offset_left = 77.0
+offset_top = 336.0
+offset_right = 677.0
+offset_bottom = 1052.0
+theme = ExtResource("3_tema")
+theme_type_variation = &"Modal"
+
+[node name="Conteudo" type="VBoxContainer" parent="Guia/Painel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ProgressoGuia" type="Label" parent="Guia/Painel/Conteudo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SecundarioPixel"
+theme_override_font_sizes/font_size = 20
+text = "TUTORIAL"
+
+[node name="TituloGuia" type="Label" parent="Guia/Painel/Conteudo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TituloClaro"
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3
+
+[node name="Rolagem" type="ScrollContainer" parent="Guia/Painel/Conteudo"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Textos" type="VBoxContainer" parent="Guia/Painel/Conteudo/Rolagem"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="ObjetivoGuia" type="Label" parent="Guia/Painel/Conteudo/Rolagem/Textos"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Claro"
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3
+
+[node name="InstrucoesGuia" type="Label" parent="Guia/Painel/Conteudo/Rolagem/Textos"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Secundario"
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
+
+[node name="ResultadoGuia" type="Label" parent="Guia/Painel/Conteudo/Rolagem/Textos"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Claro"
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.86, 0.95, 0.92, 1)
+autowrap_mode = 3
+
+[node name="TeclasGuia" type="VBoxContainer" parent="Guia/Painel/Conteudo"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_teclas")
+
+[node name="ContinuarGuia" type="Button" parent="Guia/Painel/Conteudo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_type_variation = &"PrimarioPixel"
+text = "COMEÇAR"
+
+[node name="Acoes" type="HBoxContainer" parent="Guia/Painel/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="RepetirGuia" type="Button" parent="Guia/Painel/Conteudo/Acoes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "REPETIR ETAPA"
+
+[node name="PularGuia" type="Button" parent="Guia/Painel/Conteudo/Acoes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "PULAR ETAPA"
+
+[node name="MenuGuia" type="Button" parent="Guia/Painel/Conteudo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "VOLTAR AO MENU"
