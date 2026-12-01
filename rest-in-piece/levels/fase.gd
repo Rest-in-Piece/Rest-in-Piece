@@ -1,14 +1,17 @@
 
-
 class_name Fase
 extends Resource
+
+## teto de velocidade de queda para qualquer fase. É aplicado também em jogo (RegrasJogo),
+## então a aceleração por linha destruída nunca ultrapassa este valor
+const VELOCIDADE_MAXIMA: float = 8.0
 
 ## nome exibido quando a fase é vencida. Vazio = "Fase N"
 @export var nome: String = ""
 @export var meta: int = 400
 ## quantas peças o jogador pode posicionar nesta fase
 @export var pecas_maximas: int = 50
-@export var velocidade_inicial: float = 4.0
+@export_range(0.1, 8.0, 0.1) var velocidade_inicial: float = 4.0
 @export var aceleracao: float = 0.1
 
 @export_category("Fixação da peça")

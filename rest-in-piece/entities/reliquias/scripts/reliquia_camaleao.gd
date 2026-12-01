@@ -1,5 +1,4 @@
 
-
 # "a cada x segundos a peça em jogo vira uma cópia de outra peça do saco, e essa cópia
 # ganha pontos por quadradinho (só nesta instância, a bolsa não é alterada). Se a nova
 # peça não couber, tenta outras. Se nenhuma couber, mantém a peça atual"
@@ -12,7 +11,7 @@ const TENTATIVAS_MAXIMAS: int = 3
 ## a cada quantos segundos a peça em jogo se transforma. Um valor por nível
 @export var intervalo_em_segundos_por_nivel: Array[float] = [3.0, 2.5, 2.0]
 ## pontos por quadradinho somados à cópia. Um valor por nível
-@export var pontos_extras_por_nivel: Array[int] = [5, 10, 15]
+@export var pontos_extras_por_nivel: Array[int] = [6, 10, 15]
 
 # estado da relíquia (sem @export, então cada cópia começa zerada). O tempo corre
 # continuamente: travar uma peça ou usar o hold não reinicia a contagem

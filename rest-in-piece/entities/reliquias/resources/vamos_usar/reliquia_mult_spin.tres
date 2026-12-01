@@ -12,9 +12,9 @@ region = Rect2(48, 32, 16, 16)
 
 [resource]
 script = ExtResource("1_o4eeb")
-multiplicador_adicional_por_nivel = Array[float]([1.0, 2.0, 3.0])
+multiplicador_adicional_por_nivel = Array[float]([3.0, 4.0, 5.0])
 spins_aceitos = Array[String](["T-Spin", "I-Spin", "J-Spin", "L-Spin", "O-Spin", "Z-Spin", "S-Spin"])
 nome = "Cajado de Vento"
-descricao = "Pontuar através de um Spin adiciona 1,0 ao multiplicador"
+descricao = "Pontuar através de um Spin adiciona 3,0 ao multiplicador"
 textura = SubResource("AtlasTexture_x6d2m")
 metadata/_custom_type_script = "uid://btkp103mmksgw"

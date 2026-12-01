@@ -1,11 +1,10 @@
 
-
 # "a cada x linhas destruídas, +1 peça no limite da fase"
 class_name ReliquiaPecasMaximasPorLinhas
 extends Reliquia
 
 ## a cada quantas linhas destruídas a relíquia concede +1 peça. Um valor por nível
-@export var linhas_por_peca_por_nivel: Array[int] = [6, 4, 2]
+@export var linhas_por_peca_por_nivel: Array[int] = [2, 2, 1]
 
 # estado da relíquia: linhas contadas que ainda não viraram peça
 var linhas_acumuladas: int = 0

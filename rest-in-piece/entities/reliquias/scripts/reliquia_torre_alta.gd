@@ -1,14 +1,13 @@
 
-
-# "as linhas de baixo não concedem pontos, mas a partir de uma certa altura o
-# multiplicador é muito maior"
+# "a linha do chão não concede pontos, mas as linhas pontuadas a partir de uma certa altura
+# recebem muito multiplicador"
 class_name ReliquiaTorreAlta
 extends Reliquia
 
 ## linhas de baixo que NÃO pontuam (altura 1 até este valor). Um valor por nível
-@export var linhas_zeradas_por_nivel: Array[int] = [3, 2, 1]
+@export var linhas_zeradas_por_nivel: Array[int] = [1, 1, 1]
 ## a partir desta altura (1 = baixo, 20 = topo) a linha concede o multiplicador extra
-@export var altura_minima_bonus_por_nivel: Array[int] = [8, 7, 6]
+@export var altura_minima_bonus_por_nivel: Array[int] = [3, 3, 2]
 ## multiplicador somado por linha que atinge a altura mínima
 @export var multiplicador_bonus_por_nivel: Array[float] = [3.0, 4.0, 5.0]
 

@@ -7,6 +7,6 @@
 [resource]
 script = ExtResource("1_2uq76")
 nome = "Colar da Transformação"
-descricao = "A cada 3 segundos, a peça atual se transforma em outra aleatória do saco e recebe 5 pontos extras"
+descricao = "A cada 3 segundos, a peça atual se transforma em outra aleatória do saco e recebe 6 pontos extras por bloco"
 textura = ExtResource("3_6rtnr")
 metadata/_custom_type_script = "uid://c2hy7fbhnwdhf"

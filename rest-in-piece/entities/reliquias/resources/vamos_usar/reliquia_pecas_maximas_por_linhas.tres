@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("1_hnpt2")
-linhas_por_peca_por_nivel = Array[int]([4, 3, 2])
+linhas_por_peca_por_nivel = Array[int]([2, 2, 1])
 nome = "Bússola Mágica"
-descricao = "A cada 4 linhas completadas, aumenta em 1 o número máximo de peças da fase atual"
+descricao = "A cada 2 linhas completadas, aumenta em 1 o número máximo de peças da fase atual"
 textura = ExtResource("2_bwdmi")
 metadata/_custom_type_script = "uid://c2q7c1pj5g8a8"

@@ -1,10 +1,9 @@
 
-
 # "realizar um Spin concede pontos instantâneos", mesmo sem linhas destruídas
 class_name ReliquiaPontosPorSpin
 extends Reliquia
 
-@export var fichas_por_spin_por_nivel: Array[int] = [50, 100, 200]
+@export var fichas_por_spin_por_nivel: Array[int] = [150, 250, 400]
 
 ## deixe vazio pra aceitar qualquer spin. Ex: ["T-Spin"]
 @export var spins_aceitos: Array[String] = []

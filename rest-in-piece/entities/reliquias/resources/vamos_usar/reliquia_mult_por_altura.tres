@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_qy24p")
 nome = "Pena de Cocatrice"
-descricao = "Ao pontuar, aumenta em 0,05 o modificador para cada quadrado de distância em relação ao chão"
+descricao = "Ao pontuar, aumenta em 0,2 o multiplicador para cada quadrado de distância da linha em relação ao chão"
 textura = ExtResource("2_6xkf3")
 metadata/_custom_type_script = "uid://ckukjya1jm6ae"

@@ -7,6 +7,6 @@
 [resource]
 script = ExtResource("1_xasu6")
 nome = "Compasso do Giro Eterno"
-descricao = "Realizar um Spin adiciona 50 pontos a cada bloco da peça"
+descricao = "Realizar um Spin adiciona 150 pontos à jogada, antes do multiplicador"
 textura = ExtResource("2_upc2t")
 metadata/_custom_type_script = "uid://bf335q4b8vyu8"

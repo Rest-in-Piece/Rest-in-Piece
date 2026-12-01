@@ -1,6 +1,7 @@
 
 # pequeno círculo no canto superior direito de uma visualização de peça, com os pontos de
 # CADA bloco dela. Só entra nas telas de bolsa/recompensa (nunca no HUD da partida).
+# Peças cujos blocos nunca pontuam (ex: bomba) não recebem o indicador.
 # Uso: IndicadorPontosPeca.anexar_a(controle_pai, peca)
 
 class_name IndicadorPontosPeca
@@ -14,8 +15,11 @@ const COR_TEXTO: Color = Color(0.98, 0.98, 0.99)
 
 
 # o pai precisa ser um Control que NÃO seja Container (ex: TextureRect, Button), pra o
-# indicador poder ficar ancorado no canto
+# indicador poder ficar ancorado no canto. Devolve null se a peça não pontua por bloco
 static func anexar_a(pai: Control, peca: Peca) -> IndicadorPontosPeca:
+	if not peca.pontua_blocos():
+		return null
+	
 	var indicador := IndicadorPontosPeca.new()
 	pai.add_child(indicador)
 	indicador.configurar(peca)

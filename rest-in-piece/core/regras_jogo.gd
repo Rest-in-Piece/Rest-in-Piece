@@ -15,7 +15,8 @@ var multiplicador_base_spin: float = 1.0
 
 static func criar_a_partir_da_fase(fase: Fase, velocidade_atual: float) -> RegrasJogo:
 	var regras := RegrasJogo.new()
-	regras.velocidade = velocidade_atual
+	# a aceleração por linha pode empurrar a velocidade acima do teto: aqui ela é limitada
+	regras.velocidade = minf(velocidade_atual, Fase.VELOCIDADE_MAXIMA)
 	regras.total_etapas_fixacao = fase.total_etapas_fixacao
 	regras.max_resets_fixacao = fase.max_resets_fixacao
 	regras.pecas_maximas = fase.pecas_maximas

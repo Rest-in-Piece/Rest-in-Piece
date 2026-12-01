@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_02xme")
 nome = "Âncora Dourada"
-descricao = "Ao usar a queda rápida, a peça recebe 1 ponto extra para cada casa percorrida"
+descricao = "Ao usar a queda rápida, cada bloco da peça recebe 2 pontos extras a cada 5 casas percorridas"
 textura = ExtResource("2_yp2le")
 metadata/_custom_type_script = "uid://dprihij3ff4rc"

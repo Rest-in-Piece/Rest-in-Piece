@@ -1,0 +1,128 @@
+BALANCEAMENTO
+=============
+
+Este documento registra COMO os números de relíquias, peças especiais e fases foram escolhidos,
+pra que dê pra reajustar depois sem recomeçar do zero. Os valores vêm de um simulador (pasta
+tools/simulador_balanceamento) que reimplementa as regras do tetris.gd, do GameManager e do
+GerenciadorDeReliquias. O jogador simulado é uma IA heurística com ruído; NÃO é um jogador real.
+Use os números como ordem de grandeza e confirme jogando.
+
+PERFIS DE JOGADOR SIMULADOS
+---------------------------
+  casual   ~6 linhas em 30 peças (velocidade 1, sem relíquias)   relíquias escolhidas ao acaso
+  médio    ~8,8 linhas                                            relíquias escolhidas ao acaso
+  bom      ~9,5 linhas                                            escolhe as relíquias melhores
+  expert   ~10,5 linhas                                           escolhe as relíquias melhores
+Premissas: 4% de spin por peça (médio), tempo de decisão de 1 a 3 s por peça, bomba/fantasma usadas
+de forma razoável, hard drop sempre. Quanto maior a velocidade, mais o jogador erra. Nas recompensas
+o jogador escolhe relíquia em 70% das fases (se ainda houver slot) e conjunto de peças no resto.
+
+QUANTAS RELÍQUIAS O JOGADOR TEM EM CADA FASE
+---------------------------------------------
+O jogo começa com 1 (reliquias_iniciais: Gauntlets/Combo) e dá no máximo 1 por fase vencida;
+o limite é GerenciadorDeReliquias.MAX_RELIQUIAS = 5. A última fase não tem recompensa.
+  fase                 1  2  3  4  5  6+
+  máximo possível      1  2  3  4  5  5
+  esperado (70%)      1.0  1.7  2.3  3.0  3.8  4.3
+Se as relíquias iniciais mudarem, desloque a linha. Com 5 relíquias o poder de relíquias para de
+crescer; daí em diante só os conjuntos de peças (e a remoção de peças) evoluem a build.
+
+IMPACTO ESPERADO DAS RELÍQUIAS (pontuação com a build / sem relíquias nem conjuntos)
+-----------------------------------------------------------------------------------
+Jogador médio, mediana, mesma configuração de fase (peças e velocidade) dos dois lados:
+  fase  relíq.  sem build   com build   multiplicador
+   1    1.0      1425        1657       x1.16
+   2    1.7      1425        2162       x1.52
+   3    2.3      1382        2332       x1.69
+   4    3.0      1323        2346       x1.77
+   5    3.8      1281        2647       x2.07
+   6    4.3      1214        2750       x2.26
+   7    4.6      1120        2916       x2.60
+   8    4.8      1096        2983       x2.72
+   9    4.9       998        2852       x2.86
+  10    5.0       998        3057       x3.06
+  11    5.0       998        2875       x2.88
+  12    5.0       998        2620       x2.63
+  13    5.0       926        2802       x3.03
+  14    5.0       784        2490       x3.17
+  15    5.0       759        2471       x3.25
+  16    5.0       714        2148       x3.01
+  17    5.0       758        2155       x2.84
+  18    5.0       704        2070       x2.94
+Meta de design: x1,2 com 1 relíquia, ~x2 com 4 a 5, ~x3 com build completa e conjuntos.
+
+IMPACTO ISOLADO DE CADA RELÍQUIA (nível 1, sobre quem não tem nenhuma)
+------------------------------------------------------------------
+                                  30 peças, vel. 2   24 peças, vel. 4,5
+  Âncora Dourada (hard drop)            +55%               +29%     perde força com a velocidade
+  Balança do Conhecimento               +28%               +28%     só as 3 primeiras peças guardadas
+  Colar da Transformação                +34%               +40%
+  Gauntlets (combo)                     +19%               +20%     cresce muito pra quem encadeia
+  Pena de Cocatrice (altura)            +43%               +50%     cresce pra quem joga alto
+  Cajado de Vento (mult. spin)          +27%               +31%     depende de fazer spins
+  Bússola Mágica (peças por linha)      +21%               +15%     vale mais nas fases de poucas peças
+  Compasso do Giro Eterno               +27%               +33%     depende de fazer spins
+  Olho que Tudo Vê (torre)              +48%               +83%     SÓ pra quem sacrifica a linha do chão
+As relíquias de arquétipo (altura, torre) são as mais fortes de propósito: exigem mudar o estilo.
+Se uma relíquia nova ficar fora de +15% a +55% nessas duas condições, reveja o valor.
+
+PEÇAS ESPECIAIS
+---------------
+Impacto de acrescentar um conjunto de 3 peças ao saco, contra 3 peças comuns (mesmas condições):
+                       30 peças, vel. 2    24 peças, vel. 4,5     valor escolhido
+  Areia                      +4%                +14%             12 pontos por bloco (era 10)
+  Vidro                     +19%                 +4%             multiplicador x1,25 (era x1,5)
+  Fantasma                   +6%                +18%             14 pontos por bloco (era 10)
+  Bomba                      -4%                 -1%             não consome limite de peças
+Vidro: o multiplicador de cada vidro compõe dentro da linha (x1,5 dava +41% por conjunto, e as 3
+peças de vidro do saco inicial já valiam muito). Bomba: gastando uma peça do limite ela custava
+-14% a -18% por conjunto, qualquer que fosse o raio (1 a 3). Sem gastar, fica neutra e vira uma
+peça de segurança/descarga. O balão de pontos por bloco não aparece mais pra ela.
+
+FASES DO MODO PADRÃO (18 fases, foco rotativo a cada 3)
+------------------------------------------------------
+  fases 1-3 e 10-12   META sobe forte; peças e velocidade quase fixas
+  fases 4-6 e 13-15   PEÇAS caem (30 -> 26, 26 -> 21); meta quase fixa
+  fases 7-9 e 16-18   VELOCIDADE sobe (1,5 -> 4,5, 5,2 -> 6,0); meta quase fixa
+A aceleração por linha, a fixação e os resets também endurecem aos poucos. O teto de velocidade é
+Fase.VELOCIDADE_MAXIMA = 8,0 (aplicado em RegrasJogo, então vale mesmo com a aceleração).
+
+  fase   meta  peças  veloc.  acel.  fixação  resets    chance de vencer a fase (e de chegar viva)
+                                                        casual      médio       bom        expert
+    1    400    30    1.0   0.10     100     15     95% ( 95%)  100% (100%)  100% (100%)  100% (100%)
+    2    650    30    1.0   0.10     100     15     92% ( 87%)   99% ( 99%)  100% (100%)  100% (100%)
+    3    900    30    1.2   0.10     100     15     90% ( 77%)   98% ( 96%)  100% (100%)  100% (100%)
+    4   1000    28    1.2   0.10     100     15     83% ( 65%)   95% ( 92%)  100% (100%)  100% (100%)
+    5   1050    27    1.4   0.10     100     15     95% ( 65%)   95% ( 89%)  100% (100%)  100% (100%)
+    6   1100    26    1.5   0.10     100     15     92% ( 60%)   90% ( 82%)  100% (100%)  100% (100%)
+    7   1150    26    2.5   0.12      95     14     95% ( 58%)   94% ( 79%)  100% (100%)  100% (100%)
+    8   1200    26    3.5   0.14      90     13     87% ( 53%)   98% ( 76%)  100% (100%)  100% (100%)
+    9   1250    26    4.5   0.16      85     12     77% ( 47%)   92% ( 70%)  100% (100%)  100% (100%)
+   10   1450    26    4.5   0.16      85     12     78% ( 37%)   92% ( 66%)  100% (100%)  100% (100%)
+   11   1700    26    4.5   0.16      85     12     63% ( 30%)   85% ( 60%)  100% (100%)  100% (100%)
+   12   1950    26    4.5   0.16      85     12     67% ( 25%)   85% ( 57%)  100% (100%)   98% ( 98%)
+   13   2000    24    4.8   0.18      80     11     60% ( 22%)   79% ( 48%)   98% ( 98%)  100% ( 98%)
+   14   2050    22    4.8   0.18      80     11     52% ( 18%)   70% ( 38%)   97% ( 97%)   98% ( 95%)
+   15   2100    21    5.0   0.18      80     11     50% ( 17%)   65% ( 30%)   85% ( 85%)   95% ( 90%)
+   16   2100    21    5.2   0.20      75     10     47% ( 17%)   54% ( 16%)   98% ( 85%)   92% ( 82%)
+   17   2150    21    5.6   0.20      70      9     53% ( 13%)   51% ( 11%)   98% ( 83%)  100% ( 82%)
+   18   2250    21    6.0   0.20      65      8     35% ( 10%)   38% (  8%)   90% ( 77%)   92% ( 78%)
+Chance de zerar o modo: casual 10%, médio 8%, bom 77%, expert 78%.
+Pontuação (mediana, jogador médio) cresce de ~1,7 mil na fase 1 para ~3 mil no meio e cai pra ~2 mil
+no fim, porque as peças e a velocidade passam a pesar mais que as relíquias: por isso as metas das
+fases 13-18 ficam quase planas (~2000 a 2250). Pra deixar o fim mais fácil, baixe essas metas.
+
+MODO INFINITO (parâmetros em modo_infinito/config_modo_infinito.gd, NÃO alterados)
+---------------------------------------------------------------------------------
+Fase em que cada perfil morre (mediana) com as relíquias e peças atuais:
+  casual 9    médio 10    bom 13    expert 13
+Os valores das relíquias foram escolhidos pra isso: com os valores antigos o médio morria na fase 9
+e o bom na 11. A meta cresce x1,25 por fase, então cada +25% de poder vale ~1 fase.
+
+COMO REAJUSTAR
+--------------
+  - Uma relíquia forte/fraca demais: mude o valor do nível 1 (Array 'por_nivel') e a descrição do .tres.
+  - Metas das fases: edite levels/fase_N.tres. Cada +10% de meta tira ~5 a 8 pontos percentuais de
+    chance de vitória do jogador médio nas fases do meio.
+  - Simulador: tools/simulador_balanceamento (python3 prog.py medio 80 0 saida.json; python3 metas.py '[...]').
+    Os valores ficam em sim.VAL e prog.FINAL. Mantenha-os iguais aos .tres.

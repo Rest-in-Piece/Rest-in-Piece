@@ -5,8 +5,8 @@
 
 [resource]
 script = ExtResource("1_talqb")
-multiplicador_bonus_por_nivel = Array[float]([2.0, 3.0, 4.0])
+multiplicador_bonus_por_nivel = Array[float]([3.0, 4.0, 5.0])
 nome = "O Olho que Tudo Vê"
-descricao = "Linhas pontuadas em altura 8 ou superior recebem +2 de multiplicador. Porém, as 3 primeiras linhas inferiores do tabuleiro nunca concedem pontos"
+descricao = "Linhas pontuadas na altura 3 ou superior recebem +3 de multiplicador. Porém, a linha do chão nunca concede pontos"
 textura = ExtResource("2_ab7tn")
 metadata/_custom_type_script = "uid://d0n1k7yerjoch"

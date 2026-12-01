@@ -113,6 +113,21 @@ func obter_cor_visual() -> Color:
 			cor *= efeito.cor_visual()
 	return cor
 
+# false quando os blocos da peça nunca pontuam (ex: bomba). Qualquer efeito pode vetar.
+# As telas de recompensa/bolsa não mostram o balão de pontos dessas peças
+func pontua_blocos() -> bool:
+	for efeito in efeitos:
+		if efeito != null and not efeito.pontua_proprios_blocos():
+			return false
+	return true
+
+# false quando travar a peça não gasta uma das peças do limite da fase (ex: bomba)
+func consome_limite_de_pecas() -> bool:
+	for efeito in efeitos:
+		if efeito != null and not efeito.consome_limite_de_pecas():
+			return false
+	return true
+
 
 # ---------- hooks (repassados aos efeitos, na ordem da lista) ----------
 

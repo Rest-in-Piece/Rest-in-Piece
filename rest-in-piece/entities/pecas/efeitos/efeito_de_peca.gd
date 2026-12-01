@@ -43,6 +43,18 @@ func cor_visual() -> Color:
 	return Color.WHITE
 
 
+# ---------- consultas de pontuação e limite (a Peca combina as respostas) ----------
+
+# false: os blocos desta peça nunca chegam a pontuar (ex: bomba, que some ao travar).
+# As telas de recompensa/bolsa não mostram o balão de pontos por bloco dessa peça
+func pontua_proprios_blocos() -> bool:
+	return true
+
+# false: travar esta peça NÃO gasta uma das peças do limite da fase
+func consome_limite_de_pecas() -> bool:
+	return true
+
+
 # ---------- ciclo da peça ----------
 
 # chamado quando a peça vai ser registrada no tabuleiro (e na projeção). Devolve só as
