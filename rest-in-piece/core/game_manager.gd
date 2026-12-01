@@ -368,7 +368,9 @@ func _on_peca_travada(peca: Peca, casas_hard_drop: int):
 	
 	# a lógica é atualizada na hora; só a EXIBIÇÃO espera a animação
 	pontuacao += contexto.obter_pontuacao_final()
-	pecas_posicionadas += 1
+	# a bomba não completa linhas e não gasta uma das peças do limite
+	if peca.consome_limite_de_pecas():
+		pecas_posicionadas += 1
 	pecas_extras_da_partida += contexto.pecas_extras
 	_atualizar_hud_pecas()
 	

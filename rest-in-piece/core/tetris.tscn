@@ -29,14 +29,28 @@
 [ext_resource type="AudioStream" uid="uid://b5utjj0exl5yj" path="res://assets/audio/sound_fx/Som unir pontos Rest in Piece.mp3" id="27_24u3u"]
 [ext_resource type="Resource" uid="uid://l02b6fdwtjps" path="res://entities/pecas/peca_vidro_i.tres" id="27_be5gn"]
 [ext_resource type="AudioStream" uid="uid://ef6qyv1j80es" path="res://assets/audio/sound_fx/Som unir pontos 2 Rest in Piece.mp3" id="28_jqg6c"]
-[ext_resource type="Resource" uid="uid://byl3fdfuio1u0" path="res://entities/pecas/iniciais/pecas_iniciais_basicas_e_areia_e_vidro.tres" id="30_be5gn"]
 [ext_resource type="Resource" uid="uid://bo4axfoyhkolh" path="res://entities/pecas/peca_areia_j.tres" id="33_2kqy1"]
+[ext_resource type="Resource" uid="uid://up55awb1u8a6" path="res://entities/pecas/iniciais/pecas_iniciais_basicas.tres" id="35_jhpw1"]
 [ext_resource type="Resource" uid="uid://cnkvho2uyvvef" path="res://entities/pecas/peca_fantasma_j.tres" id="38_k8mt6"]
 [ext_resource type="AudioStream" uid="uid://cq3a5v3404b88" path="res://assets/audio/sound_track/2 Coral Reef/Week 26 - Seaside CORAL REEF.ogg" id="52_kknpv"]
 [ext_resource type="Script" uid="uid://b6glre0wt30xj" path="res://core/musica_dinamica.gd" id="53_8ropk"]
 [ext_resource type="PackedScene" path="res://ui/scenes/menu_pause.tscn" id="54_pause"]
 [ext_resource type="Resource" path="res://entities/pecas/peca_cofre_o.tres" id="55_cofre"]
-[ext_resource type="Texture2D" path="res://entities/pecas/texturas/cofre.svg" id="56_cofre_tiles"]
+[ext_resource type="Texture2D" uid="uid://biicovj8fd8qs" path="res://entities/pecas/texturas/cofre.svg" id="56_cofre_tiles"]
+[ext_resource type="Resource" uid="uid://cngb4ir7f6hfw" path="res://levels/fase_5.tres" id="fase_5"]
+[ext_resource type="Resource" uid="uid://bhlprohd3eylm" path="res://levels/fase_6.tres" id="fase_6"]
+[ext_resource type="Resource" uid="uid://6bydw7lnxoqk" path="res://levels/fase_7.tres" id="fase_7"]
+[ext_resource type="Resource" uid="uid://b4a0vh6pnv06d" path="res://levels/fase_8.tres" id="fase_8"]
+[ext_resource type="Resource" path="res://levels/fase_9.tres" id="fase_9"]
+[ext_resource type="Resource" path="res://levels/fase_10.tres" id="fase_10"]
+[ext_resource type="Resource" path="res://levels/fase_11.tres" id="fase_11"]
+[ext_resource type="Resource" path="res://levels/fase_12.tres" id="fase_12"]
+[ext_resource type="Resource" path="res://levels/fase_13.tres" id="fase_13"]
+[ext_resource type="Resource" path="res://levels/fase_14.tres" id="fase_14"]
+[ext_resource type="Resource" path="res://levels/fase_15.tres" id="fase_15"]
+[ext_resource type="Resource" path="res://levels/fase_16.tres" id="fase_16"]
+[ext_resource type="Resource" path="res://levels/fase_17.tres" id="fase_17"]
+[ext_resource type="Resource" path="res://levels/fase_18.tres" id="fase_18"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uppkp"]
 texture = ExtResource("1_uppkp")
@@ -77,9 +91,8 @@ sources/3 = SubResource("TileSetAtlasSource_cofre")
 
 [node name="GameManager" type="Node2D" unique_id=380485723]
 script = ExtResource("1_oismu")
-fases = Array[ExtResource("2_aril8")]([ExtResource("10_wlauo"), ExtResource("4_noosx"), ExtResource("5_jtwxc"), ExtResource("6_tij57")])
+fases = Array[ExtResource("2_aril8")]([ExtResource("10_wlauo"), ExtResource("4_noosx"), ExtResource("5_jtwxc"), ExtResource("6_tij57"), ExtResource("fase_5"), ExtResource("fase_6"), ExtResource("fase_7"), ExtResource("fase_8"), ExtResource("fase_9"), ExtResource("fase_10"), ExtResource("fase_11"), ExtResource("fase_12"), ExtResource("fase_13"), ExtResource("fase_14"), ExtResource("fase_15"), ExtResource("fase_16"), ExtResource("fase_17"), ExtResource("fase_18")])
 reliquias_disponiveis = Array[ExtResource("3_wjvaw")]([ExtResource("8_mvxeb"), ExtResource("9_2kqy1"), ExtResource("4_kier8"), ExtResource("11_vk4ph"), ExtResource("12_qkqby"), ExtResource("5_la0xn"), ExtResource("14_jhpw1"), ExtResource("15_24u3u"), ExtResource("16_jqg6c")])
-reliquias_iniciais = Array[ExtResource("3_wjvaw")]([ExtResource("11_vk4ph")])
 som_passar_fase = Array[AudioStreamMP3]([ExtResource("19_kknpv")])
 volume_completar_linha_db = 15.0
 volume_passar_fase_db = 15.0
@@ -103,7 +116,7 @@ scale = Vector2(1.28, 1.28)
 tile_map_data = PackedByteArray("AAAAAAAAAAAHAAAAAAAAAAEAAAAHAAAAAAAAAAIAAAAHAAAAAAAAAAMAAAAHAAAAAAAAAAQAAAAHAAAAAAAAAAUAAAAHAAAAAAAAAAYAAAAHAAAAAAAAAAcAAAAHAAAAAAAAAAgAAAAHAAAAAAAAAAkAAAAHAAAAAAAAAAoAAAAHAAAAAAAAAAsAAAAHAAAAAAAAAAwAAAAHAAAAAAAAAA0AAAAHAAAAAAAAAA4AAAAHAAAAAAAAAA8AAAAHAAAAAAAAABAAAAAHAAAAAAAAABEAAAAHAAAAAAAAABIAAAAHAAAAAAAAABMAAAAHAAAAAAAAABQAAAAHAAAAAAAAABUAAAAHAAAAAAABAAAAAAAHAAAAAAABABUAAAAHAAAAAAACAAAAAAAHAAAAAAACABUAAAAHAAAAAAADAAAAAAAHAAAAAAADABUAAAAHAAAAAAAEAAAAAAAHAAAAAAAEABUAAAAHAAAAAAAFAAAAAAAHAAAAAAAFABUAAAAHAAAAAAAGAAAAAAAHAAAAAAAGABUAAAAHAAAAAAAHAAAAAAAHAAAAAAAHABUAAAAHAAAAAAAIAAAAAAAHAAAAAAAIABUAAAAHAAAAAAAJAAAAAAAHAAAAAAAJABUAAAAHAAAAAAAKAAAAAAAHAAAAAAAKABUAAAAHAAAAAAALAAAAAAAHAAAAAAALAAEAAAAHAAAAAAALAAIAAAAHAAAAAAALAAMAAAAHAAAAAAALAAQAAAAHAAAAAAALAAUAAAAHAAAAAAALAAYAAAAHAAAAAAALAAcAAAAHAAAAAAALAAgAAAAHAAAAAAALAAkAAAAHAAAAAAALAAoAAAAHAAAAAAALAAsAAAAHAAAAAAALAAwAAAAHAAAAAAALAA0AAAAHAAAAAAALAA4AAAAHAAAAAAALAA8AAAAHAAAAAAALABAAAAAHAAAAAAALABEAAAAHAAAAAAALABIAAAAHAAAAAAALABMAAAAHAAAAAAALABQAAAAHAAAAAAALABUAAAAHAAAAAAABABQAAAADAAAAAAACABQAAAADAAAAAAABABMAAAADAAAAAAACABMAAAADAAAAAAADABMAAAADAAAAAAAIABMAAAADAAAAAAAJABQAAAADAAAAAAAJABMAAAADAAAAAAAKABMAAAADAAAAAAAKABQAAAADAAAAAAAHABMAAAADAAAAAAAEABMAAAADAAAAAAADABQAAAADAAAAAAAEABQAAAADAAAAAAABABIAAAADAAAAAAACABIAAAADAAAAAAADABIAAAADAAAAAAAEABIAAAADAAAAAAAEABEAAAADAAAAAAADABEAAAADAAAAAAACABEAAAADAAAAAAABABEAAAADAAAAAAAGABEAAAADAAAAAAAHABEAAAADAAAAAAAIABEAAAADAAAAAAAJABEAAAADAAAAAAAKABEAAAADAAAAAAAJABIAAAADAAAAAAAIABIAAAADAAAAAAAHABIAAAADAAAAAAAKABIAAAADAAAAAAAHABQAAAADAAAAAAAIABQAAAADAAAAAAABABAAAAADAAAAAAACABAAAAADAAAAAAADABAAAAADAAAAAAAEABAAAAADAAAAAAAGABAAAAADAAAAAAAHABAAAAADAAAAAAAIABAAAAADAAAAAAAJABAAAAADAAAAAAAKABAAAAADAAAAAAAFABIAAAADAAAAAAABAA8AAAADAAAAAAACAA8AAAADAAAAAAADAA8AAAADAAAAAAAEAA8AAAADAAAAAAAGAA8AAAADAAAAAAAHAA8AAAADAAAAAAAIAA8AAAADAAAAAAAJAA8AAAADAAAAAAAKAA8AAAADAAAAAAA=")
 tile_set = SubResource("TileSet_wvnxi")
 script = ExtResource("2_uppkp")
-pecas = ExtResource("30_be5gn")
+pecas = ExtResource("35_jhpw1")
 
 [node name="ProjecaoPeca" type="TileMapLayer" parent="TabuleiroTileMap" unique_id=1962068956]
 modulate = Color(1, 1, 1, 0.25)
