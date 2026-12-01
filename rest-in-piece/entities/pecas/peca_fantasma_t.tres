@@ -3,12 +3,16 @@
 [ext_resource type="Script" uid="uid://bpwodnk3jua2h" path="res://entities/pecas/peca.gd" id="1_peca"]
 [ext_resource type="Script" uid="uid://iupcfct7kksr" path="res://entities/pecas/efeitos/efeito_de_peca.gd" id="2_base"]
 [ext_resource type="Resource" path="res://entities/pecas/efeitos/efeito_fantasma.tres" id="3_efeito"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
+[ext_resource type="Resource" uid="uid://diej7umqox2f8" path="res://assets/visual_fx/pecas/resources/rastro_violeta.tres" id="vfx_0_rastro_violeta"]
+[ext_resource type="Resource" uid="uid://cagp08hmwofc7" path="res://assets/visual_fx/pecas/scripts/novos/efeito_visual_escuridao.tres" id="vfx_1_escuridao"]
 
 [resource]
 script = ExtResource("1_peca")
 nome = "Fantasma_t"
 pontos_por_bloco = 14
 efeitos = Array[ExtResource("2_base")]([ExtResource("3_efeito")])
+efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_rastro_violeta"), ExtResource("vfx_1_escuridao")])
 nome_do_tipo_especial = "Fantasma"
 descricao = "Atravessa blocos. Pode ser posicionada na posição atual apertando \"F\". Cada bloco vale 14 pontos"
 tipo_peca = "T"

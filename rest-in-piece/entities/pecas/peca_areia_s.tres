@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bpwodnk3jua2h" path="res://entities/pecas/peca.gd" id="1_peca"]
 [ext_resource type="Script" uid="uid://iupcfct7kksr" path="res://entities/pecas/efeitos/efeito_de_peca.gd" id="2_base"]
 [ext_resource type="Resource" path="res://entities/pecas/efeitos/efeito_areia.tres" id="3_efeito"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
+[ext_resource type="Resource" uid="uid://f4jgwn0vwgpi" path="res://assets/visual_fx/pecas/resources/impacto_poeira.tres" id="vfx_0_impacto_poeira"]
 
 [resource]
 script = ExtResource("1_peca")
@@ -10,6 +12,7 @@ nome = "Areia_s"
 id_fonte_tiles = 2
 pontos_por_bloco = 12
 efeitos = Array[ExtResource("2_base")]([ExtResource("3_efeito")])
+efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_impacto_poeira")])
 nome_do_tipo_especial = "Areia"
 descricao = "Cada bloco de areia tem gravidade própria, fazendo-os cair sempre que possível. Cada bloco vale 12 pontos"
 tipo_peca = "S"

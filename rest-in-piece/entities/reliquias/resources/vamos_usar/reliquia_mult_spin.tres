@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ReliquiaMultiplicadorSpin" format=3 uid="uid://dnlkfvxu7q45c"]
 
-[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="1_1ydik"]
-[ext_resource type="Script" uid="uid://btkp103mmksgw" path="res://entities/reliquias/scripts/reliquia_mult_spin.gd" id="1_o4eeb"]
+[ext_resource type="Script" uid="uid://btkp103mmksgw" path="res://entities/reliquias/scripts/reliquia_mult_spin.gd" id="1_script"]
+[ext_resource type="Resource" path="res://assets/visual_fx/pecas/resources/rastro_azul.tres" id="vfx_0_rastro_azul"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vygui"]
 load_path = "res://.godot/imported/Magic_Items_01_pack_FREE-16x16.png-15f39e7dcf3b1163351a8a2472acde2c.ctex"
@@ -11,10 +12,12 @@ atlas = SubResource("CompressedTexture2D_vygui")
 region = Rect2(48, 32, 16, 16)
 
 [resource]
-script = ExtResource("1_o4eeb")
+script = ExtResource("1_script")
 multiplicador_adicional_por_nivel = Array[float]([3.0, 4.0, 5.0])
 spins_aceitos = Array[String](["T-Spin", "I-Spin", "J-Spin", "L-Spin", "O-Spin", "Z-Spin", "S-Spin"])
 nome = "Cajado de Vento"
 descricao = "Pontuar através de um Spin adiciona 3,0 ao multiplicador"
 textura = SubResource("AtlasTexture_x6d2m")
+efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_rastro_azul")])
+efeitos_de_ativacao = Array[int]([8])
 metadata/_custom_type_script = "uid://btkp103mmksgw"

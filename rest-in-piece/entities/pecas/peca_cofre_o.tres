@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="Peca" format=3]
 
 [ext_resource type="Script" path="res://entities/pecas/peca.gd" id="1_peca"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
+[ext_resource type="Resource" uid="uid://2ne04mnqc8nm" path="res://assets/visual_fx/pecas/resources/efeito_brilho.tres" id="vfx_0_efeito_brilho"]
 
 [resource]
 script = ExtResource("1_peca")
@@ -9,6 +11,7 @@ coords_no_atlas = Vector2i(0, 0)
 id_fonte_tiles = 3
 pontos_por_bloco = 0
 fichas_guardadas_por_peca = 10
+efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_efeito_brilho")])
 formato_fixo = true
 nome_do_tipo_especial = "Cofre"
 descricao = "Existe apenas no formato O e seus blocos têm zero pontos base. Guarda 10 fichas por peça posicionada depois dela e resgata o saldo quando seu último bloco é eliminado."

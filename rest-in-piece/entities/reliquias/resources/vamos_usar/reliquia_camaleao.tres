@@ -1,12 +1,15 @@
 [gd_resource type="Resource" script_class="ReliquiaCamaleao" format=3 uid="uid://cq88sffr85rka"]
 
-[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="1_2dxo8"]
-[ext_resource type="Script" uid="uid://c2hy7fbhnwdhf" path="res://entities/reliquias/scripts/reliquia_camaleao.gd" id="1_2uq76"]
-[ext_resource type="Texture2D" uid="uid://cloqih0pbk0n5" path="res://entities/reliquias/texturas/usar/Portal1.png" id="3_6rtnr"]
+[ext_resource type="Script" uid="uid://c2hy7fbhnwdhf" path="res://entities/reliquias/scripts/reliquia_camaleao.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cloqih0pbk0n5" path="res://entities/reliquias/texturas/usar/Portal1.png" id="tex"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
+[ext_resource type="Resource" path="res://assets/visual_fx/pecas/resources/cintilar_queda.tres" id="vfx_0_cintilar_queda"]
 
 [resource]
-script = ExtResource("1_2uq76")
+script = ExtResource("1_script")
 nome = "Colar da Transformação"
 descricao = "A cada 3 segundos, a peça atual se transforma em outra aleatória do saco e recebe 6 pontos extras por bloco"
-textura = ExtResource("3_6rtnr")
+textura = ExtResource("tex")
+efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_cintilar_queda")])
+efeitos_de_ativacao = Array[int]([3])
 metadata/_custom_type_script = "uid://c2hy7fbhnwdhf"

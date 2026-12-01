@@ -1,7 +1,11 @@
 [gd_resource type="Resource" script_class="ReliquiaRitmoAcelerado" format=3 uid="uid://bt4olj5i6cv4c"]
 
-[ext_resource type="Script" uid="uid://3lvts85edlbn" path="res://entities/reliquias/scripts/reliquia_ritmo_acelerado.gd" id="1_jffpl"]
+[ext_resource type="Script" uid="uid://3lvts85edlbn" path="res://entities/reliquias/scripts/reliquia_ritmo_acelerado.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
+[ext_resource type="Resource" path="res://assets/visual_fx/pecas/resources/rastro_ciano.tres" id="vfx_0_rastro_ciano"]
 
 [resource]
-script = ExtResource("1_jffpl")
+script = ExtResource("1_script")
+efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_rastro_ciano")])
+efeitos_de_ativacao = Array[int]([9])
 metadata/_custom_type_script = "uid://3lvts85edlbn"

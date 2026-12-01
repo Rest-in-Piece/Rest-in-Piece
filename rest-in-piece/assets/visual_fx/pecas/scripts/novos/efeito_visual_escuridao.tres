@@ -7,6 +7,7 @@ script = ExtResource("1_6vjl6")
 duracao = 0.4
 tempo_dissipacao = 0.2
 nome = "Escuridão"
+modo = 1
 cor = Color(0.3680513, 0.20411697, 0.6098415, 1)
 intensidade = 0.3
 metadata/_custom_type_script = "uid://c4iifsgvcqf0t"
