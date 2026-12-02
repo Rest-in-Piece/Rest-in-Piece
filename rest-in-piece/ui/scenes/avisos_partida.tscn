@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scenes/avisos_partida.gd" id="1_avisos"]
+[ext_resource type="Theme" path="res://ui/themes/rest_in_piece.tres" id="2_tema"]
+
+[sub_resource type="StyleBoxFlat" id="Cartao"]
+bg_color = Color(0.2, 0.219608, 0.305882, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.196078, 0.298039, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 14.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="Borda"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8, 0.14902, 0.286275, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="AvisosPartida" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_avisos")
+
+[node name="FaixaTopo" type="ColorRect" parent="."]
+visible = false
+mouse_filter = 2
+color = Color(0.8, 0.14902, 0.286275, 0.05)
+
+[node name="Moldura" type="Panel" parent="."]
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Borda")
+
+[node name="Cartoes" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(272, 0)
+offset_left = 101.0
+offset_top = 548.0
+offset_right = 373.0
+offset_bottom = 800.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="PoucasPecas" type="PanelContainer" parent="Cartoes"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Cartoes/PoucasPecas"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Titulo" type="Label" parent="Cartoes/PoucasPecas/Conteudo"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ResultadoPixel"
+theme_override_font_sizes/font_size = 22
+text = "RESTAM 5 PEÇAS"
+autowrap_mode = 3
+
+[node name="Descricao" type="Label" parent="Cartoes/PoucasPecas/Conteudo"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Secundario"
+text = "Atenção à meta desta fase."
+autowrap_mode = 3
+
+[node name="PilhaAlta" type="PanelContainer" parent="Cartoes"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Cartoes/PilhaAlta"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Titulo" type="Label" parent="Cartoes/PilhaAlta/Conteudo"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"ResultadoPixel"
+theme_override_font_sizes/font_size = 22
+text = "PILHA ALTA"
+autowrap_mode = 3
+
+[node name="Descricao" type="Label" parent="Cartoes/PilhaAlta/Conteudo"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Secundario"
+text = "4 linhas livres no topo."
+autowrap_mode = 3

@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://d3ybes8wxy1kb" path="res://ui/recompensas/escolha_tipo_recompensa.tscn" id="16_x4d27"]
 [ext_resource type="PackedScene" uid="uid://b80rqqaqh8q74" path="res://ui/recompensas/painel_recompensas_pecas.tscn" id="17_bsvi0"]
 [ext_resource type="Texture2D" path="res://entities/pecas/texturas/cofre.svg" id="18_cofre_tiles"]
+[ext_resource type="PackedScene" path="res://ui/scenes/avisos_partida.tscn" id="19_avisos"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7aupu"]
 texture = ExtResource("8_tiles")
@@ -401,6 +402,9 @@ visible = false
 [node name="PainelRecompensasPecas" parent="." unique_id=1917107851 instance=ExtResource("17_bsvi0")]
 unique_name_in_owner = true
 visible = false
+
+[node name="AvisosPartida" parent="." instance=ExtResource("19_avisos")]
+layout_mode = 1
 
 [node name="LabelVocePassouDeFase" type="Label" parent="." unique_id=330233249]
 unique_name_in_owner = true

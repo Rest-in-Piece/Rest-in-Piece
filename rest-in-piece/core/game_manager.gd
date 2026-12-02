@@ -119,6 +119,7 @@ func _ready():
 	tabuleiro.linhas_destruidas.connect(_on_linhas_destruidas)
 	tabuleiro.blocos_explodidos.connect(_on_blocos_explodidos)
 	tabuleiro.fim_de_jogo.connect(_on_fim_de_jogo)
+	tabuleiro.blocos_fixados_alterados.connect(_atualizar_risco_pilha)
 	tabuleiro.proxima_peca_sorteada.connect(hud.atualizar_proxima_peca)
 	tabuleiro.peca_armazenada_alterada.connect(hud.atualizar_peca_armazenada)
 	tabuleiro.peca_armazenada_alterada.connect(_on_peca_armazenada_alterada)
@@ -225,6 +226,7 @@ func _iniciar_fase():
 	# dá início ao tabuleiro
 	_aplicar_regras()
 	tabuleiro.novo_jogo()
+	hud.iniciar_avisos_partida()
 
 
 # chamado pelo HUD quando a vitória e a recompensa terminaram de ser exibidas
@@ -294,6 +296,15 @@ func obter_pecas_maximas() -> int:
 
 func _atualizar_hud_pecas():
 	hud.atualizar_pecas(pecas_posicionadas, obter_pecas_maximas())
+
+
+func _atualizar_risco_pilha() -> void:
+	# A peça ativa e a projeção também usam tiles; só os dados fixados indicam a pilha.
+	var linhas_livres: int = tabuleiro.LINHAS
+	for posicao: Vector2i in tabuleiro.blocos_fixados:
+		if tabuleiro.posicao_esta_no_tabuleiro(posicao):
+			linhas_livres = mini(linhas_livres, posicao.y - 1)
+	hud.atualizar_altura_pilha(linhas_livres)
 
 
 func _on_linhas_destruidas(linhas: Array[LinhaPontuada]):

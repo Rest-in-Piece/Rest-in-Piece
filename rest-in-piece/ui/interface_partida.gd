@@ -54,6 +54,7 @@ func _organizar() -> void:
 	recompensas.position = tela / 2.0 - recompensas.size / 2.0
 	
 	if not Engine.is_editor_hint():
+		_hud.get_node("AvisosPartida").organizar(Rect2(origem, tamanho), esquerdo + Vector2(-LARGURA_PAINEL - ESPACO, 412))
 		_hud.centralizar_previas()
 		_hud.ajustar_valores_numericos()
 

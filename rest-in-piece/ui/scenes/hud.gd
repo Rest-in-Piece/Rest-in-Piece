@@ -23,6 +23,8 @@ const DURACAO_SAIDA_LABEL: float = 0.35
 const DURACAO_VOO_RELIQUIA: float = 0.55
 const PAUSA_APOS_VOO_RELIQUIA: float = 0.35
 
+@export var avisos_de_risco_habilitados: bool = true
+
 @onready var label_perdeu: Label = $Perdeu
 @onready var label_venceu: Label = $Venceu
 @onready var label_fase_vencida: Label = %LabelVocePassouDeFase
@@ -44,6 +46,7 @@ const PAUSA_APOS_VOO_RELIQUIA: float = 0.35
 @onready var escolha_tipo_recompensa: EscolhaTipoRecompensa = %EscolhaTipoRecompensa
 @onready var painel_recompensas_pecas: PainelRecompensasPecas = %PainelRecompensasPecas
 @onready var composicao: Control = $Composicao
+@onready var avisos_partida: Control = $AvisosPartida
 
 # o que a fase oferece, guardado até o jogador escolher o tipo de recompensa
 var _reliquias_oferecidas: Array[Reliquia] = []
@@ -55,6 +58,8 @@ var animador_pontuacao: AnimadorDePontuacao
 
 
 func _ready() -> void:
+	avisos_partida.configurar_contador(label_pecas)
+	avisos_partida.configurar_painel_proxima($Panel)
 	botao_novo_jogo.pressed.connect(_on_botao_novo_jogo_pressed)
 	lista_reliquias.reliquia_hover_iniciado.connect(mostrar_info_reliquia)
 	lista_reliquias.reliquia_hover_encerrado.connect(esconder_info_reliquia)
@@ -94,6 +99,15 @@ func atualizar_rotulo_da_fase(texto: String):
 
 func atualizar_pecas(posicionadas: int, maximas: int):
 	label_pecas.text = "%d / %d" % [posicionadas, maximas]
+	avisos_partida.atualizar_pecas(posicionadas, maximas)
+
+
+func atualizar_altura_pilha(linhas_livres: int) -> void:
+	avisos_partida.atualizar_altura_pilha(linhas_livres)
+
+
+func iniciar_avisos_partida() -> void:
+	avisos_partida.definir_em_partida(avisos_de_risco_habilitados)
 
 
 func _mostrar_pontuacao(valor: int) -> void:
@@ -115,6 +129,7 @@ func _obter_centro_da_reliquia(reliquia: Reliquia) -> Vector2:
 
 
 func esconder_telas_de_fim():
+	avisos_partida.reiniciar()
 	label_perdeu.hide()
 	label_venceu.hide()
 	label_fase_vencida.hide()
@@ -125,6 +140,7 @@ func esconder_telas_de_fim():
 	_sincronizar_modal()
 
 func mostrar_tela_derrota(fase_alcancada: int = 0):
+	avisos_partida.definir_em_partida(false)
 	label_perdeu.text = "Você Perdeu!" if fase_alcancada <= 0 else "Você Perdeu!\nFase %d" % fase_alcancada
 	label_perdeu.show()
 	botao_novo_jogo.show()
@@ -165,6 +181,7 @@ func mostrar_vitoria_final(nome_da_fase: String) -> void:
 
 
 func _animar_label_fase_vencida(nome_da_fase: String) -> void:
+	avisos_partida.definir_em_partida(false)
 	label_fase_vencida.text = FORMATO_TEXTO_FASE_VENCIDA % nome_da_fase
 	label_fase_vencida.modulate.a = 0.0
 	label_fase_vencida.scale = Vector2(0.6, 0.6)

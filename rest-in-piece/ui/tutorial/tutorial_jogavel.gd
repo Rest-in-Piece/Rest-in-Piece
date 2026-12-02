@@ -50,6 +50,7 @@ var _pulso_continuar: Tween
 
 
 func _ready() -> void:
+	hud.avisos_de_risco_habilitados = false
 	pausar_tempo_ao_pontuar = false
 	super._ready()
 	alvos.tile_set = tabuleiro.tile_set
