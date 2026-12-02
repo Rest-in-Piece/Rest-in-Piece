@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/selecao/selecao_personagem.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://dtqvo4n3jagms" path="res://ui/themes/rest_in_piece.tres" id="2_tema"]
+[ext_resource type="Script" path="res://entities/personagens/scripts/personagem.gd" id="3_personagem"]
+[ext_resource type="Resource" path="res://entities/personagens/resources/morgana.tres" id="4_morgana"]
+[ext_resource type="Resource" path="res://entities/personagens/resources/thalrion.tres" id="5_thalrion"]
+[ext_resource type="Resource" path="res://entities/personagens/resources/aurelius.tres" id="6_aurelius"]
+
+[node name="SelecaoPersonagem" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_script")
+personagens = Array[ExtResource("3_personagem")]([ExtResource("4_morgana"), ExtResource("5_thalrion"), ExtResource("6_aurelius")])

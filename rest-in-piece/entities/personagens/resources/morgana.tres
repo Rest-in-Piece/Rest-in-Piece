@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Personagem" format=3]
+
+[ext_resource type="Script" path="res://entities/personagens/scripts/personagem.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/personagens/morgana.png" id="2_retrato"]
+[ext_resource type="Resource" path="res://entities/personagens/resources/ultimate_morgana.tres" id="3_ultimate"]
+
+[resource]
+script = ExtResource("1_script")
+nome = "Morgana"
+titulo = "A Coveira"
+descricao = "Calma e de humor seco, age com cautela nos momentos mais difíceis. Estilo defensivo: salva a partida quando a pilha está perto do topo."
+retrato = ExtResource("2_retrato")
+habilidade = ExtResource("3_ultimate")

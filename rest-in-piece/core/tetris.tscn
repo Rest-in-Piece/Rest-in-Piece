@@ -36,7 +36,7 @@
 [ext_resource type="Script" uid="uid://b6glre0wt30xj" path="res://core/musica_dinamica.gd" id="53_8ropk"]
 [ext_resource type="PackedScene" path="res://ui/scenes/menu_pause.tscn" id="54_pause"]
 [ext_resource type="Resource" path="res://entities/pecas/peca_cofre_o.tres" id="55_cofre"]
-[ext_resource type="Texture2D" path="res://entities/pecas/texturas/cofre.svg" id="56_cofre_tiles"]
+[ext_resource type="Texture2D" uid="uid://biicovj8fd8qs" path="res://entities/pecas/texturas/cofre.svg" id="56_cofre_tiles"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uppkp"]
 texture = ExtResource("1_uppkp")

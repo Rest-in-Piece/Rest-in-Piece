@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HabilidadeTransmutacao" format=3]
+
+[ext_resource type="Script" path="res://entities/personagens/scripts/habilidade_transmutacao.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nome = "Transmutação"
+descricao = "Converte a peça em jogo em uma peça especial aleatória."
+tempo_de_recarga = 20.0

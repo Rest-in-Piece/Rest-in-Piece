@@ -16,6 +16,7 @@ const ACOES_CONTROLE: Dictionary = {
 	"cair_imediatamente": "Queda imediata",
 	"armazenar_peca": "Armazenar ou trocar uma peça",
 	"materializar_fantasma": "Materializar a peça Fantasma",
+	"ativar_habilidade": "Usar a habilidade do personagem",
 }
 
 var volumes: Dictionary = VOLUMES_PADRAO.duplicate()

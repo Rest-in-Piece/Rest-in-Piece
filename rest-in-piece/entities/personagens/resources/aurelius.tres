@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Personagem" format=3]
+
+[ext_resource type="Script" path="res://entities/personagens/scripts/personagem.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/personagens/aurelius.png" id="2_retrato"]
+[ext_resource type="Resource" path="res://entities/personagens/resources/ultimate_aurelius.tres" id="3_ultimate"]
+
+[resource]
+script = ExtResource("1_script")
+nome = "Aurelius"
+titulo = "O Alquimista"
+descricao = "O Alquimista do Caos: empolgado e distraído, vive testando experimentos imprevisíveis que \"quase explodem\"."
+retrato = ExtResource("2_retrato")
+habilidade = ExtResource("3_ultimate")

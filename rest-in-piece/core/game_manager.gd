@@ -110,6 +110,12 @@ var _reservas_da_jogada: Dictionary = {}
 func _ready():
 	assert(not fases.is_empty(), "defina ao menos uma fase em 'fases' no GameManager")
 	
+	# personagem escolhido na seleção (devolve false se foi preciso voltar a ela)
+	if not PersonagemDaPartida.instalar(self):
+		return
+		
+		
+	
 	tabuleiro.linhas_destruidas.connect(_on_linhas_destruidas)
 	tabuleiro.blocos_explodidos.connect(_on_blocos_explodidos)
 	tabuleiro.fim_de_jogo.connect(_on_fim_de_jogo)
@@ -153,13 +159,17 @@ func _process(delta: float):
 
 # tenta as candidatas propostas pela relíquia, em ordem, até alguma caber no tabuleiro.
 # Se nenhuma couber, a peça atual é mantida
+
 func _aplicar_substituicao_de_peca(contexto: ContextoDeTempo):
+	# peça criada pela habilidade do personagem não é trocada pelas relíquias (ex: Camaleão)
+	if tabuleiro.peca.has_meta(PersonagemDaPartida.META_PECA_PROTEGIDA):
+		return
+	
 	for candidata in contexto.candidatas_substituicao:
 		if tabuleiro.substituir_peca_atual(candidata):
-			# a relíquia só é considerada ativa se a troca de fato aconteceu
-			AutoBus.reliquia_ativada.emit(contexto.reliquia_proponente)
-			return
-
+					# a relíquia só é considerada ativa se a troca de fato aconteceu
+					AutoBus.reliquia_ativada.emit(contexto.reliquia_proponente)
+					return
 
 # começa uma PARTIDA do zero: volta pra primeira fase e reseta bolsa de peças e relíquias.
 # A bolsa inicial é EXATAMENTE a lista "pecas" exportada no tetris.gd (TabuleiroTileMap):

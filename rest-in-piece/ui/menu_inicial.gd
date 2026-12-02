@@ -3,12 +3,14 @@ class_name MenuIncial
 
 const CENA_DO_JOGO: String = "res://core/tetris.tscn"
 const CENA_DO_TUTORIAL: String = "res://ui/tutorial/tutorial_jogavel.tscn"
+const CENA_DA_SELECAO: String = "res://ui/selecao/selecao_personagem.tscn"  
 
 @onready var tela_controles: Control = $TelaControles
 @onready var tela_configuracoes: Control = $TelaConfiguracoes
 @onready var tela_tutorial: Control = $TelaTutorial
 var _controles_pelas_configuracoes: bool = false
 var _controles_pelo_tutorial: bool = false
+
 
 func _ready() -> void:
 	tela_controles.fechou.connect(_quando_controles_fechados)
@@ -49,10 +51,11 @@ func _quando_botao_menu_precionado(_botao: Button) -> void:
 		"Sair":
 			get_tree().quit()
 
-
+	
 func _iniciar_partida(modo: ConfigPartida.Modo) -> void:
 	ConfigPartida.modo = modo
-	get_tree().change_scene_to_file(CENA_DO_JOGO)
+	get_tree().change_scene_to_file(CENA_DA_SELECAO) 
+	
 
 
 func _quando_botao_fechar_creditos_pressionado() -> void:

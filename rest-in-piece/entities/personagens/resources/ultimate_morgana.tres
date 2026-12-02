@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HabilidadeLimparTopo" format=3]
+
+[ext_resource type="Script" path="res://entities/personagens/scripts/habilidade_limpar_topo.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nome = "Limpeza de Cova"
+descricao = "Remove os 3 blocos mais altos do tabuleiro, sem pontuar."
+tempo_de_recarga = 60.0
+quantidade_de_blocos = 3
