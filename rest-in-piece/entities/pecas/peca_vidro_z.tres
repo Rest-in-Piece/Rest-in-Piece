@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bpwodnk3jua2h" path="res://entities/pecas/peca.gd" id="1_peca"]
 [ext_resource type="Script" uid="uid://iupcfct7kksr" path="res://entities/pecas/efeitos/efeito_de_peca.gd" id="2_base"]
 [ext_resource type="Resource" path="res://entities/pecas/efeitos/efeito_vidro.tres" id="3_efeito"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
+[ext_resource type="Resource" uid="uid://bgl7p1y7a6oym" path="res://assets/visual_fx/pecas/resources/cintilar_prata.tres" id="vfx_0_cintilar_prata"]
 
 [resource]
 script = ExtResource("1_peca")
@@ -10,6 +12,7 @@ nome = "Vidro_Z"
 coords_no_atlas = Vector2i(8, 0)
 multiplicador_por_bloco = 1.25
 efeitos = Array[ExtResource("2_base")]([ExtResource("3_efeito")])
+efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_cintilar_prata")])
 nome_do_tipo_especial = "Vidro"
 descricao = "Aumenta em 25% o multiplicador da linha ao pontuar. Porém, quebra ao ter uma peça posicionada em cima"
 tipo_peca = "Z"

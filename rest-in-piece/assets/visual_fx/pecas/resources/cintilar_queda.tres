@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EfeitoVisualCintilar" format=3]
+
+[ext_resource type="Script" uid="uid://1res82d58br8" path="res://assets/visual_fx/pecas/scripts/efeito_visual_cintilar.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nome = "Cintilar Queda"
+modo = 0
+cor = Color(0.7, 0.55, 1, 1)
+intensidade = 0.5

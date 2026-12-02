@@ -1,5 +1,4 @@
 
-
 @tool
 # card de um tipo de relíquia equipada, com a quantidade de cópias.
 # Quem mostra nome e descrição é o HUD. É @tool pra aparecer na prévia do editor.
@@ -52,6 +51,16 @@ func _on_mouse_exited() -> void:
 # Qualquer instância do grupo pode ativar o mesmo ícone.
 func _on_reliquia_ativada(reliquia_ativada: Reliquia) -> void:
 	if not reliquias.has(reliquia_ativada):
+		return
+	
+	# efeitos de card configurados na relíquia (RELIQUIA_*). Os PECA_* são do tabuleiro
+	var tocou_efeito_de_card: bool = false
+	for efeito in reliquia_ativada.efeitos_de_ativacao:
+		if not Reliquia.efeito_eh_da_peca(efeito):
+			EfeitosNaReliquia.tocar(self, efeito)
+			tocou_efeito_de_card = true
+	# o pop de escala brigaria com o Flip/Pulo, então só roda quando não há efeito de card
+	if tocou_efeito_de_card:
 		return
 	
 	if _tween_ativacao != null and _tween_ativacao.is_valid():

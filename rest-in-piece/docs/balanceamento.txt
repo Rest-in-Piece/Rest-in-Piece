@@ -53,7 +53,7 @@ Meta de design: x1,2 com 1 relíquia, ~x2 com 4 a 5, ~x3 com build completa e co
 
 IMPACTO ISOLADO DE CADA RELÍQUIA (nível 1, sobre quem não tem nenhuma)
 ------------------------------------------------------------------
-                                  30 peças, vel. 2   24 peças, vel. 4,5
+								  30 peças, vel. 2   24 peças, vel. 4,5
   Âncora Dourada (hard drop)            +55%               +29%     perde força com a velocidade
   Balança do Conhecimento               +28%               +28%     só as 3 primeiras peças guardadas
   Colar da Transformação                +34%               +40%
@@ -69,7 +69,7 @@ Se uma relíquia nova ficar fora de +15% a +55% nessas duas condições, reveja 
 PEÇAS ESPECIAIS
 ---------------
 Impacto de acrescentar um conjunto de 3 peças ao saco, contra 3 peças comuns (mesmas condições):
-                       30 peças, vel. 2    24 peças, vel. 4,5     valor escolhido
+					   30 peças, vel. 2    24 peças, vel. 4,5     valor escolhido
   Areia                      +4%                +14%             12 pontos por bloco (era 10)
   Vidro                     +19%                 +4%             multiplicador x1,25 (era x1,5)
   Fantasma                   +6%                +18%             14 pontos por bloco (era 10)
@@ -88,16 +88,16 @@ A aceleração por linha, a fixação e os resets também endurecem aos poucos. 
 Fase.VELOCIDADE_MAXIMA = 8,0 (aplicado em RegrasJogo, então vale mesmo com a aceleração).
 
   fase   meta  peças  veloc.  acel.  fixação  resets    chance de vencer a fase (e de chegar viva)
-                                                        casual      médio       bom        expert
-    1    400    30    1.0   0.10     100     15     95% ( 95%)  100% (100%)  100% (100%)  100% (100%)
-    2    650    30    1.0   0.10     100     15     92% ( 87%)   99% ( 99%)  100% (100%)  100% (100%)
-    3    900    30    1.2   0.10     100     15     90% ( 77%)   98% ( 96%)  100% (100%)  100% (100%)
-    4   1000    28    1.2   0.10     100     15     83% ( 65%)   95% ( 92%)  100% (100%)  100% (100%)
-    5   1050    27    1.4   0.10     100     15     95% ( 65%)   95% ( 89%)  100% (100%)  100% (100%)
-    6   1100    26    1.5   0.10     100     15     92% ( 60%)   90% ( 82%)  100% (100%)  100% (100%)
-    7   1150    26    2.5   0.12      95     14     95% ( 58%)   94% ( 79%)  100% (100%)  100% (100%)
-    8   1200    26    3.5   0.14      90     13     87% ( 53%)   98% ( 76%)  100% (100%)  100% (100%)
-    9   1250    26    4.5   0.16      85     12     77% ( 47%)   92% ( 70%)  100% (100%)  100% (100%)
+														casual      médio       bom        expert
+	1    400    30    1.0   0.10     100     15     95% ( 95%)  100% (100%)  100% (100%)  100% (100%)
+	2    650    30    1.0   0.10     100     15     92% ( 87%)   99% ( 99%)  100% (100%)  100% (100%)
+	3    900    30    1.2   0.10     100     15     90% ( 77%)   98% ( 96%)  100% (100%)  100% (100%)
+	4   1000    28    1.2   0.10     100     15     83% ( 65%)   95% ( 92%)  100% (100%)  100% (100%)
+	5   1050    27    1.4   0.10     100     15     95% ( 65%)   95% ( 89%)  100% (100%)  100% (100%)
+	6   1100    26    1.5   0.10     100     15     92% ( 60%)   90% ( 82%)  100% (100%)  100% (100%)
+	7   1150    26    2.5   0.12      95     14     95% ( 58%)   94% ( 79%)  100% (100%)  100% (100%)
+	8   1200    26    3.5   0.14      90     13     87% ( 53%)   98% ( 76%)  100% (100%)  100% (100%)
+	9   1250    26    4.5   0.16      85     12     77% ( 47%)   92% ( 70%)  100% (100%)  100% (100%)
    10   1450    26    4.5   0.16      85     12     78% ( 37%)   92% ( 66%)  100% (100%)  100% (100%)
    11   1700    26    4.5   0.16      85     12     63% ( 30%)   85% ( 60%)  100% (100%)  100% (100%)
    12   1950    26    4.5   0.16      85     12     67% ( 25%)   85% ( 57%)  100% (100%)   98% ( 98%)
@@ -123,6 +123,6 @@ COMO REAJUSTAR
 --------------
   - Uma relíquia forte/fraca demais: mude o valor do nível 1 (Array 'por_nivel') e a descrição do .tres.
   - Metas das fases: edite levels/fase_N.tres. Cada +10% de meta tira ~5 a 8 pontos percentuais de
-    chance de vitória do jogador médio nas fases do meio.
+	chance de vitória do jogador médio nas fases do meio.
   - Simulador: tools/simulador_balanceamento (python3 prog.py medio 80 0 saida.json; python3 metas.py '[...]').
-    Os valores ficam em sim.VAL e prog.FINAL. Mantenha-os iguais aos .tres.
+	Os valores ficam em sim.VAL e prog.FINAL. Mantenha-os iguais aos .tres.

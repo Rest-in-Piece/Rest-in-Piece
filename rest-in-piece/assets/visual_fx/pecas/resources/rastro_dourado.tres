@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EfeitoVisualRastro" format=3]
+
+[ext_resource type="Script" uid="uid://cb2a6wanee6cd" path="res://assets/visual_fx/pecas/scripts/efeito_visual_rastro.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nome = "Rastro Dourado"
+modo = 0
+cor = Color(1, 0.85, 0.35, 1)
+intensidade = 0.4

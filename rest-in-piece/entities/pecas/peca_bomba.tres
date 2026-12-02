@@ -2,14 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bpwodnk3jua2h" path="res://entities/pecas/peca.gd" id="1_peca"]
 [ext_resource type="Script" uid="uid://iupcfct7kksr" path="res://entities/pecas/efeitos/efeito_de_peca.gd" id="2_base"]
-[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="3_4avkt"]
 [ext_resource type="Resource" path="res://entities/pecas/efeitos/efeito_explosao.tres" id="3_efeito"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
+[ext_resource type="Resource" path="res://assets/visual_fx/pecas/resources/brasas_queda.tres" id="vfx_0_brasas_queda"]
+[ext_resource type="Resource" uid="uid://dps1vtfxnhtlk" path="res://assets/visual_fx/pecas/scripts/novos/efeito_visual_onda_sonica.tres" id="vfx_1_onda_sonica"]
 
 [resource]
 script = ExtResource("1_peca")
 nome = "Bomba"
 id_fonte_tiles = 1
 efeitos = Array[ExtResource("2_base")]([ExtResource("3_efeito")])
+efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_brasas_queda"), ExtResource("vfx_1_onda_sonica")])
 nome_do_tipo_especial = "Bomba"
 descricao = "Explode os blocos ao redor (área 3x3) e pontua como linhas parciais. Não conta no limite de peças da fase"
 tipo_peca = "BOMBA"

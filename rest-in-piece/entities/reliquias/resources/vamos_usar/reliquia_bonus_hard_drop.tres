@@ -1,11 +1,16 @@
 [gd_resource type="Resource" script_class="ReliquiaBonusHardDrop" format=3 uid="uid://cu6v6lcljefk4"]
 
-[ext_resource type="Script" uid="uid://dprihij3ff4rc" path="res://entities/reliquias/scripts/reliquia_bonus_hard_drop.gd" id="1_02xme"]
-[ext_resource type="Texture2D" uid="uid://c1eit30l7ytm5" path="res://entities/reliquias/texturas/usar/Icon44.png" id="2_yp2le"]
+[ext_resource type="Script" uid="uid://dprihij3ff4rc" path="res://entities/reliquias/scripts/reliquia_bonus_hard_drop.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c1eit30l7ytm5" path="res://entities/reliquias/texturas/usar/Icon44.png" id="tex"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
+[ext_resource type="Resource" path="res://assets/visual_fx/pecas/resources/rastro_dourado.tres" id="vfx_0_rastro_dourado"]
+[ext_resource type="Resource" uid="uid://f4jgwn0vwgpi" path="res://assets/visual_fx/pecas/resources/impacto_poeira.tres" id="vfx_1_impacto_poeira"]
 
 [resource]
-script = ExtResource("1_02xme")
+script = ExtResource("1_script")
 nome = "Âncora Dourada"
 descricao = "Ao usar a queda rápida, cada bloco da peça recebe 2 pontos extras a cada 5 casas percorridas"
-textura = ExtResource("2_yp2le")
+textura = ExtResource("tex")
+efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_rastro_dourado"), ExtResource("vfx_1_impacto_poeira")])
+efeitos_de_ativacao = Array[int]([13, 1])
 metadata/_custom_type_script = "uid://dprihij3ff4rc"

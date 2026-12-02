@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ReliquiaSoTetris" format=3 uid="uid://besbyjowl46cy"]
 
-[ext_resource type="Script" uid="uid://ckiembakjrs4n" path="res://entities/reliquias/scripts/reliquia_so_tetris.gd" id="1_0xhw8"]
+[ext_resource type="Script" uid="uid://ckiembakjrs4n" path="res://entities/reliquias/scripts/reliquia_so_tetris.gd" id="1_script"]
 
 [resource]
-script = ExtResource("1_0xhw8")
+script = ExtResource("1_script")
+efeitos_de_ativacao = Array[int]([4])
 metadata/_custom_type_script = "uid://ckiembakjrs4n"
