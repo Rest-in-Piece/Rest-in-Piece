@@ -73,6 +73,8 @@ const COPIAS_INICIAIS_POR_FORMATO: int = 2
 # variáveis lógicas
 var pontuacao: int = 0
 var velocidade_atual: float = 1.0
+var estatisticas: EstatisticasPartida = EstatisticasPartida.new()
+var _motivo_derrota: String = ""
 
 var _congelamentos: int = 0
 var indice_fase: int = 0
@@ -113,6 +115,9 @@ func _ready():
 	# personagem escolhido na seleção (devolve false se foi preciso voltar a ela)
 	if not PersonagemDaPartida.instalar(self):
 		return
+	var personagem_da_partida: Node = get_node_or_null("PersonagemDaPartida")
+	if personagem_da_partida != null:
+		personagem_da_partida.controle.habilidade_ativada.connect(_on_habilidade_ativada)
 		
 		
 	
@@ -144,6 +149,8 @@ func _ready():
 
 
 func _process(delta: float):
+	if tabuleiro.jogo_rodando and not tabuleiro.congelado and not estatisticas.encerrada:
+		estatisticas.tempo_ativo += delta
 	if not tabuleiro.jogo_rodando or tabuleiro.congelado or gerenciador_reliquias.reliquias.is_empty():
 		return
 	
@@ -176,6 +183,8 @@ func _aplicar_substituicao_de_peca(contexto: ContextoDeTempo):
 # A bolsa inicial é EXATAMENTE a lista "pecas" exportada no tetris.gd (TabuleiroTileMap):
 # cada elemento vira uma cópia na bolsa, então repetir um .tres lá = mais cópias
 func iniciar_novo_jogo():
+	estatisticas = EstatisticasPartida.new()
+	_motivo_derrota = ""
 	modo_infinito = forcar_modo_infinito or ConfigPartida.modo == ConfigPartida.Modo.INFINITO
 	if modo_infinito:
 		if config_modo_infinito == null:
@@ -320,6 +329,8 @@ func _on_linhas_destruidas(linhas: Array[LinhaPontuada]):
 	_aplicar_regras()
 	
 	if linhas.size() == 4:
+		if not estatisticas.encerrada:
+			estatisticas.tetris += 1
 		# placeholder
 		print("TETRIS")
 
@@ -386,6 +397,7 @@ func _on_peca_travada(peca: Peca, casas_hard_drop: int):
 	_resgatar_reservas_eliminadas(contexto)
 	gerenciador_reliquias.processar_pontuacao(contexto)
 	AutoBus.jogada_resolvida.emit(contexto)
+	estatisticas.registrar_jogada(contexto)
 	
 	# a lógica é atualizada na hora; só a EXIBIÇÃO espera a animação
 	pontuacao += contexto.obter_pontuacao_final()
@@ -407,6 +419,7 @@ func _on_peca_travada(peca: Peca, casas_hard_drop: int):
 	if pontuacao >= fase.meta:
 		_concluir_fase()
 	elif pecas_posicionadas >= obter_pecas_maximas():
+		_motivo_derrota = "As peças da fase acabaram antes de alcançar a meta."
 		_perder_partida()
 
 
@@ -458,12 +471,16 @@ func _aplicar_bonus_base_de_spin(contexto: ContextoPontuacao):
 
 
 func _on_fim_de_jogo():
+	_motivo_derrota = "O tabuleiro ficou sem espaço para uma nova peça."
 	_perder_partida()
 
 
 # pausa o jogo e entrega a sequência de vitória e recompensas ao HUD. O jogo só continua
 # quando o HUD avisa (transicao_de_fase_concluida)
 func _concluir_fase():
+	if estatisticas.encerrada:
+		return
+	estatisticas.fases_concluidas += 1
 	hud.cancelar_animacao_pontuacao()
 	hud.atualizar_pontuacao(pontuacao)   # mostra o valor real caso tenha cortado uma animação
 	_resetar_congelamento()
@@ -482,7 +499,7 @@ func _concluir_fase():
 		hud.mostrar_vitoria_da_fase(_obter_nome_da_fase(), _obter_reliquias_de_recompensa(),
 				_obter_conjuntos_de_pecas(), bolsa_de_pecas.duplicate(), tabuleiro.tile_set)
 	else:
-		hud.mostrar_vitoria_final(_obter_nome_da_fase())
+		hud.mostrar_vitoria_final(_obter_nome_da_fase(), _obter_resumo_da_partida(true))
 
 
 # as recompensas definidas na Fase (escolha manual, pra teaser) vêm primeiro, na ordem. O que
@@ -540,12 +557,37 @@ func _on_recompensa_reliquia_escolhida(reliquia: Reliquia):
 
 
 func _perder_partida():
+	if estatisticas.encerrada:
+		return
 	hud.cancelar_animacao_pontuacao()
 	hud.atualizar_pontuacao(pontuacao)   # mostra o valor real caso tenha cortado uma animação
 	_resetar_congelamento()
 	tabuleiro.parar_jogo()
-	hud.mostrar_tela_derrota(indice_fase + 1 if modo_infinito else 0)
+	hud.mostrar_tela_derrota(_obter_resumo_da_partida(false))
 	AutoBus.partida_perdida.emit(pontuacao)
+
+
+func _on_habilidade_ativada(_habilidade: HabilidadeDePersonagem) -> void:
+	if not estatisticas.encerrada:
+		estatisticas.habilidades_usadas += 1
+
+
+func _obter_resumo_da_partida(vitoria: bool) -> Dictionary:
+	estatisticas.encerrada = true
+	var personagem_da_partida: Node = get_node_or_null("PersonagemDaPartida")
+	return {
+		"vitoria": vitoria,
+		"motivo": _motivo_derrota,
+		"modo_infinito": modo_infinito,
+		"fase_alcancada": indice_fase + 1,
+		"total_fases": fases.size(),
+		"pontos_da_fase": pontuacao,
+		"meta_da_fase": fase.meta,
+		"estatisticas": estatisticas.obter_dados(),
+		"personagem": personagem_da_partida.personagem if personagem_da_partida != null else null,
+		"reliquias": gerenciador_reliquias.reliquias.duplicate(),
+		"pecas": bolsa_de_pecas.duplicate(),
+	}
 
 
 # ---------- recompensa de peças ----------

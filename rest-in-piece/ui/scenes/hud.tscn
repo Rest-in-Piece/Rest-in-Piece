@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" path="res://entities/pecas/texturas/cofre.svg" id="18_cofre_tiles"]
 [ext_resource type="PackedScene" path="res://ui/scenes/avisos_partida.tscn" id="19_avisos"]
 
+[ext_resource type="PackedScene" path="res://ui/scenes/resumo_partida.tscn" id="20_resumo"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7aupu"]
 texture = ExtResource("8_tiles")
 texture_region_size = Vector2i(32, 32)
@@ -418,3 +420,6 @@ theme_type_variation = &"ResultadoPixel"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="ResumoPartida" parent="." instance=ExtResource("20_resumo")]
+layout_mode = 1
