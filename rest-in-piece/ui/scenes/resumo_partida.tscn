@@ -1,0 +1,279 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/scenes/resumo_partida.gd" id="1_resumo"]
+[ext_resource type="Theme" path="res://ui/themes/rest_in_piece.tres" id="2_tema"]
+[ext_resource type="PackedScene" path="res://ui/scenes/consulta_partida.tscn" id="3_consulta"]
+[ext_resource type="Script" path="res://ui/animacao_botao.gd" id="4_botao"]
+
+[sub_resource type="ButtonGroup" id="Abas"]
+
+[sub_resource type="StyleBoxFlat" id="Personagem"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0, 0.1843, 0.2392, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="BarraFundo"]
+bg_color = Color(0.2, 0.219608, 0.305882, 0.2)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="BarraPreenchimento"]
+bg_color = Color(0.8, 0.14902, 0.286275, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="ResumoPartida" type="Control"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_resumo")
+
+[node name="Veu" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.08, 0.12, 0.96)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Painel" type="PanelContainer" parent="Centro"]
+custom_minimum_size = Vector2(1520, 920)
+layout_mode = 2
+theme_type_variation = &"Modal"
+
+[node name="Conteudo" type="VBoxContainer" parent="Centro/Painel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Cabecalho" type="HBoxContainer" parent="Centro/Painel/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Identificacao" type="VBoxContainer" parent="Centro/Painel/Conteudo/Cabecalho"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Resumo" type="Label" parent="Centro/Painel/Conteudo/Cabecalho/Identificacao"]
+layout_mode = 2
+theme_type_variation = &"SecundarioPixel"
+theme_override_font_sizes/font_size = 18
+text = "RESUMO DA PARTIDA"
+
+[node name="Titulo" type="Label" parent="Centro/Painel/Conteudo/Cabecalho/Identificacao"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ResultadoPixel"
+theme_override_font_sizes/font_size = 44
+text = "FIM DE PARTIDA"
+
+[node name="Mensagem" type="Label" parent="Centro/Painel/Conteudo/Cabecalho/Identificacao"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Secundario"
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+
+[node name="Modo" type="Label" parent="Centro/Painel/Conteudo/Cabecalho"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"SecundarioPixel"
+theme_override_font_sizes/font_size = 20
+
+[node name="Abas" type="HBoxContainer" parent="Centro/Painel/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AbaDesempenho" type="Button" parent="Centro/Painel/Conteudo/Abas"]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("Abas")
+text = "DESEMPENHO"
+
+[node name="AbaInventario" type="Button" parent="Centro/Painel/Conteudo/Abas"]
+unique_name_in_owner = true
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("Abas")
+text = "RELÍQUIAS E PEÇAS"
+
+[node name="Paginas" type="Control" parent="Centro/Painel/Conteudo"]
+custom_minimum_size = Vector2(0, 480)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Desempenho" type="ScrollContainer" parent="Centro/Painel/Conteudo/Paginas"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Colunas" type="HBoxContainer" parent="Centro/Painel/Conteudo/Paginas/Desempenho"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="Personagem" type="PanelContainer" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Personagem")
+
+[node name="Conteudo" type="VBoxContainer" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Personagem"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Retrato" type="TextureRect" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Personagem/Conteudo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+size_flags_vertical = 3
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NomePersonagem" type="Label" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Personagem/Conteudo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ResultadoPixel"
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TituloPersonagem" type="Label" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Personagem/Conteudo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Secundario"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Habilidade" type="Label" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Personagem/Conteudo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Claro"
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Numeros" type="VBoxContainer" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Pontuacao" type="PanelContainer" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Numeros"]
+layout_mode = 2
+
+[node name="Conteudo" type="VBoxContainer" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Numeros/Pontuacao"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Rotulo" type="Label" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Numeros/Pontuacao/Conteudo"]
+layout_mode = 2
+theme_type_variation = &"TituloPixel"
+theme_override_font_sizes/font_size = 20
+text = "PONTUAÇÃO TOTAL DA PARTIDA"
+
+[node name="Pontos" type="Label" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Numeros/Pontuacao/Conteudo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NumeroPixel"
+theme_override_font_sizes/font_size = 64
+
+[node name="Progresso" type="Label" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Numeros/Pontuacao/Conteudo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="BarraMeta" type="ProgressBar" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Numeros/Pontuacao/Conteudo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("BarraFundo")
+theme_override_styles/fill = SubResource("BarraPreenchimento")
+show_percentage = false
+
+[node name="Metricas" type="GridContainer" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Numeros"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 3
+
+[node name="Detalhes" type="Label" parent="Centro/Painel/Conteudo/Paginas/Desempenho/Colunas/Numeros"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Secundario"
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="ConsultaPartida" parent="Centro/Painel/Conteudo/Paginas" instance=ExtResource("3_consulta")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Acoes" type="HBoxContainer" parent="Centro/Painel/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 2
+
+[node name="JogarNovamente" type="Button" parent="Centro/Painel/Conteudo/Acoes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+theme_type_variation = &"PrimarioPixel"
+text = "JOGAR NOVAMENTE"
+script = ExtResource("4_botao")
+
+[node name="MenuPrincipal" type="Button" parent="Centro/Painel/Conteudo/Acoes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 64)
+layout_mode = 2
+text = "MENU PRINCIPAL"
+script = ExtResource("4_botao")
+
+[node name="SairDoJogo" type="Button" parent="Centro/Painel/Conteudo/Acoes"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 64)
+layout_mode = 2
+text = "SAIR DO JOGO"
+script = ExtResource("4_botao")

@@ -23,6 +23,8 @@ const DURACAO_SAIDA_LABEL: float = 0.35
 const DURACAO_VOO_RELIQUIA: float = 0.55
 const PAUSA_APOS_VOO_RELIQUIA: float = 0.35
 
+@export var avisos_de_risco_habilitados: bool = true
+
 @onready var label_perdeu: Label = $Perdeu
 @onready var label_venceu: Label = $Venceu
 @onready var label_fase_vencida: Label = %LabelVocePassouDeFase
@@ -44,6 +46,8 @@ const PAUSA_APOS_VOO_RELIQUIA: float = 0.35
 @onready var escolha_tipo_recompensa: EscolhaTipoRecompensa = %EscolhaTipoRecompensa
 @onready var painel_recompensas_pecas: PainelRecompensasPecas = %PainelRecompensasPecas
 @onready var composicao: Control = $Composicao
+@onready var avisos_partida: Control = $AvisosPartida
+@onready var resumo_partida: Control = $ResumoPartida
 
 # o que a fase oferece, guardado até o jogador escolher o tipo de recompensa
 var _reliquias_oferecidas: Array[Reliquia] = []
@@ -55,7 +59,10 @@ var animador_pontuacao: AnimadorDePontuacao
 
 
 func _ready() -> void:
+	avisos_partida.configurar_contador(label_pecas)
+	avisos_partida.configurar_painel_proxima($Panel)
 	botao_novo_jogo.pressed.connect(_on_botao_novo_jogo_pressed)
+	resumo_partida.jogar_novamente.connect(_on_botao_novo_jogo_pressed)
 	lista_reliquias.reliquia_hover_iniciado.connect(mostrar_info_reliquia)
 	lista_reliquias.reliquia_hover_encerrado.connect(esconder_info_reliquia)
 	painel_recompensas.reliquia_escolhida.connect(_on_reliquia_escolhida_no_painel)
@@ -94,6 +101,15 @@ func atualizar_rotulo_da_fase(texto: String):
 
 func atualizar_pecas(posicionadas: int, maximas: int):
 	label_pecas.text = "%d / %d" % [posicionadas, maximas]
+	avisos_partida.atualizar_pecas(posicionadas, maximas)
+
+
+func atualizar_altura_pilha(linhas_livres: int) -> void:
+	avisos_partida.atualizar_altura_pilha(linhas_livres)
+
+
+func iniciar_avisos_partida() -> void:
+	avisos_partida.definir_em_partida(avisos_de_risco_habilitados)
 
 
 func _mostrar_pontuacao(valor: int) -> void:
@@ -115,6 +131,8 @@ func _obter_centro_da_reliquia(reliquia: Reliquia) -> Vector2:
 
 
 func esconder_telas_de_fim():
+	resumo_partida.hide()
+	avisos_partida.reiniciar()
 	label_perdeu.hide()
 	label_venceu.hide()
 	label_fase_vencida.hide()
@@ -124,11 +142,8 @@ func esconder_telas_de_fim():
 	painel_recompensas_pecas.esconder()
 	_sincronizar_modal()
 
-func mostrar_tela_derrota(fase_alcancada: int = 0):
-	label_perdeu.text = "Você Perdeu!" if fase_alcancada <= 0 else "Você Perdeu!\nFase %d" % fase_alcancada
-	label_perdeu.show()
-	botao_novo_jogo.show()
-	_sincronizar_modal()
+func mostrar_tela_derrota(dados: Dictionary) -> void:
+	_mostrar_resumo_partida(dados)
 
 
 # fase vencida, com próxima fase: label animado e, em seguida, a tela de recompensas.
@@ -156,15 +171,24 @@ func mostrar_vitoria_da_fase(nome_da_fase: String, reliquias_oferecidas: Array[R
 	_sincronizar_modal()
 
 
-# última fase: não existe próxima, então só oferece recomeçar
-func mostrar_vitoria_final(nome_da_fase: String) -> void:
+# última fase: a celebração termina no resumo da partida inteira.
+func mostrar_vitoria_final(nome_da_fase: String, dados: Dictionary) -> void:
 	await _animar_label_fase_vencida(nome_da_fase)
-	label_venceu.show()
-	botao_novo_jogo.show()
+	_mostrar_resumo_partida(dados)
+
+
+func _mostrar_resumo_partida(dados: Dictionary) -> void:
+	avisos_partida.definir_em_partida(false)
+	esconder_info_reliquia()
+	label_perdeu.hide()
+	label_venceu.hide()
+	botao_novo_jogo.hide()
+	resumo_partida.exibir(dados, tile_map_proxima_peca.tile_set)
 	_sincronizar_modal()
 
 
 func _animar_label_fase_vencida(nome_da_fase: String) -> void:
+	avisos_partida.definir_em_partida(false)
 	label_fase_vencida.text = FORMATO_TEXTO_FASE_VENCIDA % nome_da_fase
 	label_fase_vencida.modulate.a = 0.0
 	label_fase_vencida.scale = Vector2(0.6, 0.6)
