@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ReliquiaMultiplicadorPorAltura" format=3 uid="uid://b2ljiy0rkhadw"]
+
+[ext_resource type="Script" uid="uid://ckukjya1jm6ae" path="res://entities/reliquias/scripts/reliquia_mult_por_altura.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b6nffbt2wqcb1" path="res://entities/reliquias/texturas/Icon94_1_2.png" id="tex"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
+[ext_resource type="Resource" uid="uid://bsjbqep5jxt87" path="res://assets/visual_fx/pecas/resources/brasas.tres" id="vfx_0_brasas"]
+
+[resource]
+script = ExtResource("1_script")
+nome = "Pena de Cocatrice"
+descricao = "Ao pontuar, aumenta em 0,2 o multiplicador para cada quadrado de distância da linha em relação ao chão"
+textura = ExtResource("tex")
+efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_brasas")])
+efeitos_de_ativacao = Array[int]([11])
+metadata/_custom_type_script = "uid://ckukjya1jm6ae"

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ReliquiaCombo" format=3 uid="uid://bwadiqljpft21"]
+
+[ext_resource type="Script" uid="uid://djynh3fp1h2jn" path="res://entities/reliquias/scripts/reliquia_combo.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dps1vtfxnhtlk" path="res://assets/visual_fx/pecas/resources/efeito_visual_onda_sonica.tres" id="vfx_0_onda_sonica"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m2x7o"]
+load_path = "res://.godot/imported/Magic_Items_01_pack_FREE-16x16.png-15f39e7dcf3b1163351a8a2472acde2c.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ie40m"]
+atlas = SubResource("CompressedTexture2D_m2x7o")
+region = Rect2(112, 32, 16, 16)
+
+[resource]
+script = ExtResource("1_script")
+nome = "Gauntlets"
+descricao = "A cada peça seguida que destrói linhas, o multiplicador ganha 1,0 a mais que na peça anterior (a 2ª soma 1,0, a 3ª soma 2,0...). Uma peça sem linhas zera o combo"
+textura = SubResource("AtlasTexture_ie40m")
+efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_onda_sonica")])
+cor_dos_efeitos = Color(0.8396866, 0.84840095, 1, 1)
+efeitos_de_ativacao = Array[int]([14])
+metadata/_custom_type_script = "uid://djynh3fp1h2jn"

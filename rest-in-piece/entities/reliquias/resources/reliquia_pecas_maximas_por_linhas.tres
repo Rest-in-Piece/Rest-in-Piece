@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ReliquiaPecasMaximasPorLinhas" format=3 uid="uid://i6w7ucq44g60"]
+
+[ext_resource type="Script" uid="uid://c2q7c1pj5g8a8" path="res://entities/reliquias/scripts/reliquia_pecas_maximas_por_linha.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bvs53xf0qg456" path="res://entities/reliquias/texturas/Icon11.png" id="tex"]
+
+[resource]
+script = ExtResource("1_script")
+linhas_por_peca_por_nivel = Array[int]([2, 2, 1])
+nome = "Bússola Mágica"
+descricao = "A cada 2 linhas completadas, aumenta em 1 o número máximo de peças da fase atual"
+textura = ExtResource("tex")
+efeitos_de_ativacao = Array[int]([6])
+metadata/_custom_type_script = "uid://c2q7c1pj5g8a8"

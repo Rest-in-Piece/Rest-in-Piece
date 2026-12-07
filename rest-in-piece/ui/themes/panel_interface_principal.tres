@@ -1,6 +1,6 @@
 [gd_resource type="StyleBoxTexture" format=3 uid="uid://djkhdp6g2vgu0"]
 
-[ext_resource type="Texture2D" uid="uid://cyiy3ek4kga7e" path="res://assets/ui/Tiny Wonder UI Free/buttons free.png" id="1_x3kle"]
+[ext_resource type="Texture2D" uid="uid://cyiy3ek4kga7e" path="res://assets/ui/buttons free.png" id="1_x3kle"]
 
 [resource]
 content_margin_left = 25.0

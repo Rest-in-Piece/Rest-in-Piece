@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://entities/pecas/efeitos/efeito_explosao.tres" id="3_efeito"]
 [ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
 [ext_resource type="Resource" path="res://assets/visual_fx/pecas/resources/brasas_queda.tres" id="vfx_0_brasas_queda"]
-[ext_resource type="Resource" uid="uid://dps1vtfxnhtlk" path="res://assets/visual_fx/pecas/scripts/novos/efeito_visual_onda_sonica.tres" id="vfx_1_onda_sonica"]
+[ext_resource type="Resource" uid="uid://dps1vtfxnhtlk" path="res://assets/visual_fx/pecas/resources/efeito_visual_onda_sonica.tres" id="vfx_1_onda_sonica"]
 
 [resource]
 script = ExtResource("1_peca")

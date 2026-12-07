@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://entities/pecas/efeitos/efeito_fantasma.tres" id="3_efeito"]
 [ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
 [ext_resource type="Resource" uid="uid://diej7umqox2f8" path="res://assets/visual_fx/pecas/resources/rastro_violeta.tres" id="vfx_0_rastro_violeta"]
-[ext_resource type="Resource" uid="uid://cagp08hmwofc7" path="res://assets/visual_fx/pecas/scripts/novos/efeito_visual_escuridao.tres" id="vfx_1_escuridao"]
+[ext_resource type="Resource" uid="uid://cagp08hmwofc7" path="res://assets/visual_fx/pecas/resources/efeito_visual_escuridao.tres" id="vfx_1_escuridao"]
 
 [resource]
 script = ExtResource("1_peca")
