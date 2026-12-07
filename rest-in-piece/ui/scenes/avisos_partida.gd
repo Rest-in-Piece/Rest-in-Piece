@@ -25,7 +25,7 @@ var _estilo_pilha: StyleBoxFlat
 var _painel_proxima: PanelContainer
 var _painel_tinha_estilo: bool = false
 var _estilo_painel_original: StyleBox
-var _estilo_painel_alerta: StyleBoxFlat
+var _estilo_painel_alerta: StyleBox
 var _contorno_ativo: bool = false
 
 
@@ -47,8 +47,12 @@ func configurar_painel_proxima(painel: PanelContainer) -> void:
 	_painel_proxima = painel
 	_painel_tinha_estilo = painel.has_theme_stylebox_override("panel")
 	_estilo_painel_original = painel.get_theme_stylebox("panel")
-	_estilo_painel_alerta = _estilo_painel_original.duplicate() as StyleBoxFlat
-	_estilo_painel_alerta.shadow_offset = Vector2.ZERO
+	if _estilo_painel_original is StyleBoxFlat:
+		var estilo_flat := _estilo_painel_original.duplicate() as StyleBoxFlat
+		estilo_flat.shadow_offset = Vector2.ZERO
+		_estilo_painel_alerta = estilo_flat
+	elif _estilo_painel_original is StyleBoxTexture:
+		_estilo_painel_alerta = _estilo_painel_original.duplicate() as StyleBoxTexture
 	_sincronizar()
 
 
@@ -104,11 +108,13 @@ func _sincronizar() -> void:
 
 
 func _atualizar_contorno(ativo: bool) -> void:
-	if _painel_proxima == null:
+	if _painel_proxima == null or _estilo_painel_alerta == null:
 		return
 	if ativo:
-		_estilo_painel_alerta.set_border_width_all(4 if pecas_restantes <= 2 else 3)
-		_estilo_painel_alerta.shadow_size = 14 if pecas_restantes <= 2 else 8
+		if _estilo_painel_alerta is StyleBoxFlat:
+			var estilo_flat := _estilo_painel_alerta as StyleBoxFlat
+			estilo_flat.set_border_width_all(4 if pecas_restantes <= 2 else 3)
+			estilo_flat.shadow_size = 14 if pecas_restantes <= 2 else 8
 		if not _contorno_ativo:
 			_painel_proxima.add_theme_stylebox_override("panel", _estilo_painel_alerta)
 	elif _contorno_ativo:
@@ -125,16 +131,11 @@ func _process(delta: float) -> void:
 	var destaque := Color("cc2649")
 	if _contorno_ativo:
 		var critico: bool = pecas_restantes <= 2
-		_estilo_painel_alerta.border_color = destaque.lerp(Color("ff3a5e"), pulso)
-		_estilo_painel_alerta.shadow_color = Color(destaque, lerpf(0.35 if critico else 0.2, 0.65 if critico else 0.45, pulso))
-	_estilo_pecas.border_color = destaque.lerp(Color("fafafc"), pulso * 0.35) if aviso_pecas.visible and pecas_restantes <= 2 else Color("66324c")
-	_estilo_pilha.border_color = destaque.lerp(Color("fafafc"), pulso * 0.35) if aviso_pilha.visible and linhas_livres <= 2 else Color("66324c")
-	if _contador != null:
-		if aviso_pecas.visible:
-			_contador.add_theme_color_override("font_color", destaque.lerp(Color("992c4b"), pulso * 0.45) if pecas_restantes <= 2 else destaque)
-		elif _contador_tinha_cor:
-			_contador.add_theme_color_override("font_color", _cor_original)
-		else:
-			_contador.remove_theme_color_override("font_color")
-	moldura.modulate.a = lerpf(0.45, 0.95, pulso) if linhas_livres <= 2 else 0.75
-	faixa_topo.color.a = 0.09 if linhas_livres <= 2 else 0.05
+		if _estilo_painel_alerta is StyleBoxFlat:
+			var estilo_flat := _estilo_painel_alerta as StyleBoxFlat
+			estilo_flat.border_color = destaque.lerp(Color("ff3a5e"), pulso)
+			estilo_flat.shadow_color = Color(destaque, lerpf(0.35 if critico else 0.2, 0.65 if critico else 0.45, pulso))
+		elif _estilo_painel_alerta is StyleBoxTexture:
+			var estilo_textura := _estilo_painel_alerta as StyleBoxTexture
+			var cor_alerta: Color = destaque.lerp(Color("ff3a5e"), pulso)
+			estilo_textura.modulate_color = Color.WHITE.lerp(cor_alerta, 0.55 if critico else 0.35)

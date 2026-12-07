@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0kbphkox74yp" path="res://ui/scenes/hud.gd" id="1_itb64"]
 [ext_resource type="Script" uid="uid://b3ssx4c85ix60" path="res://entities/reliquias/lista_reliquias.gd" id="3_11rbf"]
-[ext_resource type="Texture2D" uid="uid://d0en61kprdyn3" path="res://ui/backgrounds/tela_principal.png" id="4_f5nwl"]
+[ext_resource type="Texture2D" uid="uid://bymxnvem4s07b" path="res://ui/tela_principal.png" id="4_f5nwl"]
 [ext_resource type="Script" uid="uid://dof1c2f4yw6ko" path="res://entities/reliquias/scripts/reliquia.gd" id="4_mvcki"]
 [ext_resource type="Resource" uid="uid://cq88sffr85rka" path="res://entities/reliquias/resources/vamos_usar/reliquia_camaleao.tres" id="5_gmud1"]
 [ext_resource type="Resource" uid="uid://dnlkfvxu7q45c" path="res://entities/reliquias/resources/vamos_usar/reliquia_mult_spin.tres" id="6_xshj6"]
@@ -71,7 +71,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -863.0
-offset_bottom = -465.0
+offset_bottom = -481.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -222,4 +222,233 @@ clip_text = true
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=566553705]
 offset_left = 806.26
-offset
+offset_top = 136.0
+offset_right = 1078.26
+offset_bottom = 435.0
+mouse_filter = 2
+theme = ExtResource("11_tema")
+theme_override_styles/panel = ExtResource("10_fdjdm")
+
+[node name="Margem" type="MarginContainer" parent="Panel" unique_id=323414713]
+layout_mode = 2
+theme_override_constants/margin_left = 21
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 21
+
+[node name="Conteudo" type="VBoxContainer" parent="Panel/Margem" unique_id=482977199]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Panel/Margem/Conteudo" unique_id=268498676]
+layout_mode = 2
+theme_type_variation = &"TituloPixel"
+text = "PRÓXIMA PEÇA"
+
+[node name="AreaProximaPeca" type="Control" parent="Panel/Margem/Conteudo" unique_id=286793473]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 118)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Rodape" type="HBoxContainer" parent="Panel/Margem/Conteudo" unique_id=672514780]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="TituloPecas" type="Label" parent="Panel/Margem/Conteudo/Rodape" unique_id=1746505928]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"TituloPixel"
+text = "PEÇAS"
+vertical_alignment = 1
+
+[node name="LabelPecas" type="Label" parent="Panel/Margem/Conteudo/Rodape" unique_id=1056268082]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"ContadorPixel"
+text = "0 / 50"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/Margem/Conteudo" unique_id=17905976]
+layout_mode = 2
+theme_override_constants/margin_bottom = 20
+
+[node name="PainelReserva" type="PanelContainer" parent="." unique_id=1866240235]
+offset_left = 806.26
+offset_top = 432.0
+offset_right = 1078.26
+offset_bottom = 609.0
+mouse_filter = 2
+theme = ExtResource("11_tema")
+theme_override_styles/panel = ExtResource("10_fdjdm")
+
+[node name="Margem" type="MarginContainer" parent="PainelReserva" unique_id=416723054]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 9
+
+[node name="Conteudo" type="VBoxContainer" parent="PainelReserva/Margem" unique_id=1232025409]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TituloReserva" type="Label" parent="PainelReserva/Margem/Conteudo" unique_id=99367784]
+layout_mode = 2
+theme_type_variation = &"TituloPixel"
+text = "RESERVA"
+
+[node name="AreaPecaArmazenada" type="Control" parent="PainelReserva/Margem/Conteudo" unique_id=1730134847]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ReservaVazia" type="Label" parent="PainelReserva/Margem/Conteudo/AreaPecaArmazenada" unique_id=543889726]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"TituloPixel"
+text = "-"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PainelInfoReliquia" type="PanelContainer" parent="." unique_id=1270136081]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(272, 0)
+offset_left = -21.26001
+offset_top = 628.0
+offset_right = 250.73999
+offset_bottom = 724.0
+mouse_filter = 2
+theme = ExtResource("11_tema")
+
+[node name="Margem" type="MarginContainer" parent="PainelInfoReliquia" unique_id=1166615422]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Textos" type="VBoxContainer" parent="PainelInfoReliquia/Margem" unique_id=1523124880]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="LabelNomeReliquia" type="Label" parent="PainelInfoReliquia/Margem/Textos" unique_id=303560424]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TituloPixel"
+autowrap_mode = 3
+
+[node name="LabelDescricaoReliquia" type="Label" parent="PainelInfoReliquia/Margem/Textos" unique_id=980300327]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TextoPixel"
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+
+[node name="ProximaPecaTileMap" type="TileMapLayer" parent="." unique_id=1709088603]
+texture_filter = 1
+position = Vector2(1379, 244.00002)
+scale = Vector2(1.025, 1.025)
+tile_set = SubResource("TileSet_7aupu")
+
+[node name="PecaArmazenadaTileMap" type="TileMapLayer" parent="." unique_id=52403636]
+texture_filter = 1
+position = Vector2(1327.0001, 552.00006)
+scale = Vector2(0.89, 0.89)
+tile_set = SubResource("TileSet_7aupu")
+
+[node name="Veu" type="Panel" parent="." unique_id=1913943655]
+visible = false
+offset_right = 1057.0
+offset_bottom = 599.0
+mouse_filter = 2
+theme = ExtResource("11_tema")
+theme_type_variation = &"Veu"
+
+[node name="PainelResultado" type="Panel" parent="." unique_id=547941934]
+visible = false
+offset_left = 298.5
+offset_top = 436.56
+offset_right = 758.5
+offset_bottom = 736.56
+mouse_filter = 2
+theme = ExtResource("11_tema")
+theme_type_variation = &"ModalPlano"
+
+[node name="Perdeu" type="Label" parent="." unique_id=1367725232]
+visible = false
+offset_left = 322.5
+offset_top = 474.56
+offset_right = 734.5
+offset_bottom = 598.56
+theme = ExtResource("11_tema")
+theme_type_variation = &"ResultadoPixel"
+text = "Você Perdeu!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Venceu" type="Label" parent="." unique_id=1163786332]
+visible = false
+offset_left = 322.5
+offset_top = 474.56
+offset_right = 734.5
+offset_bottom = 598.56
+theme = ExtResource("11_tema")
+theme_type_variation = &"ResultadoPixel"
+text = "Você venceu a fase!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Botão novo jogo" type="Button" parent="." unique_id=419492684]
+visible = false
+offset_left = 388.5
+offset_top = 634.56
+offset_right = 668.5
+offset_bottom = 698.56
+theme = ExtResource("11_tema")
+theme_type_variation = &"PrimarioPixel"
+text = "NOVO JOGO"
+script = ExtResource("13_botao")
+
+[node name="PainelRecompensas" parent="." unique_id=820066549 instance=ExtResource("8_ex61b")]
+unique_name_in_owner = true
+visible = false
+offset_left = -96.5
+offset_top = -20.5
+offset_right = 1153.5
+offset_bottom = 619.5
+script = ExtResource("9_2avf4")
+
+[node name="EscolhaTipoRecompensa" parent="." unique_id=1139615054 instance=ExtResource("16_x4d27")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PainelRecompensasPecas" parent="." unique_id=1917107851 instance=ExtResource("17_bsvi0")]
+unique_name_in_owner = true
+visible = false
+
+[node name="AvisosPartida" parent="." unique_id=732407489 instance=ExtResource("19_avisos")]
+
+[node name="LabelVocePassouDeFase" type="Label" parent="." unique_id=330233249]
+unique_name_in_owner = true
+visible = false
+offset_left = 322.5
+offset_top = 474.56
+offset_right = 734.5
+offset_bottom = 598.56
+theme = ExtResource("11_tema")
+theme_type_variation = &"ResultadoPixel"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ResumoPartida" parent="." unique_id=1884111024 instance=ExtResource("20_resumo")]
+layout_mode = 3
