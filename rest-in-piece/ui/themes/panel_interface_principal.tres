@@ -1,0 +1,17 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://djkhdp6g2vgu0"]
+
+[ext_resource type="Texture2D" uid="uid://cyiy3ek4kga7e" path="res://assets/ui/Tiny Wonder UI Free/buttons free.png" id="1_x3kle"]
+
+[resource]
+content_margin_left = 25.0
+content_margin_top = 25.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+texture = ExtResource("1_x3kle")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+region_rect = Rect2(0, 0, 48, 32)

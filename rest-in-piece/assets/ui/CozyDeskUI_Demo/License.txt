@@ -1,0 +1,19 @@
+Cozy Desk UI - License (v1.0)
+DRAFT: review before publishing.
+
+You MAY:
+- use the assets in personal and commercial projects (games, apps, videos, prototypes);
+- modify, recolour and combine them;
+- use them in as many projects as you like; no credit required (appreciated though!).
+
+You MAY NOT:
+- resell, redistribute or share the assets (original or modified) as assets,
+  on their own or as part of another asset pack, template or kit;
+- use them to train AI / machine-learning models or in generative-AI datasets;
+- use them in NFT / crypto collectibles.
+
+Fonts (Fonts/ folder): Vroom and Hunter are Modified Versions of Fredoka and Titan One,
+licensed under the SIL Open Font License 1.1 (see the OFL.txt next to each font).
+The OFL terms apply to the fonts, not this license. "Titan" is a Reserved Font Name.
+
+Copyright (c) 2026 Werter

@@ -4,6 +4,7 @@ extends Control
 const LARGURA_PAINEL: float = 272.0
 const LARGURA_PAINEL_PONTUACAO: float = 420.0
 const ESPACO: float = 32.0
+const Y_PAINEL_INFERIOR_ESQUERDO: float = 492.0
 const TAMANHO_TABULEIRO_PADRAO := Vector2(491.52, 901.12)
 
 var _hud: CanvasLayer
@@ -35,12 +36,12 @@ func _organizar() -> void:
 	_definir_rect("LabelFaseAtual", direito - Vector2(0, 74), Vector2(LARGURA_PAINEL, 36))
 	_definir_rect("LabelReliquias", origem - Vector2(0, 126), Vector2(tamanho.x, 24))
 	_definir_rect("PanelContainer", origem - Vector2(0, 96), Vector2(tamanho.x, 80))
-	_definir_rect("Panel2", esquerdo, Vector2(LARGURA_PAINEL, 176))
+	_definir_rect("PainelMeta", esquerdo, Vector2(LARGURA_PAINEL, 176))
 	_definir_rect("PainelPontuacao", esquerdo + Vector2(LARGURA_PAINEL - LARGURA_PAINEL_PONTUACAO, 192), Vector2(LARGURA_PAINEL_PONTUACAO, 196))
-	_definir_rect("Panel", direito, Vector2(LARGURA_PAINEL, 256))
-	_definir_rect("PainelReserva", direito + Vector2(0, 272), Vector2(LARGURA_PAINEL, 176))
+	_definir_rect("Panel", direito, Vector2(LARGURA_PAINEL, 280))
+	_definir_rect("PainelReserva", direito + Vector2(0, 296), Vector2(LARGURA_PAINEL, 176))
 	var tooltip: Control = _hud.get_node("PainelInfoReliquia")
-	tooltip.position = esquerdo + Vector2(0, 412)
+	tooltip.position = esquerdo + Vector2(0, Y_PAINEL_INFERIOR_ESQUERDO)
 	tooltip.custom_minimum_size.x = LARGURA_PAINEL
 	tooltip.size.x = LARGURA_PAINEL
 	_definir_rect("Veu", Vector2.ZERO, tela)

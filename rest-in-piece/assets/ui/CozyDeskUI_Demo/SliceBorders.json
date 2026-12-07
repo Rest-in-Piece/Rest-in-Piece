@@ -1,0 +1,123 @@
+{
+ "_about": "9-slice borders in pixels, order [left, bottom, right, top] (Unity spriteBorder order). Sprites not listed are not meant to stretch.",
+ "Bars/ProgressBars/BarFill_sage.png": [
+  19,
+  17,
+  19,
+  17
+ ],
+ "Bars/ProgressBars/BarTrack.png": [
+  42,
+  41,
+  42,
+  41
+ ],
+ "Buttons/Rect/ButtonRect_cream.png": [
+  56,
+  84,
+  56,
+  56
+ ],
+ "Buttons/Rect/ButtonRect_cream_disabled.png": [
+  56,
+  84,
+  56,
+  56
+ ],
+ "Buttons/Rect/ButtonRect_cream_hover.png": [
+  56,
+  84,
+  56,
+  56
+ ],
+ "Buttons/Rect/ButtonRect_cream_pressed.png": [
+  56,
+  84,
+  56,
+  56
+ ],
+ "Buttons/Rect/ButtonRect_orange.png": [
+  56,
+  84,
+  56,
+  56
+ ],
+ "Buttons/Rect/ButtonRect_orange_disabled.png": [
+  56,
+  84,
+  56,
+  56
+ ],
+ "Buttons/Rect/ButtonRect_orange_hover.png": [
+  56,
+  84,
+  56,
+  56
+ ],
+ "Buttons/Rect/ButtonRect_orange_pressed.png": [
+  56,
+  84,
+  56,
+  56
+ ],
+ "Buttons/Square/ButtonSquare_cream.png": [
+  60,
+  88,
+  60,
+  60
+ ],
+ "Buttons/Square/ButtonSquare_cream_pressed.png": [
+  60,
+  88,
+  60,
+  60
+ ],
+ "Containers/Cardboard/PanelCardboardSmall.png": [
+  48,
+  60,
+  48,
+  48
+ ],
+ "Containers/Notebook/PanelNotebook.png": [
+  56,
+  68,
+  56,
+  56
+ ],
+ "Containers/Paper/PanelPaper.png": [
+  56,
+  68,
+  56,
+  56
+ ],
+ "Containers/StickyNotes/StickyNote_yellow.png": [
+  40,
+  70,
+  70,
+  60
+ ],
+ "Dialogue/SpeechBubbles/Bubble_white_down.png": [
+  50,
+  94,
+  50,
+  50
+ ],
+ "Headers/Ribbons/Ribbon_orange.png": [
+  112,
+  40,
+  112,
+  40
+ ],
+ "Inventory/ItemSlots/Square/ItemSlotSquare_normal.png": [
+  40,
+  40,
+  40,
+  40
+ ],
+ "Inventory/ItemSlots/Square/ItemSlotSquare_selected.png": [
+  40,
+  40,
+  40,
+  40
+ ]
+}

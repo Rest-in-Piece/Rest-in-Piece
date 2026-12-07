@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="ConfigInterface" format=3 uid="uid://6cdoqnb3yljn"]
+
+[ext_resource type="Script" uid="uid://cp5ggltx7s5b0" path="res://ui/config_interface.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")

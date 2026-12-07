@@ -13,6 +13,7 @@ var _controles_pelo_tutorial: bool = false
 
 
 func _ready() -> void:
+	FundoVivo.instalar_no_menu(self)
 	tela_controles.fechou.connect(_quando_controles_fechados)
 	tela_configuracoes.fechou.connect(_quando_configuracoes_fechadas)
 	tela_configuracoes.editar_controles_solicitado.connect(_editar_controles_pelas_configuracoes)

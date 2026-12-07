@@ -36,6 +36,9 @@ extends Node
 ## imprime no console (só em build de debug) a tabela das primeiras fases
 @export var imprimir_previa_ao_iniciar: bool = false
 
+@export_category("Interface dinâmica")
+@export var config_interface: ConfigInterface
+
 @export_category("Animação de pontuação")
 ## true: o tabuleiro congela enquanto os pontos são acumulados. false: o jogo continua rodando
 ## e a animação fica por cima
@@ -104,6 +107,7 @@ var pecas_extras_da_partida: int = 0  # somadas ao limite por efeitos (ex: relí
 # informações da jogada atual, consumidas quando a peça trava
 var linhas_pendentes: Array[LinhaPontuada] = []
 var tipo_spin_pendente: String = ""
+var combo_atual: int = 0
 # Reservas que existiam antes da colocação atual e suas posições para a animação.
 var _reservas_da_jogada: Dictionary = {}
 
@@ -136,7 +140,8 @@ func _ready():
 	hud.recompensa_peca_removida.connect(_on_recompensa_peca_removida)
 	
 	EfeitosDeReliquiaNoTabuleiro.instalar(tabuleiro)
-	CamadaDeEfeitosVisuais.instalar(tabuleiro, gerenciador_reliquias.obter_efeitos_visuais)
+	CamadaDeEfeitosVisuais.instalar(tabuleiro, _obter_efeitos_visuais_da_peca)
+	InterfaceDinamica.instalar(self)
 	
 	_configurar_animacao_pontuacao()
 	iniciar_novo_jogo()
@@ -210,6 +215,7 @@ func _iniciar_fase():
 	velocidade_atual = fase.velocidade_inicial
 	linhas_pendentes = []
 	tipo_spin_pendente = ""
+	combo_atual = 0
 	peca_armazenada = null
 	_reservas_da_jogada.clear()
 	pecas_posicionadas = 0
@@ -372,6 +378,7 @@ func _on_peca_travada(peca: Peca, casas_hard_drop: int):
 	tipo_spin_pendente = ""
 	
 	_aplicar_bonus_base_de_spin(contexto)
+	_aplicar_bonus_de_combo_e_linhas(contexto, peca)
 	_resgatar_reservas_eliminadas(contexto)
 	gerenciador_reliquias.processar_pontuacao(contexto)
 	AutoBus.jogada_resolvida.emit(contexto)
@@ -641,3 +648,40 @@ func _obter_rotulo_da_fase() -> String:
 	if modo_infinito:
 		return "FASE %02d - INFINITO" % (indice_fase + 1)
 	return "FASE %02d / %02d" % [indice_fase + 1, fases.size()]
+
+func obter_config_interface() -> ConfigInterface:
+	if config_interface == null:
+		config_interface = ConfigInterface.carregar_padrao()
+	return config_interface
+
+
+func _obter_efeitos_visuais_da_peca(peca: Peca) -> Array[EfeitoVisual]:
+	var efeitos: Array[EfeitoVisual] = gerenciador_reliquias.obter_efeitos_visuais(peca)
+	var base: EfeitoVisual = obter_config_interface().obter_efeito_visual_base()
+	if base == null:
+		return efeitos
+	var extras: Array[EfeitoVisual] = [base]
+	return EfeitoVisual.combinar(efeitos, extras)
+
+
+func _aplicar_bonus_de_combo_e_linhas(contexto: ContextoPontuacao, peca: Peca) -> void:
+	var linhas: int = contexto.linhas_destruidas
+	if linhas > 0:
+		combo_atual += 1
+	elif peca.consome_limite_de_pecas():
+		contexto.combo_perdido = combo_atual
+		combo_atual = 0
+	contexto.combo = combo_atual
+	if linhas <= 0:
+		return
+	
+	var configuracao: ConfigInterface = obter_config_interface()
+	var bonus_linhas: float = configuracao.obter_bonus_por_linhas(linhas)
+	if bonus_linhas > 0.0:
+		contexto.bonus_linhas = bonus_linhas
+		contexto.adicionar_multiplicador(bonus_linhas, ConfigInterface.nome_das_linhas(linhas))
+	
+	var bonus_combo: float = configuracao.obter_bonus_por_combo(combo_atual)
+	if bonus_combo > 0.0:
+		contexto.bonus_combo = bonus_combo
+		contexto.adicionar_multiplicador(bonus_combo, "COMBO ×%d" % combo_atual)

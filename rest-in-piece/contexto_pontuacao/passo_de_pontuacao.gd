@@ -31,3 +31,5 @@ var fichas_apos_soma: float = 0.0
 var fichas_apos: float = 0.0
 ## multiplicador da jogada depois deste passo
 var multiplicador_apos: float = 1.0
+
+var rotulo: String = ""

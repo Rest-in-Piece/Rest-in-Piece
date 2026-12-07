@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0en61kprdyn3"
-path="res://.godot/imported/tela_principal.png-4b24f1c483011acc8803fdb569b5c964.ctex"
+uid="uid://bbe71lqxqowuh"
+path="res://.godot/imported/bars free.png-05ff1c6d35c95d52662eab06247b3b6d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ui/backgrounds/tela_principal.png"
-dest_files=["res://.godot/imported/tela_principal.png-4b24f1c483011acc8803fdb569b5c964.ctex"]
+source_file="res://assets/ui/Tiny Wonder UI Free/bars free.png"
+dest_files=["res://.godot/imported/bars free.png-05ff1c6d35c95d52662eab06247b3b6d.ctex"]
 
 [params]
 

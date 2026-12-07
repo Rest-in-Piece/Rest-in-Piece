@@ -1,0 +1,22 @@
+Thank you for downloading the DEMO of Cozy Desk UI pack!
+
+A hand-inked "cozy desk" UI kit: paper, cardboard, cork, tape, stickers and stamps,
+with buttons, panels, bars, slots, cards, dialogue pieces, HUD bits, cursors and icons.
+
+This demo is a small sample. The full pack has every colour, every state,
+140+ icons in 3 styles and 4 sizes, the book container, cards, modals, HUD,
+cursors, decorations and the two bundled fonts.
+Get it here: https://werter08.itch.io/cozy-desk-ui
+
+HOW TO USE
+- UI sprites are high resolution (made for 1920x1080 at 2x). Scale them down in your engine.
+- 9-slice borders for every stretchable sprite are listed in SliceBorders.json
+  (pixels, order: left, bottom, right, top; Unity sprite-border order).
+- Button states (normal / hover / pressed / disabled) share one canvas size: swap freely.
+- No text is baked in except Buttons/ButtonsWithText.
+- Frames have transparent windows: put your picture behind the frame.
+
+
+by Werter   |   https://werter08.itch.io/cozy-desk-ui
+
+If you like it, a rating or a comment helps a lot. Thank you!

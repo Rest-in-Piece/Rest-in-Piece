@@ -32,6 +32,7 @@
 [ext_resource type="Resource" uid="uid://bo4axfoyhkolh" path="res://entities/pecas/peca_areia_j.tres" id="33_2kqy1"]
 [ext_resource type="Resource" uid="uid://up55awb1u8a6" path="res://entities/pecas/iniciais/pecas_iniciais_basicas.tres" id="35_jhpw1"]
 [ext_resource type="Resource" uid="uid://cnkvho2uyvvef" path="res://entities/pecas/peca_fantasma_j.tres" id="38_k8mt6"]
+[ext_resource type="Resource" uid="uid://6cdoqnb3yljn" path="res://ui/config_interface_padrao.tres" id="39_qbs7a"]
 [ext_resource type="AudioStream" uid="uid://cq3a5v3404b88" path="res://assets/audio/sound_track/2 Coral Reef/Week 26 - Seaside CORAL REEF.ogg" id="52_kknpv"]
 [ext_resource type="Script" uid="uid://b6glre0wt30xj" path="res://core/musica_dinamica.gd" id="53_8ropk"]
 [ext_resource type="PackedScene" path="res://ui/scenes/menu_pause.tscn" id="54_pause"]
@@ -51,7 +52,6 @@
 [ext_resource type="Resource" path="res://levels/fase_16.tres" id="fase_16"]
 [ext_resource type="Resource" path="res://levels/fase_17.tres" id="fase_17"]
 [ext_resource type="Resource" path="res://levels/fase_18.tres" id="fase_18"]
-
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uppkp"]
 texture = ExtResource("1_uppkp")
@@ -100,6 +100,7 @@ volume_passar_fase_db = 15.0
 tipos_especiais_de_peca = Array[ExtResource("9_kier8")]([ExtResource("33_2kqy1"), ExtResource("38_k8mt6"), ExtResource("27_be5gn"), ExtResource("24_kknpv"), ExtResource("55_cofre")])
 config_modo_infinito = ExtResource("25_2kqy1")
 imprimir_previa_ao_iniciar = true
+config_interface = ExtResource("39_qbs7a")
 som_deslocamento_pontos = ExtResource("26_jhpw1")
 som_uniao_fichas_e_multiplicador = ExtResource("27_24u3u")
 som_uniao_com_pontuacao = ExtResource("28_jqg6c")

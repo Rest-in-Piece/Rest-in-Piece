@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0kbphkox74yp" path="res://ui/scenes/hud.gd" id="1_itb64"]
 [ext_resource type="Script" uid="uid://b3ssx4c85ix60" path="res://entities/reliquias/lista_reliquias.gd" id="3_11rbf"]
-[ext_resource type="Texture2D" uid="uid://d0en61kprdyn3" path="res://ui/backgrounds/tela_principal.png" id="4_f5nwl"]
+[ext_resource type="Texture2D" uid="uid://bymxnvem4s07b" path="res://ui/tela_principal.png" id="4_fdjdm"]
 [ext_resource type="Script" uid="uid://dof1c2f4yw6ko" path="res://entities/reliquias/scripts/reliquia.gd" id="4_mvcki"]
 [ext_resource type="Resource" uid="uid://cq88sffr85rka" path="res://entities/reliquias/resources/vamos_usar/reliquia_camaleao.tres" id="5_gmud1"]
 [ext_resource type="Resource" uid="uid://dnlkfvxu7q45c" path="res://entities/reliquias/resources/vamos_usar/reliquia_mult_spin.tres" id="6_xshj6"]
@@ -12,12 +12,13 @@
 [ext_resource type="Script" uid="uid://bwdhplobdt3o7" path="res://ui/recompensas/painel_recompensas.gd" id="9_2avf4"]
 [ext_resource type="Texture2D" uid="uid://ddx0dx670dsgb" path="res://entities/pecas/texturas/bomba.png" id="9_bomba_tiles"]
 [ext_resource type="Texture2D" uid="uid://cn33xnpa65hkj" path="res://entities/pecas/texturas/areia.svg" id="10_areia_tiles"]
+[ext_resource type="StyleBox" uid="uid://djkhdp6g2vgu0" path="res://ui/themes/panel_interface_principal.tres" id="10_fdjdm"]
 [ext_resource type="Theme" uid="uid://dtqvo4n3jagms" path="res://ui/themes/rest_in_piece.tres" id="11_tema"]
 [ext_resource type="Script" uid="uid://b0gnqi5sfxjag" path="res://ui/interface_partida.gd" id="12_layout"]
 [ext_resource type="Script" uid="uid://c8x1cijnwscbn" path="res://ui/animacao_botao.gd" id="13_botao"]
 [ext_resource type="PackedScene" uid="uid://d3ybes8wxy1kb" path="res://ui/recompensas/escolha_tipo_recompensa.tscn" id="16_x4d27"]
 [ext_resource type="PackedScene" uid="uid://b80rqqaqh8q74" path="res://ui/recompensas/painel_recompensas_pecas.tscn" id="17_bsvi0"]
-[ext_resource type="Texture2D" path="res://entities/pecas/texturas/cofre.svg" id="18_cofre_tiles"]
+[ext_resource type="Texture2D" uid="uid://biicovj8fd8qs" path="res://entities/pecas/texturas/cofre.svg" id="18_cofre_tiles"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7aupu"]
 texture = ExtResource("8_tiles")
@@ -68,7 +69,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -863.0
-offset_bottom = -331.0
+offset_bottom = -441.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -108,7 +109,7 @@ visible = false
 modulate = Color(1, 1, 1, 0.19215687)
 position = Vector2(965, 539)
 scale = Vector2(1.473, 1.344)
-texture = ExtResource("4_f5nwl")
+texture = ExtResource("4_fdjdm")
 
 [node name="LabelFaseAtual" type="Label" parent="." unique_id=1990524909]
 unique_name_in_owner = true
@@ -149,25 +150,31 @@ theme_override_constants/separation = 8
 script = ExtResource("3_11rbf")
 reliquias_de_preview = Array[ExtResource("4_mvcki")]([ExtResource("5_gmud1"), ExtResource("6_xshj6"), ExtResource("7_gmud1")])
 
-[node name="Panel2" type="PanelContainer" parent="." unique_id=1214412996]
+[node name="PainelMeta" type="PanelContainer" parent="." unique_id=1214412996]
 offset_left = -21.26001
 offset_top = 136.0
 offset_right = 250.73999
 offset_bottom = 312.0
 mouse_filter = 2
 theme = ExtResource("11_tema")
+theme_override_styles/panel = ExtResource("10_fdjdm")
 
-[node name="Conteudo" type="VBoxContainer" parent="Panel2" unique_id=1861003503]
+[node name="Margem" type="MarginContainer" parent="PainelMeta" unique_id=1499731476]
+layout_mode = 2
+theme_override_constants/margin_left = 21
+theme_override_constants/margin_top = 9
+
+[node name="Conteudo" type="VBoxContainer" parent="PainelMeta/Margem" unique_id=1861003503]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="LabelSuaMeta" type="Label" parent="Panel2/Conteudo" unique_id=341334676]
+[node name="LabelSuaMeta" type="Label" parent="PainelMeta/Margem/Conteudo" unique_id=341334676]
 layout_mode = 2
 theme_type_variation = &"TituloPixel"
 text = "META"
 
-[node name="LabelMeta" type="Label" parent="Panel2/Conteudo" unique_id=127464278]
+[node name="LabelMeta" type="Label" parent="PainelMeta/Margem/Conteudo" unique_id=127464278]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
@@ -178,24 +185,30 @@ vertical_alignment = 1
 clip_text = true
 
 [node name="PainelPontuacao" type="PanelContainer" parent="." unique_id=1910734780]
-offset_left = -21.26001
+offset_left = -169.26001
 offset_top = 328.0
 offset_right = 250.73999
 offset_bottom = 524.0
 mouse_filter = 2
 theme = ExtResource("11_tema")
+theme_override_styles/panel = ExtResource("10_fdjdm")
 
-[node name="Conteudo" type="VBoxContainer" parent="PainelPontuacao" unique_id=1608765840]
+[node name="Margem" type="MarginContainer" parent="PainelPontuacao" unique_id=139980515]
+layout_mode = 2
+theme_override_constants/margin_left = 37
+theme_override_constants/margin_top = 13
+
+[node name="Conteudo" type="VBoxContainer" parent="PainelPontuacao/Margem" unique_id=1608765840]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="LabelSuaPontuação" type="Label" parent="PainelPontuacao/Conteudo" unique_id=776066747]
+[node name="LabelSuaPontuação" type="Label" parent="PainelPontuacao/Margem/Conteudo" unique_id=776066747]
 layout_mode = 2
 theme_type_variation = &"TituloPixel"
 text = "PONTUAÇÃO"
 
-[node name="LabelPontuação" type="Label" parent="PainelPontuacao/Conteudo" unique_id=1396543969]
+[node name="LabelPontuação" type="Label" parent="PainelPontuacao/Margem/Conteudo" unique_id=1396543969]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
@@ -209,38 +222,46 @@ clip_text = true
 offset_left = 806.26
 offset_top = 136.0
 offset_right = 1078.26
-offset_bottom = 392.0
+offset_bottom = 435.0
 mouse_filter = 2
 theme = ExtResource("11_tema")
+theme_override_styles/panel = ExtResource("10_fdjdm")
 
-[node name="Conteudo" type="VBoxContainer" parent="Panel" unique_id=482977199]
+[node name="Margem" type="MarginContainer" parent="Panel" unique_id=323414713]
+layout_mode = 2
+theme_override_constants/margin_left = 21
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 21
+
+[node name="Conteudo" type="VBoxContainer" parent="Panel/Margem" unique_id=482977199]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="Panel/Conteudo" unique_id=268498676]
+[node name="Label" type="Label" parent="Panel/Margem/Conteudo" unique_id=268498676]
 layout_mode = 2
 theme_type_variation = &"TituloPixel"
 text = "PRÓXIMA PEÇA"
 
-[node name="AreaProximaPeca" type="Control" parent="Panel/Conteudo" unique_id=286793473]
+[node name="AreaProximaPeca" type="Control" parent="Panel/Margem/Conteudo" unique_id=286793473]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 118)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="Rodape" type="HBoxContainer" parent="Panel/Conteudo" unique_id=672514780]
+[node name="Rodape" type="HBoxContainer" parent="Panel/Margem/Conteudo" unique_id=672514780]
 layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 
-[node name="TituloPecas" type="Label" parent="Panel/Conteudo/Rodape" unique_id=1746505928]
+[node name="TituloPecas" type="Label" parent="Panel/Margem/Conteudo/Rodape" unique_id=1746505928]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"TituloPixel"
 text = "PEÇAS"
 vertical_alignment = 1
 
-[node name="LabelPecas" type="Label" parent="Panel/Conteudo/Rodape" unique_id=1056268082]
+[node name="LabelPecas" type="Label" parent="Panel/Margem/Conteudo/Rodape" unique_id=1056268082]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"ContadorPixel"
@@ -248,31 +269,41 @@ text = "0 / 50"
 horizontal_alignment = 2
 vertical_alignment = 1
 
+[node name="MarginContainer" type="MarginContainer" parent="Panel/Margem/Conteudo" unique_id=17905976]
+layout_mode = 2
+theme_override_constants/margin_bottom = 20
+
 [node name="PainelReserva" type="PanelContainer" parent="." unique_id=1866240235]
 offset_left = 806.26
-offset_top = 408.0
+offset_top = 432.0
 offset_right = 1078.26
-offset_bottom = 584.0
+offset_bottom = 609.0
 mouse_filter = 2
 theme = ExtResource("11_tema")
+theme_override_styles/panel = ExtResource("10_fdjdm")
 
-[node name="Conteudo" type="VBoxContainer" parent="PainelReserva" unique_id=1232025409]
+[node name="Margem" type="MarginContainer" parent="PainelReserva" unique_id=416723054]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 9
+
+[node name="Conteudo" type="VBoxContainer" parent="PainelReserva/Margem" unique_id=1232025409]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TituloReserva" type="Label" parent="PainelReserva/Conteudo" unique_id=99367784]
+[node name="TituloReserva" type="Label" parent="PainelReserva/Margem/Conteudo" unique_id=99367784]
 layout_mode = 2
 theme_type_variation = &"TituloPixel"
 text = "RESERVA"
 
-[node name="AreaPecaArmazenada" type="Control" parent="PainelReserva/Conteudo" unique_id=1730134847]
+[node name="AreaPecaArmazenada" type="Control" parent="PainelReserva/Margem/Conteudo" unique_id=1730134847]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 86)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="ReservaVazia" type="Label" parent="PainelReserva/Conteudo/AreaPecaArmazenada" unique_id=543889726]
+[node name="ReservaVazia" type="Label" parent="PainelReserva/Margem/Conteudo/AreaPecaArmazenada" unique_id=543889726]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -290,9 +321,9 @@ unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(272, 0)
 offset_left = -21.26001
-offset_top = 548.0
+offset_top = 628.0
 offset_right = 250.73999
-offset_bottom = 644.0
+offset_bottom = 724.0
 mouse_filter = 2
 theme = ExtResource("11_tema")
 
@@ -333,7 +364,7 @@ tile_set = SubResource("TileSet_7aupu")
 [node name="Veu" type="Panel" parent="." unique_id=1913943655]
 visible = false
 offset_right = 1057.0
-offset_bottom = 749.0
+offset_bottom = 639.0
 mouse_filter = 2
 theme = ExtResource("11_tema")
 theme_type_variation = &"Veu"
@@ -389,9 +420,9 @@ script = ExtResource("13_botao")
 unique_name_in_owner = true
 visible = false
 offset_left = -96.5
-offset_top = 54.5
+offset_top = -0.5
 offset_right = 1153.5
-offset_bottom = 694.5
+offset_bottom = 639.5
 script = ExtResource("9_2avf4")
 
 [node name="EscolhaTipoRecompensa" parent="." unique_id=1139615054 instance=ExtResource("16_x4d27")]

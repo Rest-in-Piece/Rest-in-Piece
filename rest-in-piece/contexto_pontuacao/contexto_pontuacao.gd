@@ -21,6 +21,11 @@ var pecas_extras: int = 0
 # uma jogada zerada ignora qualquer ganho posterior (como a LinhaPontuada)
 var zerado: bool = false
 
+var combo: int = 0
+var combo_perdido: int = 0
+var bonus_linhas: float = 0.0
+var bonus_combo: float = 0.0
+
 # usado pelo gerenciador pra saber se a relíquia atual participou da pontuação
 var ativou_reliquia: bool = false
 
@@ -48,12 +53,12 @@ func adicionar_fichas(valor: float):
 	ativou_reliquia = true
 	_registrar_alteracao(PassoDePontuacao.Tipo.SOMAR_FICHAS, valor)
 
-func adicionar_multiplicador(valor: float):
+func adicionar_multiplicador(valor: float, rotulo: String = ""):
 	if zerado:
 		return
 	multiplicador += valor
 	ativou_reliquia = true
-	_registrar_alteracao(PassoDePontuacao.Tipo.SOMAR_MULTIPLICADOR, valor)
+	_registrar_alteracao(PassoDePontuacao.Tipo.SOMAR_MULTIPLICADOR, valor, rotulo)
 
 func multiplicar_multiplicador(fator: float):
 	if zerado:
@@ -90,7 +95,7 @@ func obter_pontuacao_final() -> int:
 
 
 # alterações sem efeito (somar 0, multiplicar por 1) não valem um passo na animação
-func _registrar_alteracao(tipo: PassoDePontuacao.Tipo, valor: float) -> void:
+func _registrar_alteracao(tipo: PassoDePontuacao.Tipo, valor: float, rotulo: String = "") -> void:
 	var sem_efeito: bool
 	if tipo == PassoDePontuacao.Tipo.MULTIPLICAR_MULTIPLICADOR:
 		sem_efeito = is_equal_approx(valor, 1.0)
@@ -104,4 +109,5 @@ func _registrar_alteracao(tipo: PassoDePontuacao.Tipo, valor: float) -> void:
 	passo.valor = valor
 	passo.fichas_apos = fichas
 	passo.multiplicador_apos = multiplicador
+	passo.rotulo = rotulo
 	alteracoes.append(passo)

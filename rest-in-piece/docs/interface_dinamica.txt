@@ -1,0 +1,91 @@
+
+INTERFACE DINÂMICA
+==================
+
+Efeitos visuais da tela principal que NÃO dependem de relíquias nem de peças especiais, pra a
+fase 1 não parecer só um Tetris. Tudo é feito por código (sem texturas nem sons novos) e tudo
+tem chave pra desligar e, quando faz sentido, intensidade.
+
+
+ONDE CONFIGURAR
+---------------
+  ui/dinamica/config_interface_padrao.tres   (Resource ConfigInterface; vale pra partida e pro menu)
+  GameManager > Interface dinâmica > Config Interface   (opcional: outro arquivo no lugar do padrão)
+
+  efeitos_visuais_ativos = false   desliga TODOS os efeitos visuais
+  intensidade_global               multiplica a intensidade de todos
+  Cada módulo tem a própria chave "..._ativo(a)" e, às vezes, uma intensidade.
+
+  ÚNICO grupo que mexe em regra de jogo: "Mecânica: combo e múltiplas linhas".
+
+
+MECÂNICA: COMBO E MÚLTIPLAS LINHAS
+----------------------------------
+Aplicada no GameManager (_aplicar_bonus_de_combo_e_linhas), ANTES das relíquias, como o bônus base
+de spin. Soma multiplicador (aditivo), então relíquias que multiplicam o multiplicador ampliam o bônus.
+
+  Combo      "combo_atual" = peças seguidas que completaram linhas. A 1ª não soma nada; da 2ª em
+             diante soma multiplicador_por_nivel_de_combo x (combo - 1), até combo_maximo_para_bonus.
+             Uma peça sem linhas zera o combo, EXCETO a que não gasta o limite (bomba).
+             Zera ao começar uma fase.
+  Linhas     multiplicador_por_numero_de_linhas = [1, 2, 3, 4 linhas]. Padrão: 0, 0.1, 0.25, 0.5.
+  Valores    padrão: +0.1 por nível de combo (5ª seguida = +0.4); dupla +0.1, tripla +0.25, Tetris +0.5.
+
+ContextoPontuacao ganhou combo, combo_perdido, bonus_linhas e bonus_combo (só leitura pra interface).
+adicionar_multiplicador(valor, rotulo) aceita um rótulo, que aparece na bolha da animação
+("TRIPLA +0.25", "COMBO ×3 +0.2").
+
+ATENÇÃO AO BALANCEAMENTO: as metas das fases (docs/balanceamento.txt) foram calibradas pelo
+simulador SEM esse bônus. Ele só aumenta pontuação, então as fases ficam um pouco mais fáceis. Se
+quiser manter a dificuldade, aumente as metas ou reduza os valores. O simulador (tools/
+simulador_balanceamento) não conhece o combo nem as linhas múltiplas.
+
+Testes que conferem pontuação exata precisam desligar o bônus (ver test_cofre.gd):
+    jogo.config_interface = ConfigInterface.new()
+    jogo.config_interface.bonus_combo_ativo = false
+    jogo.config_interface.bonus_linhas_ativo = false
+
+
+MÓDULOS (ui/dinamica/)
+----------------------
+  interface_dinamica.gd        cria os módulos e a camada de efeitos soltos (instalar(game_manager)).
+                               Não cria nada no tutorial nem em --headless
+  componente_dinamico.gd       base de cada módulo (cores, referências, formatar_numero)
+  barra_da_meta.gd             barra com marcos sob a META, cor da pontuação pelo progresso, pulso perto da meta
+  feedback_de_pontuacao.gd     PAINEL DE BÔNUS abaixo da pontuação (COMBO ×N, chips de linhas/combo,
+                               "RENDEU +N PTS") e faíscas no número durante a contagem
+  callouts_de_jogada.gd        "TRIPLA!", "TETRIS!", "T-SPIN!", "COMBO ×3" subindo perto do tabuleiro
+  juice_de_linhas.gd           clarão e partículas na linha, tremor do tabuleiro, hit-stop em Tetris/spin
+  animacoes_das_pecas.gd       peças dos painéis flutuando com halo, voo do painel até o tabuleiro, voo pra reserva
+  barra_de_pecas.gd            peças restantes como barra de segmentos no painel da próxima peça
+  animacao_do_personagem.gd    retrato respirando (shader), reações, balões de fala, ultimate em destaque
+  atmosfera_dinamica.gd        fundo vivo, vinheta de tensão e moldura do tabuleiro reativa
+  fundo_vivo.gd                poeira, vagalumes, neblina e lápides em silhueta (partida e menu)
+  entrada_de_fase.gd           painéis deslizando e "FASE 01" no começo de cada fase
+  recorde_e_dicas.gd           RECORDE DA MOSTRA e dicas contextuais da 1ª partida
+  estado_da_sessao.gd          dados que valem pela sessão (recorde, dicas já vistas)
+
+Regra: módulo só OUVE signals (tabuleiro, AutoBus, ControleDeHabilidade) e mexe na interface.
+Nunca altera tabuleiro, pontuação nem regras.
+
+
+COMO CRIAR UM MÓDULO NOVO
+-------------------------
+  1. class_name X extends ComponenteDinamico; sobrescreva _ao_iniciar
+  2. chave (e intensidade) nova em ConfigInterface
+  3. adicione X.new() na lista "modulos" do InterfaceDinamica._configurar
+
+
+SUBSTITUIR OS PAINÉIS BRANCOS POR ASSETS
+----------------------------------------
+Os painéis claros usam o estilo "Superficie" do tema (ui/themes/rest_in_piece.tres), aplicado a
+Panel e PanelContainer. Troque-o por um StyleBoxTexture (9-slice):
+  1. importe o PNG; pixel art: filtro Nearest
+  2. no tema, troque Panel/styles/panel e PanelContainer/styles/panel por StyleBoxTexture:
+     texture, Texture Margins (borda que não estica), Axis Stretch (Tile/Tile Fit) e Content Margins
+  3. (opcional) em vez de trocar o padrão, crie uma variação de tema só pra HUD
+     e aplique em Panel2, PainelPontuacao, Panel, PainelReserva, PainelInfoReliquia
+  4. as fontes dos rótulos foram feitas pra fundo claro (Label/colors/font_color e variações
+     Titulo/TituloPixel/NumeroPixel): se o asset for escuro, ajuste as cores no tema
+  CUIDADO: avisos_partida.gd duplica o estilo do painel "Panel" com "as StyleBoxFlat" (alerta de
+  peças restantes). Com StyleBoxTexture isso vira null e quebra: o código precisa ser adaptado.

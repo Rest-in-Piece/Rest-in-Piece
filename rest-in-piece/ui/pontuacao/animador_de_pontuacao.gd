@@ -289,7 +289,7 @@ func _lancar_efeito_de_reliquia(passo: PassoDePontuacao, registro: RegistroDePon
 			_lancar_bolha(sinal + _formatar_numero(absf(passo.valor)), cor_perda if perda else cor_fichas,
 					origem, _acumulador, _ao_chegar_fichas.bind(passo.fichas_apos, perda), FONTE_BOLHA_RELIQUIA)
 		PassoDePontuacao.Tipo.SOMAR_MULTIPLICADOR:
-			_lancar_bolha("+" + _formatar_multiplicador(passo.valor), cor_multiplicador,
+			_lancar_bolha(_prefixo_do_rotulo(passo) + "+" + _formatar_multiplicador(passo.valor), cor_multiplicador,
 					origem, _multiplicador, _ao_chegar_multiplicador.bind(passo.multiplicador_apos), FONTE_BOLHA_RELIQUIA)
 		PassoDePontuacao.Tipo.MULTIPLICAR_MULTIPLICADOR:
 			_lancar_bolha("×" + _formatar_multiplicador(passo.valor), cor_multiplicador,
@@ -603,3 +603,6 @@ static func _formatar_multiplicador(valor: float) -> String:
 	if texto.contains("."):
 		texto = texto.rstrip("0").rstrip(".")
 	return texto
+
+func _prefixo_do_rotulo(passo: PassoDePontuacao) -> String:
+	return "" if passo.rotulo.is_empty() else passo.rotulo + " "

@@ -407,7 +407,7 @@ func _teclas(acao: String) -> String:
 func _organizar_guia() -> void:
 	var tela: Vector2 = get_viewport().get_visible_rect().size
 	var origem: Vector2 = tabuleiro.position
-	hud.get_node("Panel2").hide()
+	hud.get_node("PainelMeta").hide()
 	var painel_pontos: Control = hud.get_node("PainelPontuacao")
 	painel_pontos.position = origem - Vector2(452, 0)
 	painel_pontos.size = Vector2(420, 176)
