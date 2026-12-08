@@ -10,6 +10,7 @@ const ESPACO_ENTRE_PAINEIS: float = 28.0
 
 var _hud: CanvasLayer
 var _origem_direita: Vector2
+var _origem_esquerda: Vector2
 
 
 func _ready() -> void:
@@ -20,6 +21,10 @@ func _ready() -> void:
 	var painel_proxima := _hud.get_node_or_null("Panel") as Control
 	if painel_proxima != null:
 		painel_proxima.minimum_size_changed.connect(_posicionar_reserva)
+	# a meta pode crescer (ex: barra da meta): a pontuação acompanha, sem sobrepor
+	var painel_meta := _hud.get_node_or_null("PainelMeta") as Control
+	if painel_meta != null:
+		painel_meta.minimum_size_changed.connect(_posicionar_pontuacao)
 
 
 func _organizar() -> void:
@@ -43,7 +48,8 @@ func _organizar() -> void:
 	_definir_rect("PanelContainer", origem - Vector2(0, 96), Vector2(tamanho.x, 80))
 	
 	_definir_rect("PainelMeta", esquerdo, Vector2(LARGURA_PAINEL, 176))
-	_definir_rect("PainelPontuacao", esquerdo + Vector2(LARGURA_PAINEL - LARGURA_PAINEL_PONTUACAO, 192), Vector2(LARGURA_PAINEL_PONTUACAO, 196))
+	_origem_esquerda = esquerdo
+	_posicionar_pontuacao()
 	
 	_definir_rect("Panel", direito, Vector2(LARGURA_PAINEL, 280))
 	_origem_direita = direito
@@ -77,9 +83,6 @@ func _definir_rect(caminho: String, posicao: Vector2, dimensoes: Vector2) -> voi
 func sincronizar_modal() -> void:
 	if _hud == null:
 		return
-	print("sincronizar_modal | Perdeu: ", _hud.get_node("Perdeu").visible,
-			" | Venceu: ", _hud.get_node("Venceu").visible,
-			" | Transicao: ", _hud.get_node("LabelVocePassouDeFase").visible)
 	var resultado: bool = _hud.get_node("Perdeu").visible or _hud.get_node("Venceu").visible
 	var transicao: bool = _hud.get_node("LabelVocePassouDeFase").visible
 	var recompensa: bool = _hud.get_node("PainelRecompensas").visible \
@@ -87,6 +90,17 @@ func sincronizar_modal() -> void:
 		or _hud.get_node("PainelRecompensasPecas").visible
 	_hud.get_node("Veu").visible = resultado or transicao or recompensa
 	_hud.get_node("PainelResultado").visible = resultado or transicao
+
+
+# a pontuação fica ESPACO_ENTRE_PAINEIS abaixo da altura real da meta
+func _posicionar_pontuacao() -> void:
+	if _hud == null or _origem_esquerda == Vector2.ZERO:
+		return
+	var meta := _hud.get_node("PainelMeta") as Control
+	var pontuacao := _hud.get_node("PainelPontuacao") as Control
+	var altura: float = maxf(meta.size.y, meta.get_combined_minimum_size().y)
+	pontuacao.position = _origem_esquerda + Vector2(LARGURA_PAINEL - LARGURA_PAINEL_PONTUACAO, altura + ESPACO_ENTRE_PAINEIS)
+	pontuacao.size = Vector2(LARGURA_PAINEL_PONTUACAO, 196)
 
 
 func _posicionar_reserva() -> void:

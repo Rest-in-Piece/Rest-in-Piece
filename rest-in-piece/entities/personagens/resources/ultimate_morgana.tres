@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="HabilidadeLimparTopo" format=3]
+[gd_resource type="Resource" script_class="HabilidadeLimparTopo" format=3 uid="uid://b580rjrcj10e6"]
 
-[ext_resource type="Script" path="res://entities/personagens/scripts/habilidade_limpar_topo.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://jjfu7kcpihvu" path="res://entities/personagens/scripts/habilidade_limpar_topo.gd" id="1_script"]
 
 [resource]
 script = ExtResource("1_script")
 nome = "Limpeza de Cova"
 descricao = "Remove todos os blocos da linha mais alta do tabuleiro e pontua com eles."
-tempo_de_recarga = 30.0
+tempo_de_recarga = 25.0

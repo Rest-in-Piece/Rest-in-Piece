@@ -2,14 +2,15 @@
 
 [ext_resource type="Script" uid="uid://d0n1k7yerjoch" path="res://entities/reliquias/scripts/reliquia_torre_alta.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bdhmyu0g1nfb1" path="res://entities/reliquias/texturas/Icon111_1_2.png" id="tex"]
-[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
 [ext_resource type="Resource" uid="uid://vsrgktflpm1u" path="res://assets/visual_fx/pecas/resources/contorno_gelo.tres" id="vfx_0_contorno_gelo"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
 
 [resource]
 script = ExtResource("1_script")
-multiplicador_bonus_por_nivel = Array[float]([3.0, 4.0, 5.0])
+linhas_zeradas_por_nivel = Array[int]([3, 3, 3])
+altura_minima_bonus_por_nivel = Array[int]([5, 5, 5])
 nome = "O Olho que Tudo Vê"
-descricao = "Linhas pontuadas na altura 3 ou superior recebem +3 de multiplicador. Porém, a linha do chão nunca concede pontos"
+descricao = "Linhas pontuadas em altura 5 ou superior recebem +3 de multiplicador. Porém, as 3 primeiras linhas do chão nunca concedem pontos"
 textura = ExtResource("tex")
 efeitos_visuais = Array[ExtResource("vfx_base")]([ExtResource("vfx_0_contorno_gelo")])
 efeitos_de_ativacao = Array[int]([10, 5])

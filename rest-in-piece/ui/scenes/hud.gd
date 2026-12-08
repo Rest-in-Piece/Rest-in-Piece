@@ -16,6 +16,7 @@ signal recompensa_conjunto_escolhido(pecas: Array[Peca])
 # o jogador confirmou a remoção de uma peça da bolsa
 signal recompensa_peca_removida(peca: Peca)
 
+const NOME_EFEITOS_DA_PREVIA: String = "EfeitosDaPrevia"
 const FORMATO_TEXTO_FASE_VENCIDA: String = "%s concluída!"
 const DURACAO_ENTRADA_LABEL: float = 0.45
 const DURACAO_PERMANENCIA_LABEL: float = 1.2
@@ -76,6 +77,10 @@ func _ready() -> void:
 	painel_recompensas_pecas.conjunto_confirmado.connect(_on_conjunto_confirmado)
 	painel_recompensas_pecas.remocao_confirmada.connect(_on_remocao_confirmada)
 	_criar_animador_de_pontuacao()
+	
+	# o buff da relíquia pode chegar com a peça já na reserva: atualiza o efeito dela
+	AutoBus.jogada_resolvida.connect(func(contexto: ContextoPontuacao):
+		_atualizar_efeitos_da_previa(tile_map_peca_armazenada, contexto.peca_armazenada))
 
 
 func _criar_animador_de_pontuacao() -> void:
@@ -274,12 +279,14 @@ func atualizar_proxima_peca(peca: Peca, atlas_coords: Vector2i):
 	var pos_central = Vector2i(0, 0)
 	for bloco in peca.angulos["0"]:
 		tile_map_proxima_peca.set_cell(pos_central + bloco, peca.id_fonte_tiles, atlas_coords)
+	_atualizar_efeitos_da_previa(tile_map_proxima_peca, peca)
 	centralizar_previas.call_deferred()
 
 
 func atualizar_peca_armazenada(peca: Peca, atlas_coords: Vector2i):
 	tile_map_peca_armazenada.clear()
 	tile_map_peca_armazenada.modulate = peca.obter_cor_visual() if peca != null else Color.WHITE
+	_atualizar_efeitos_da_previa(tile_map_peca_armazenada, peca)
 	if peca == null:
 		centralizar_previas.call_deferred()
 		return
@@ -307,6 +314,7 @@ func esconder_info_reliquia():
 
 func limpar_peca_armazenada():
 	tile_map_peca_armazenada.clear()
+	_atualizar_efeitos_da_previa(tile_map_peca_armazenada, null)
 	centralizar_previas.call_deferred()
 
 
@@ -362,3 +370,56 @@ func _encerrar_recompensa_de_pecas() -> void:
 # liga/desliga o véu e o painel de resultado. Chamado sempre que uma tela muda de visibilidade
 func _sincronizar_modal() -> void:
 	composicao.sincronizar_modal()
+
+# efeitos visuais da PRÓPRIA peça (ex: vagalumes do buff) também nas prévias. Só refaz se a
+# peça ou a lista de efeitos mudou, pra o efeito não "reiniciar" a cada jogada
+func _atualizar_efeitos_da_previa(mapa: TileMapLayer, peca: Peca) -> void:
+	var assinatura: Array = [peca, peca.efeitos_visuais.duplicate() if peca != null else []]
+	if mapa.get_meta(&"assinatura_efeitos", []) == assinatura:
+		return
+	mapa.set_meta(&"assinatura_efeitos", assinatura)
+	
+	var antigo: Node = mapa.get_node_or_null(NOME_EFEITOS_DA_PREVIA)
+	if antigo != null:
+		mapa.remove_child(antigo)
+		antigo.queue_free()
+	if peca == null:
+		return
+	
+	var efeitos: Array[EfeitoVisual] = []
+	for efeito in peca.efeitos_visuais:
+		if efeito != null and efeito.ativo_na_queda():
+			efeitos.append(efeito)
+	if efeitos.is_empty():
+		return
+	
+	# filho do mapa: acompanha a centralização, a escala e o balanço da prévia
+	var raiz := Node2D.new()
+	raiz.name = NOME_EFEITOS_DA_PREVIA
+	mapa.add_child(raiz)
+	var formato: Array = peca.angulos["0"]
+	for bloco: Vector2i in formato:
+		var celula := Node2D.new()
+		celula.position = mapa.map_to_local(bloco)
+		raiz.add_child(celula)
+		var contexto := ContextoVisual.new()
+		contexto.camada = raiz
+		contexto.tamanho = Vector2(mapa.tile_set.tile_size)
+		contexto.posicao = celula.position
+		contexto.fase = randf()
+		contexto.bordas_expostas = _bordas_na_forma(bloco, formato)
+		for efeito in efeitos:
+			efeito.ao_criar_celula(celula, contexto)
+
+
+func _bordas_na_forma(bloco: Vector2i, formato: Array) -> int:
+	var bordas: int = 0
+	if not formato.has(bloco + Vector2i.UP):
+		bordas |= ContextoVisual.TOPO
+	if not formato.has(bloco + Vector2i.RIGHT):
+		bordas |= ContextoVisual.DIREITA
+	if not formato.has(bloco + Vector2i.DOWN):
+		bordas |= ContextoVisual.BAIXO
+	if not formato.has(bloco + Vector2i.LEFT):
+		bordas |= ContextoVisual.ESQUERDA
+	return bordas

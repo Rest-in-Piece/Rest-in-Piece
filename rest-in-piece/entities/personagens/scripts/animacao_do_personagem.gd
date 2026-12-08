@@ -45,11 +45,10 @@ void fragment() {
 const EVENTOS_PRIORITARIOS: Array[String] = ["derrota", "fase_concluida", "tetris"]
 
 const ESTILO_BALAO: StyleBox = preload("res://ui/themes/estilos/balao_fala.tres")
-## onde fica a ponta do balão, na largura dele (0 = esquerda, 0.5 = meio, 1 = direita).
-## Ajuste conforme o desenho do Bubble_white_down
-const PONTA_X_RELATIVO: float = 0.5
-## quanto o balão desce sobre o topo do painel do personagem
-const SOBREPOSICAO_NO_PAINEL: float = 40.0
+## ponta da cauda, em px de tela a partir da esquerda (x≈110 na textura × escala 0,6)
+const PONTA_X: float = 66.0
+## distância entre o painel do personagem e o balão
+const ESPACO_DO_PAINEL: float = 12.0
 
 # humor seco e frases curtas, no tom de cada personagem. A chave é o nome em minúsculas
 const FALAS: Dictionary = {
@@ -62,8 +61,8 @@ const FALAS: Dictionary = {
 		"poucas_pecas": ["Poucas peças. Foco.", "O relógio da cova está correndo."],
 		"ultimate_pronta": ["A pá está pronta.", "Limpeza de Cova à disposição."],
 		"ultimate_usada": ["Terra revirada.", "Limpo."],
-		"fase_concluida": ["Descanse em paz, fase.", "Serviço feito."],
-		"derrota": ["Hoje a cova foi minha.", "Até coveiro tropeça."],
+		"fase_concluida": ["Descanse em paz.", "Serviço feito."],
+		"derrota": ["Hoje a cova foi minha.", "Quem irá enterrar a coveira?"],
 	},
 	"thalrion": {
 		"inicio": ["Observe o padrão.", "Tudo é cálculo."],
@@ -78,7 +77,7 @@ const FALAS: Dictionary = {
 		"derrota": ["Um erro de cálculo.", "Registrado. Aprendido."],
 	},
 	"aurelius": {
-		"inicio": ["Hora do experimento!", "Isso vai funcionar. Acho."],
+		"inicio": ["Hora do experimento!", "Isso vai funcionar! Eu acho."],
 		"primeira_linha": ["Funcionou!", "Primeira reação!"],
 		"tetris": ["BOOM! Digo... TETRIS!", "Quatro linhas! Eu planejei isso!"],
 		"spin": ["Ops, deu certo!", "Girou! Eu juro que foi de propósito."],
@@ -427,14 +426,13 @@ func _mostrar_balao(texto: String) -> void:
 	_balao.visible = true
 	_balao.reset_size()
 	
-	# o balão fica ACIMA do retrato (a ponta do asset aponta pra baixo)
+	# o balão fica À DIREITA do painel do personagem, na altura do retrato
 	var area: Rect2 = _painel.get_global_rect()
 	var tela: Vector2 = camada.get_viewport_rect().size
-	var alvo_x: float = area.get_center().x
-	var x: float = clampf(alvo_x - _balao.size.x * PONTA_X_RELATIVO, 8.0, tela.x - _balao.size.x - 8.0)
-	var y: float = area.position.y - _balao.size.y + SOBREPOSICAO_NO_PAINEL
-	_balao.position = Vector2(x, y)
-	_balao.pivot_offset = Vector2(alvo_x - x, _balao.size.y)
+	var x: float = minf(area.end.x + ESPACO_DO_PAINEL, tela.x - _balao.size.x - 8.0)
+	var y: float = clampf(_retrato.get_global_rect().position.y, 8.0, tela.y - _balao.size.y - 8.0)
+	_balao.position = Vector2(x, y - 0.0)
+	_balao.pivot_offset = Vector2(PONTA_X, _balao.size.y)
 	_balao.scale = Vector2(0.6, 0.6)
 	_balao.modulate.a = 0.0
 	

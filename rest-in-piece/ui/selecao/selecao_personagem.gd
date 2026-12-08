@@ -86,6 +86,7 @@ func _criar_card(personagem: Personagem, grupo: ButtonGroup) -> Button:
 	card.toggle_mode = true
 	card.button_group = grupo
 	card.custom_minimum_size = TAMANHO_CARD
+	card.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	card.toggled.connect(func(ativo: bool):
 		if ativo:
 			_selecionar(personagem))
@@ -122,8 +123,7 @@ func _criar_card(personagem: Personagem, grupo: ButtonGroup) -> Button:
 		ultimate.add_theme_font_size_override("font_size", 20)
 		ultimate.custom_minimum_size.y = 130
 		conteudo.add_child(ultimate)
-
-	card.tooltip_text = personagem.descricao
+	
 	return card
 
 

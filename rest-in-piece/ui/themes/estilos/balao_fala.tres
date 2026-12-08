@@ -1,17 +1,19 @@
-[gd_resource type="StyleBox" script_class="EstiloPixelArt" format=3]
+[gd_resource type="StyleBox" script_class="EstiloPixelArt" format=3 uid="uid://b7tquw5md0rqj"]
 
-[ext_resource type="Script" path="res://ui/estilo_pixel_art.gd" id="1_estilo"]
+[ext_resource type="Script" uid="uid://hrvvvejwtj2r" path="res://ui/estilo_pixel_art.gd" id="1_estilo"]
 [ext_resource type="Texture2D" uid="uid://dcme8gdqvglsd" path="res://assets/ui/Bubble_white_down.png" id="2_tex"]
 
 [resource]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = 22.0
+content_margin_top = 20.0
+content_margin_right = 22.0
+content_margin_bottom = 44.0
 script = ExtResource("1_estilo")
-content_margin_left = 20.0
-content_margin_top = 16.0
-content_margin_right = 20.0
-content_margin_bottom = 38.0
 textura = ExtResource("2_tex")
-margem_esquerda = 6
-margem_superior = 6
-margem_direita = 6
-margem_inferior = 10
-escala = 3.0
+margem_esquerda = 140
+margem_superior = 30
+margem_direita = 30
+margem_inferior = 64
+escala = 0.6

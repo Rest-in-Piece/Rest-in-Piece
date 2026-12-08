@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="HabilidadePecaFantasma" format=3]
+[gd_resource type="Resource" script_class="HabilidadePecaFantasma" format=3 uid="uid://cff8w1cccflr8"]
 
-[ext_resource type="Script" path="res://entities/personagens/scripts/habilidade_peca_fantasma.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bjfqdg3flqa73" path="res://entities/personagens/scripts/habilidade_peca_fantasma.gd" id="1_script"]
 [ext_resource type="Resource" path="res://entities/pecas/efeitos/efeito_fantasma.tres" id="2_fantasma"]
 
 [resource]
 script = ExtResource("1_script")
+efeito_fantasma = ExtResource("2_fantasma")
 nome = "Toque Espectral"
 descricao = "Transforma a peça comum em jogo em uma peça fantasma, que preenche espaços vazios sem afetar os blocos ao redor."
-tempo_de_recarga = 45.0
-efeito_fantasma = ExtResource("2_fantasma")
+tempo_de_recarga = 15.0

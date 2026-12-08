@@ -3,9 +3,7 @@
 class_name PainelPersonagem
 extends PanelContainer
 
-const ESTILO_PAPEL: StyleBox = preload("res://ui/themes/panel_interface_principal.tres")
-const ESTILO_TRILHO: EstiloPixelArt = preload("res://ui/themes/estilos/barra_trilho.tres")
-const ESTILO_PREENCHIMENTO: EstiloPixelArt = preload("res://ui/themes/estilos/barra_preenchimento.tres")
+const ESTILO_PAPEL: StyleBox = preload("res://ui/themes/estilos/painel_papel.tres")
 
 var _label_nome: Label
 var _retrato: TextureRect
@@ -50,7 +48,7 @@ func _init() -> void:
 	_retrato.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_retrato.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	# AQUI: altura reduzida para o painel não estourar a base da tela
-	_retrato.custom_minimum_size = Vector2(0, 132)
+	_retrato.custom_minimum_size = Vector2(0, 132)  # mínimo; com espaço sobrando o retrato cresce
 	moldura.add_child(_retrato)
 
 	# AQUI
@@ -61,9 +59,10 @@ func _init() -> void:
 	_barra.show_percentage = false
 	_barra.max_value = 1.0
 	_barra.step = 0.0
-	_barra.custom_minimum_size = Vector2(0, ESTILO_TRILHO.tamanho_natural().y)
-	_barra.add_theme_stylebox_override("background", ESTILO_TRILHO)
-	_barra.add_theme_stylebox_override("fill", ESTILO_PREENCHIMENTO)
+	# barra simples por código (fina, pra sobrar altura pro retrato)
+	_barra.custom_minimum_size = Vector2(0, EstiloBarra.ALTURA)
+	_barra.add_theme_stylebox_override("background", EstiloBarra.criar(EstiloBarra.COR_TRILHO))
+	_barra.add_theme_stylebox_override("fill", EstiloBarra.criar(EstiloBarra.COR_PREENCHIMENTO))
 	conteudo.add_child(_barra)
 
 	# AQUI
@@ -74,6 +73,11 @@ func _init() -> void:
 func _ready() -> void:
 	# a tecla pode ser trocada em Controles/Configurações, inclusive na pausa
 	Configuracoes.controles_alterados.connect(_quando_controles_alterados)
+	# o texto da recarga alterna entre 1 e 2 linhas: reserva sempre 2 pro retrato não mudar de tamanho
+	var fonte: Font = _label_recarga.get_theme_font("font")
+	var tamanho: int = _label_recarga.get_theme_font_size("font_size")
+	var linha: float = fonte.get_height(tamanho) + _label_recarga.get_theme_constant("line_spacing")
+	_label_recarga.custom_minimum_size.y = ceilf(linha * 2.0)
 
 
 func exibir_personagem(personagem: Personagem) -> void:
