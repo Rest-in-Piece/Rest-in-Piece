@@ -1,0 +1,19 @@
+[gd_resource type="StyleBox" script_class="EstiloPixelArt" format=3 uid="uid://bmh00nwkprr1x"]
+
+[ext_resource type="Script" uid="uid://hrvvvejwtj2r" path="res://ui/estilo_pixel_art.gd" id="1_estilo"]
+[ext_resource type="Texture2D" uid="uid://dmx7veacbpo3o" path="res://assets/ui/BarFill_sage.png" id="2_tex"]
+
+[resource]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = -1.0
+content_margin_top = -1.0
+content_margin_right = -1.0
+content_margin_bottom = -1.0
+script = ExtResource("1_estilo")
+textura = ExtResource("2_tex")
+margem_esquerda = 2
+margem_superior = 2
+margem_direita = 2
+margem_inferior = 2
+escala = 0.5

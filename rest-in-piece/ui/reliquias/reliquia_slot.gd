@@ -9,6 +9,10 @@ extends PanelContainer
 signal hover_iniciado(reliquia: Reliquia)
 signal hover_encerrado
 
+## AQUI TESTE: usa o asset ItemSlotSquare_normal no card. Para REVERTER, mude para false
+const USAR_ESTILO_DE_TESTE: bool = false
+const ESTILO_DE_TESTE: StyleBox = preload("res://ui/themes/estilos/slot_reliquia_teste.tres")
+
 @onready var textura_rect: TextureRect = %Textura
 @onready var marcador_quantidade: PanelContainer = %MarcadorQuantidade
 @onready var label_quantidade: Label = %Quantidade
@@ -19,6 +23,9 @@ var _tween_ativacao: Tween
 
 
 func _ready() -> void:
+	if USAR_ESTILO_DE_TESTE:
+		add_theme_stylebox_override("panel", ESTILO_DE_TESTE)
+	
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	

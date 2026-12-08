@@ -101,6 +101,8 @@ var pecas_do_saco_atual: Array[Peca] = []
 
 var peca_armazenada: Peca
 
+var _aviso_de_transformacao: AvisoDeTransformacao
+
 # limite de peças da fase
 var pecas_posicionadas: int = 0
 var pecas_extras_da_partida: int = 0  # somadas ao limite por efeitos (ex: relíquias)
@@ -146,6 +148,7 @@ func _ready():
 	hud.recompensa_peca_removida.connect(_on_recompensa_peca_removida)
 	
 	EfeitosDeReliquiaNoTabuleiro.instalar(tabuleiro)
+	_aviso_de_transformacao = AvisoDeTransformacao.instalar(tabuleiro)
 	CamadaDeEfeitosVisuais.instalar(tabuleiro, _obter_efeitos_visuais_da_peca)
 	InterfaceDinamica.instalar(self)
 	
@@ -157,6 +160,7 @@ func _process(delta: float):
 	if tabuleiro.jogo_rodando and not tabuleiro.congelado and not estatisticas.encerrada:
 		estatisticas.tempo_ativo += delta
 	if not tabuleiro.jogo_rodando or tabuleiro.congelado or gerenciador_reliquias.reliquias.is_empty():
+		_mostrar_aviso_de_transformacao(0.0, Color.WHITE)
 		return
 	
 	var contexto := ContextoDeTempo.new()
@@ -166,8 +170,14 @@ func _process(delta: float):
 	contexto.peca_apoiada = not tabuleiro.pode_mover(Vector2i.DOWN)
 	
 	gerenciador_reliquias.processar_tempo(contexto)
+	_mostrar_aviso_de_transformacao(contexto.aviso_intensidade, contexto.aviso_cor)
 	
 	_aplicar_substituicao_de_peca(contexto)
+
+
+func _mostrar_aviso_de_transformacao(intensidade: float, cor: Color) -> void:
+	if _aviso_de_transformacao != null:
+		_aviso_de_transformacao.definir(intensidade, cor)
 
 
 # tenta as candidatas propostas pela relíquia, em ordem, até alguma caber no tabuleiro.
@@ -404,7 +414,7 @@ func _on_peca_travada(peca: Peca, casas_hard_drop: int):
 	_resgatar_reservas_eliminadas(contexto)
 	gerenciador_reliquias.processar_pontuacao(contexto)
 	AutoBus.jogada_resolvida.emit(contexto)
-	estatisticas.registrar_jogada(contexto)
+	estatisticas.registrar_jogada(contexto)   # e_colocacao = true (padrão)
 	
 	# a lógica é atualizada na hora; só a EXIBIÇÃO espera a animação
 	pontuacao += contexto.obter_pontuacao_final()
@@ -738,3 +748,41 @@ func _aplicar_bonus_de_combo_e_linhas(contexto: ContextoPontuacao, peca: Peca) -
 	if bonus_combo > 0.0:
 		contexto.bonus_combo = bonus_combo
 		contexto.adicionar_multiplicador(bonus_combo, "COMBO ×%d" % combo_atual)
+
+
+# pontuação que NÃO vem de uma peça travada (ultimate da Morgana). "linhas" são as linhas
+# criadas pela habilidade (completa = false); o que a estabilização do tabuleiro tenha gerado
+# em cascata (linhas_pendentes) entra junto. Não mexe em combo, spin nem limite de peças.
+# "reservas_afetadas" é {ReservaDePontos: [posições]} dos blocos removidos (resgate do Cofre)
+func pontuar_por_habilidade(linhas: Array[LinhaPontuada], posicoes: Array[Vector2i], reservas_afetadas: Dictionary) -> void:
+	if estatisticas.encerrada or not tabuleiro.jogo_rodando:
+		return
+	
+	var contexto := ContextoPontuacao.new()
+	contexto.peca = tabuleiro.peca
+	contexto.peca_armazenada = peca_armazenada
+	contexto.linhas.append_array(linhas)
+	contexto.linhas.append_array(linhas_pendentes)
+	contexto.combo = combo_atual  # só pra interface não zerar o contador de combo
+	contexto.registro = RegistroDePontuacao.new()
+	contexto.registro.posicoes_peca.assign(posicoes)
+	linhas_pendentes = []
+	
+	_reservas_da_jogada = reservas_afetadas
+	_resgatar_reservas_eliminadas(contexto)
+	gerenciador_reliquias.processar_pontuacao(contexto)
+	AutoBus.jogada_resolvida.emit(contexto)
+	estatisticas.registrar_jogada(contexto, false)
+	
+	pontuacao += contexto.obter_pontuacao_final()
+	pecas_extras_da_partida += contexto.pecas_extras
+	_atualizar_hud_pecas()
+	
+	var congelou: bool = _congelar_se_necessario(contexto)
+	var completou: bool = await hud.animar_pontuacao(contexto)
+	if congelou:
+		_descongelar_tabuleiro()
+	if not completou:
+		return
+	if pontuacao >= fase.meta:
+		_concluir_fase()

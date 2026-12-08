@@ -44,6 +44,13 @@ void fragment() {
 
 const EVENTOS_PRIORITARIOS: Array[String] = ["derrota", "fase_concluida", "tetris"]
 
+const ESTILO_BALAO: StyleBox = preload("res://ui/themes/estilos/balao_fala.tres")
+## onde fica a ponta do balão, na largura dele (0 = esquerda, 0.5 = meio, 1 = direita).
+## Ajuste conforme o desenho do Bubble_white_down
+const PONTA_X_RELATIVO: float = 0.5
+## quanto o balão desce sobre o topo do painel do personagem
+const SOBREPOSICAO_NO_PAINEL: float = 40.0
+
 # humor seco e frases curtas, no tom de cada personagem. A chave é o nome em minúsculas
 const FALAS: Dictionary = {
 	"morgana": {
@@ -271,7 +278,7 @@ func _on_blocos_fixados_alterados() -> void:
 				_pulso(&"salto", 7.0 * f, 0.08, 0.22)
 			_falar("pilha_alta")
 	
-	if _fator_reacoes() > 0.0:
+	if config.personagem_reage_a_tensao and _fator_reacoes() > 0.0:
 		var alvo: float = 0.0
 		if nervoso:
 			alvo = 1.0 if livres <= 2 else 0.6
@@ -379,13 +386,7 @@ func _criar_balao() -> void:
 	_balao.theme = TEMA
 	_balao.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_balao.visible = false
-	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = COR_CLARA
-	estilo.border_color = COR_AMEIXA
-	estilo.set_border_width_all(3)
-	estilo.set_corner_radius_all(10)
-	estilo.set_content_margin_all(14.0)
-	_balao.add_theme_stylebox_override("panel", estilo)
+	_balao.add_theme_stylebox_override("panel", ESTILO_BALAO)
 	
 	_rotulo_balao = Label.new()
 	_rotulo_balao.theme_type_variation = &"TextoPixel"
@@ -394,12 +395,6 @@ func _criar_balao() -> void:
 	_rotulo_balao.custom_minimum_size = Vector2(260.0, 0.0)
 	_rotulo_balao.add_theme_font_size_override("font_size", 22)
 	_balao.add_child(_rotulo_balao)
-	
-	# ponta do balão, apontando pro retrato (Node2D: o container ignora)
-	var ponta := Polygon2D.new()
-	ponta.polygon = PackedVector2Array([Vector2(2.0, 34.0), Vector2(-14.0, 44.0), Vector2(2.0, 54.0)])
-	ponta.color = COR_CLARA
-	_balao.add_child(ponta)
 	camada.add_child(_balao)
 
 
@@ -432,11 +427,14 @@ func _mostrar_balao(texto: String) -> void:
 	_balao.visible = true
 	_balao.reset_size()
 	
+	# o balão fica ACIMA do retrato (a ponta do asset aponta pra baixo)
 	var area: Rect2 = _painel.get_global_rect()
 	var tela: Vector2 = camada.get_viewport_rect().size
-	var x: float = minf(area.end.x + 18.0, tela.x - _balao.size.x - 8.0)
-	_balao.position = Vector2(x, area.position.y + 70.0)
-	_balao.pivot_offset = Vector2(0.0, 44.0)
+	var alvo_x: float = area.get_center().x
+	var x: float = clampf(alvo_x - _balao.size.x * PONTA_X_RELATIVO, 8.0, tela.x - _balao.size.x - 8.0)
+	var y: float = area.position.y - _balao.size.y + SOBREPOSICAO_NO_PAINEL
+	_balao.position = Vector2(x, y)
+	_balao.pivot_offset = Vector2(alvo_x - x, _balao.size.y)
 	_balao.scale = Vector2(0.6, 0.6)
 	_balao.modulate.a = 0.0
 	

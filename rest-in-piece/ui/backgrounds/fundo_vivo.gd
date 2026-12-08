@@ -14,6 +14,8 @@ var _neblinas: Array[TextureRect] = []
 var _poeira: CPUParticles2D
 var _vagalumes: CPUParticles2D
 
+## desligado pela AtmosferaDinamica quando há textura de fundo (tira o cemitério)
+var sem_silhuetas: bool = false
 
 static func criar(nova_config: ConfigInterface) -> FundoVivo:
 	var fundo := FundoVivo.new()
@@ -40,11 +42,11 @@ func _ready() -> void:
 		config = ConfigInterface.new()
 	modulate.a = clampf(config.intensidade_global, 0.0, 1.0)
 	
-	if config.silhuetas_ativas:
+	if config.silhuetas_ativas and not sem_silhuetas:
 		_longe = _criar_camada_de_silhuetas(Color(0.0, 0.205, 0.265, 0.9), 22, 0.7, 11)
 	if config.neblina_ativa:
 		_criar_neblinas()
-	if config.silhuetas_ativas:
+	if config.silhuetas_ativas and not sem_silhuetas:
 		_perto = _criar_camada_de_silhuetas(Color(0.0, 0.16, 0.21, 0.85), 11, 1.15, 29)
 	if config.particulas_do_fundo_ativas:
 		_criar_particulas()

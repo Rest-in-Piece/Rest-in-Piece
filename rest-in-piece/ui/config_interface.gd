@@ -94,9 +94,11 @@ const CAMINHO_EFEITO_BASE: String = "res://assets/visual_fx/pecas/resources/impa
 @export_range(1.0, 60.0, 0.5, "suffix:s") var intervalo_entre_baloes: float = 7.0
 @export_range(1.0, 10.0, 0.1, "suffix:s") var duracao_do_balao: float = 3.2
 ## a moldura, a barra e o texto da ultimate pulsam quando ela está pronta
-@export var ultimate_em_destaque_ativa: bool = true
+@export var ultimate_em_destaque_ativa: bool = false
 ## o personagem "se assusta" quando restam estas linhas livres (ou menos) no topo
 @export_range(1, 10) var linhas_livres_para_susto: int = 4
+## o retrato ganha tom avermelhado pulsante quando a pilha está alta (desligado a pedido)
+@export var personagem_reage_a_tensao: bool = false
 
 
 @export_category("Atmosfera")
@@ -109,7 +111,7 @@ const CAMINHO_EFEITO_BASE: String = "res://assets/visual_fx/pecas/resources/impa
 ## o mesmo fundo vivo atrás do menu inicial
 @export var fundo_vivo_no_menu_ativo: bool = true
 ## as bordas da tela ficam avermelhadas e pulsam quando a pilha sobe
-@export var vinheta_de_tensao_ativa: bool = true
+@export var vinheta_de_tensao_ativa: bool = false
 @export_range(0.0, 2.0, 0.05) var intensidade_da_vinheta: float = 1.0
 ## altura da pilha (em linhas) em que a tensão começa a subir
 @export_range(1, 19) var altura_de_tensao_minima: int = 8
@@ -117,6 +119,8 @@ const CAMINHO_EFEITO_BASE: String = "res://assets/visual_fx/pecas/resources/impa
 @export_range(2, 20) var altura_de_tensao_maxima: int = 18
 ## a moldura do tabuleiro brilha ao limpar linhas e bate como um coração quando há tensão
 @export var moldura_reativa_ativa: bool = true
+## a moldura do tabuleiro também "bate" conforme a altura da pilha (desligado a pedido)
+@export var moldura_bate_com_tensao: bool = false
 
 
 @export_category("Entrada da fase")
@@ -142,13 +146,17 @@ const CAMINHO_EFEITO_BASE: String = "res://assets/visual_fx/pecas/resources/impa
 @export var efeito_visual_base: EfeitoVisual
 
 
-@export_category("Mostra")
-## "RECORDE DA MOSTRA" no canto da tela (o maior total de pontos de uma partida)
-@export var recorde_da_mostra_ativo: bool = true
-## guarda o recorde em arquivo, pra sobreviver a reinícios do jogo
-@export var persistir_recorde_em_arquivo: bool = true
+@export_category("Dicas")
 ## dicas curtas na primeira partida (mover, queda imediata, reserva)
 @export var dicas_contextuais_ativas: bool = true
+
+
+@export_category("Fundo de teste")
+## TESTE: textura no fundo da partida. Vazio = comportamento anterior (com o cemitério).
+## Preenchida: o cemitério (silhuetas de lápides) some automaticamente
+@export var textura_de_fundo: Texture2D
+## escurece/colore a textura (branco = original; cinza escurece)
+@export var cor_da_textura_de_fundo: Color = Color(1, 1, 1, 1)
 
 
 static func carregar_padrao() -> ConfigInterface:

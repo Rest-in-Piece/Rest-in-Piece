@@ -15,12 +15,16 @@ var fases_concluidas: int = 0
 var habilidades_usadas: int = 0
 
 
-func registrar_jogada(contexto: ContextoPontuacao) -> void:
+# "e_colocacao" = false para pontuações que não vêm de uma peça travada (ex: ultimate da
+# Morgana): somam pontos e podem ser a melhor jogada, mas não contam como peça posicionada
+func registrar_jogada(contexto: ContextoPontuacao, e_colocacao: bool = true) -> void:
 	if encerrada:
 		return
 	var pontos: int = contexto.obter_pontuacao_final()
 	pontos_totais += pontos
 	melhor_jogada = maxi(melhor_jogada, pontos)
+	if not e_colocacao:
+		return
 	# Conta todas as colocações, inclusive Bombas, que não consomem o limite da fase.
 	pecas_posicionadas += 1
 	linhas_completas += contexto.linhas_destruidas

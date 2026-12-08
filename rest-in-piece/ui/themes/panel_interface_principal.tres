@@ -1,11 +1,19 @@
-[gd_resource type="StyleBoxTexture" format=3 uid="uid://djkhdp6g2vgu0"]
+[gd_resource type="StyleBox" script_class="EstiloPixelArt" format=3 uid="uid://djkhdp6g2vgu0"]
 
-[ext_resource type="Texture2D" uid="uid://cyiy3ek4kga7e" path="res://assets/ui/buttons free.png" id="1_x3kle"]
+[ext_resource type="Script" uid="uid://hrvvvejwtj2r" path="res://ui/estilo_pixel_art.gd" id="1_estilo"]
+[ext_resource type="Texture2D" uid="uid://cyiy3ek4kga7e" path="res://assets/ui/buttons free.png" id="2_tex"]
 
 [resource]
+resource_local_to_scene = false
+resource_name = ""
 content_margin_left = 25.0
 content_margin_top = 25.0
 content_margin_right = 20.0
 content_margin_bottom = 20.0
-texture = ExtResource("1_x3kle")
-region_rect = Rect2(0, 0, 48, 32)
+script = ExtResource("1_estilo")
+textura = ExtResource("2_tex")
+regiao = Rect2(0, 0, 48, 32)
+margem_esquerda = 8
+margem_superior = 8
+margem_direita = 8
+margem_inferior = 8

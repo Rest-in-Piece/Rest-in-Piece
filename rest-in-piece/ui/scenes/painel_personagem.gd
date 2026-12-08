@@ -3,6 +3,10 @@
 class_name PainelPersonagem
 extends PanelContainer
 
+const ESTILO_PAPEL: StyleBox = preload("res://ui/themes/estilos/painel_papel.tres")
+const ESTILO_TRILHO: EstiloPixelArt = preload("res://ui/themes/estilos/barra_trilho.tres")
+const ESTILO_PREENCHIMENTO: EstiloPixelArt = preload("res://ui/themes/estilos/barra_preenchimento.tres")
+
 var _label_nome: Label
 var _retrato: TextureRect
 var _label_habilidade: Label
@@ -17,12 +21,23 @@ var _total: float = 1.0
 func _init() -> void:
 	theme = preload("res://ui/themes/rest_in_piece.tres")
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_theme_stylebox_override("panel", ESTILO_PAPEL)
+
+	# AQUI: margem interna para o conteúdo não invadir as bordas desenhadas do asset
+	var margem := MarginContainer.new()
+	margem.add_theme_constant_override("margin_left", 10)
+	margem.add_theme_constant_override("margin_right", 10)
+	margem.add_theme_constant_override("margin_top", 12)
+	margem.add_theme_constant_override("margin_bottom", 14)
+	add_child(margem)
 
 	var conteudo := VBoxContainer.new()
-	conteudo.add_theme_constant_override("separation", 6)
-	add_child(conteudo)
+	# AQUI: espaçamento menor para compensar a espessura das bordas do papel
+	conteudo.add_theme_constant_override("separation", 4)
+	margem.add_child(conteudo) # AQUI
 
-	_label_nome = _criar_label(&"TituloPixel", 24)
+	# AQUI: fontes levemente reduzidas para equilibrar a altura total do painel
+	_label_nome = _criar_label(&"TituloPixel", 20)
 	conteudo.add_child(_label_nome)
 
 	var moldura := PanelContainer.new()
@@ -34,22 +49,25 @@ func _init() -> void:
 	_retrato.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_retrato.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_retrato.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_retrato.custom_minimum_size = Vector2(0, 180)
+	# AQUI: altura reduzida para o painel não estourar a base da tela
+	_retrato.custom_minimum_size = Vector2(0, 132)
 	moldura.add_child(_retrato)
 
-	_label_habilidade = _criar_label(&"TituloPixel", 20)
+	# AQUI
+	_label_habilidade = _criar_label(&"TituloPixel", 18)
 	conteudo.add_child(_label_habilidade)
 
 	_barra = ProgressBar.new()
 	_barra.show_percentage = false
 	_barra.max_value = 1.0
 	_barra.step = 0.0
-	_barra.custom_minimum_size = Vector2(0, 14)
-	_barra.add_theme_stylebox_override("background", _criar_estilo(Color(0.2, 0.22, 0.306)))
-	_barra.add_theme_stylebox_override("fill", _criar_estilo(Color(0.8, 0.149, 0.286)))
+	_barra.custom_minimum_size = Vector2(0, ESTILO_TRILHO.tamanho_natural().y)
+	_barra.add_theme_stylebox_override("background", ESTILO_TRILHO)
+	_barra.add_theme_stylebox_override("fill", ESTILO_PREENCHIMENTO)
 	conteudo.add_child(_barra)
 
-	_label_recarga = _criar_label(&"TextoPixel", 20)
+	# AQUI
+	_label_recarga = _criar_label(&"TextoPixel", 16)
 	conteudo.add_child(_label_recarga)
 
 
@@ -63,7 +81,7 @@ func exibir_personagem(personagem: Personagem) -> void:
 	if personagem == null:
 		return
 	_label_nome.text = personagem.nome.to_upper()
-	_retrato.texture = personagem.retrato
+	_retrato.texture = personagem.obter_retrato()
 	var habilidade: HabilidadeDePersonagem = personagem.habilidade
 	_label_habilidade.text = habilidade.nome if habilidade != null else "-"
 	_texto_tecla = _obter_nome_da_tecla()
@@ -114,12 +132,6 @@ func _criar_label(variacao: StringName, tamanho: int) -> Label:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	# sem largura mínima, o texto com quebra calcula uma altura enorme antes do 1º layout
-	label.custom_minimum_size.x = 220
+	# AQUI: largura reduzida em 20 px para compensar as margens laterais (10 + 10) e manter a largura total do painel
+	label.custom_minimum_size.x = 170
 	return label
-
-
-func _criar_estilo(cor: Color) -> StyleBoxFlat:
-	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = cor
-	estilo.set_corner_radius_all(4)
-	return estilo

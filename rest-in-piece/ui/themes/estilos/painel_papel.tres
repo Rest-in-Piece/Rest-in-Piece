@@ -1,0 +1,14 @@
+[gd_resource type="StyleBox" script_class="EstiloPixelArt" format=3 uid="uid://c0immdxoijh1w"]
+
+[ext_resource type="Script" uid="uid://hrvvvejwtj2r" path="res://ui/estilo_pixel_art.gd" id="1_estilo"]
+[ext_resource type="Texture2D" uid="uid://c581whar5ot8x" path="res://assets/ui/PanelPaper.png" id="2_tex"]
+
+[resource]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = 28.0
+content_margin_top = 28.0
+content_margin_right = 28.0
+content_margin_bottom = 40.0
+script = ExtResource("1_estilo")
+textura = ExtResource("2_tex")

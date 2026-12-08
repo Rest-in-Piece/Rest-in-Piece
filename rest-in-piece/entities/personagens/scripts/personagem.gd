@@ -11,3 +11,12 @@ static var selecionado: Personagem
 @export_multiline var descricao: String = ""
 @export var retrato: Texture2D
 @export var habilidade: HabilidadeDePersonagem
+
+var _retrato_limpo: Texture2D
+
+
+# o retrato sem o halo branco das bordas (ver LimpezaDeBordas). Use este no lugar de "retrato"
+func obter_retrato() -> Texture2D:
+	if _retrato_limpo == null and retrato != null:
+		_retrato_limpo = LimpezaDeBordas.limpar(retrato)
+	return _retrato_limpo if _retrato_limpo != null else retrato

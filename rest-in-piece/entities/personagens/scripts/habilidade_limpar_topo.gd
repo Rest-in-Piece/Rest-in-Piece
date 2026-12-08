@@ -1,10 +1,9 @@
-# Morgana: remove os blocos fixos mais altos do tabuleiro, sem pontuar.
-# Usa só a API pública do tetris.gd (limpar_peca, remover_bloco, estabilizar_tabuleiro...),
-# então não depende de nenhuma função nova nele
+# Morgana: remove TODOS os blocos fixos da linha mais alta que tenha blocos e pontua com eles
+# (como uma linha parcial, igual à explosão da Bomba), com a animação de pontuação normal.
+# Não conta como peça posicionada, não mexe no combo e não gera spin.
+# Usa só a API pública do tetris.gd e o GameManager (pontuar_por_habilidade).
 class_name HabilidadeLimparTopo
 extends HabilidadeDePersonagem
-
-@export_range(1, 10) var quantidade_de_blocos: int = 3
 
 
 func ativar(partida: Node) -> bool:
@@ -12,26 +11,52 @@ func ativar(partida: Node) -> bool:
 	if not tabuleiro.jogo_rodando or tabuleiro.blocos_fixados.is_empty():
 		return false
 
-	# a peça em queda é desenhada na própria grade: sai antes de mexer no tabuleiro, pra
-	# não ser tratada como bloco fixo pela areia, pelo vidro ou pelas linhas completas
+	# a linha 1 é o topo: quanto menor o y, mais alto
+	var linha_topo: int = tabuleiro.LINHAS
+	for posicao: Vector2i in tabuleiro.blocos_fixados:
+		linha_topo = mini(linha_topo, posicao.y)
+	
+	var colunas: Array[int] = []
+	for posicao: Vector2i in tabuleiro.blocos_fixados:
+		if posicao.y == linha_topo:
+			colunas.append(posicao.x)
+	colunas.sort()
+
+	# a peça em queda é desenhada na própria grade: sai antes de mexer no tabuleiro, pra não
+	# ser tratada como bloco fixo pela areia, pelo vidro ou pelas linhas completas
 	tabuleiro.limpar_peca()
 
-	var posicoes: Array = tabuleiro.blocos_fixados.keys()
-	# a linha 1 é o topo: quanto menor o y, mais alto. No empate, da esquerda pra direita
-	posicoes.sort_custom(func(a: Vector2i, b: Vector2i):
-		return a.y < b.y if a.y != b.y else a.x < b.x)
-
+	var linha := LinhaPontuada.new()
+	linha.indice_linha = linha_topo
+	linha.altura = tabuleiro.LINHAS - linha_topo + 1
+	linha.completa = false
+	
+	var posicoes_removidas: Array[Vector2i] = []
+	var reservas: Dictionary = {}  # ReservaDePontos -> posições (pro resgate do Cofre)
 	var caixa := Vector2(tabuleiro.tile_set.tile_size)
-	for i in range(mini(quantidade_de_blocos, posicoes.size())):
-		var posicao: Vector2i = posicoes[i]
+	for i in range(colunas.size()):
+		var posicao := Vector2i(colunas[i], linha_topo)
+		var bloco: BlocoFixado = tabuleiro.blocos_fixados[posicao]
+		# da esquerda pra direita, na ordem de leitura dos pontos
+		linha.blocos.append(BlocoPontuado.criar_a_partir_do_bloco_fixado(posicao, bloco))
+		posicoes_removidas.append(posicao)
+		if bloco.reserva_de_pontos != null:
+			if not reservas.has(bloco.reserva_de_pontos):
+				reservas[bloco.reserva_de_pontos] = []
+			reservas[bloco.reserva_de_pontos].append(posicao)
 		OverlaysDeEfeito.faiscas(tabuleiro, tabuleiro.map_to_local(posicao), caixa,
-				i * 0.08, Color(0.75, 0.8, 0.85))
+				i * 0.05, Color(0.75, 0.8, 0.85))
 		tabuleiro.remover_bloco(posicao)
 
 	# blocos de areia podem ter ficado sem apoio e linhas podem ter se completado
 	tabuleiro.estabilizar_tabuleiro()
 	tabuleiro.blocos_fixados_alterados.emit()
 	_recolocar_peca_atual(tabuleiro)
+	
+	# se não havia onde pôr a peça, o fim de jogo já foi decidido: não há o que pontuar
+	if tabuleiro.jogo_rodando:
+		var linhas: Array[LinhaPontuada] = [linha]
+		partida.gerenciador.pontuar_por_habilidade(linhas, posicoes_removidas, reservas)
 	return true
 
 

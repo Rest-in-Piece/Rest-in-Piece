@@ -4,15 +4,14 @@
 [ext_resource type="Theme" uid="uid://dtqvo4n3jagms" path="res://ui/themes/rest_in_piece.tres" id="2_tema"]
 
 [node name="PainelRecompensas" type="PanelContainer" unique_id=820066549]
-theme = ExtResource("2_tema")
-theme_type_variation = &"Modal"
 offset_right = 1250.0
 offset_bottom = 641.0
+theme = ExtResource("2_tema")
+theme_type_variation = &"Modal"
 
-[node name="Titulo" type="Label" parent="."]
+[node name="Titulo" type="Label" parent="." unique_id=1973133635]
 layout_mode = 2
 size_flags_vertical = 0
-mouse_filter = 2
 theme_type_variation = &"TituloClaro"
 text = "RECOMPENSAS"
 horizontal_alignment = 1

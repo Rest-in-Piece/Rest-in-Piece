@@ -94,6 +94,7 @@ sources/3 = SubResource("TileSetAtlasSource_cofre")
 script = ExtResource("1_oismu")
 fases = Array[ExtResource("2_aril8")]([ExtResource("10_wlauo"), ExtResource("4_noosx"), ExtResource("5_jtwxc"), ExtResource("6_tij57"), ExtResource("fase_5"), ExtResource("fase_6"), ExtResource("fase_7"), ExtResource("fase_8"), ExtResource("fase_9"), ExtResource("fase_10"), ExtResource("fase_11"), ExtResource("fase_12"), ExtResource("fase_13"), ExtResource("fase_14"), ExtResource("fase_15"), ExtResource("fase_16"), ExtResource("fase_17"), ExtResource("fase_18")])
 reliquias_disponiveis = Array[ExtResource("3_wjvaw")]([ExtResource("8_mvxeb"), ExtResource("9_2kqy1"), ExtResource("4_kier8"), ExtResource("11_vk4ph"), ExtResource("12_qkqby"), ExtResource("5_la0xn"), ExtResource("14_jhpw1"), ExtResource("15_24u3u"), ExtResource("16_jqg6c")])
+reliquias_iniciais = Array[ExtResource("3_wjvaw")]([ExtResource("8_mvxeb"), ExtResource("12_qkqby")])
 som_passar_fase = Array[AudioStreamMP3]([ExtResource("19_kknpv")])
 volume_completar_linha_db = 15.0
 volume_passar_fase_db = 15.0

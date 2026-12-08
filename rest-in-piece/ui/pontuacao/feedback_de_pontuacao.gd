@@ -10,6 +10,7 @@ class_name FeedbackDePontuacao
 extends ComponenteDinamico
 
 const ESPACO_ABAIXO: float = 12.0
+const ESTILO_PAINEL: StyleBox = preload("res://ui/themes/panel_interface_principal.tres")
 
 var _painel_pontuacao: Control
 var _painel_bonus: PanelContainer
@@ -44,6 +45,7 @@ func _criar_painel_de_bonus() -> void:
 	_painel_bonus.theme = TEMA
 	_painel_bonus.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_painel_bonus.visible = false
+	_painel_bonus.add_theme_stylebox_override("panel", ESTILO_PAINEL)
 	hud.add_child(_painel_bonus)
 	hud.move_child(_painel_bonus, hud.get_node("Veu").get_index())
 	

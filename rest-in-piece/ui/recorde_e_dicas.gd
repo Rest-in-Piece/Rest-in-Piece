@@ -1,9 +1,8 @@
 
-# extras pensados pra mostra:
-#  - RECORDE DA MOSTRA no canto da tela: o maior total de pontos de uma partida. Quem supera um
-#    recorde anterior ganha um "NOVO RECORDE!"
-#  - DICAS CONTEXTUAIS curtas na primeira partida da sessão (mover, queda imediata, reserva),
-#    que somem sozinhas assim que o jogador faz a ação
+# DICAS CONTEXTUAIS curtas na primeira partida da sessão (mover, queda imediata, reserva), que
+# somem sozinhas assim que o jogador faz a ação.
+# (O recorde não aparece mais durante a partida: ele é mostrado na tela de fim de partida,
+# aba RECORDES do ResumoPartida, com os dados de EstadoDaSessao.)
 
 class_name RecordeEDicas
 extends ComponenteDinamico
@@ -14,12 +13,6 @@ const NOMES_TECLAS: Dictionary = {
 const ACOES_DE_MOVIMENTO: Array[String] = ["mover_esquerda", "mover_direita"]
 const ACOES_DE_GIRO: Array[String] = ["rotacionar_sentido_horario", "rotacionar_sentido_anti_horario"]
 
-# recorde
-var _rotulo_recorde: Label
-var _estatisticas_vistas: RefCounted
-var _recorde_ao_comecar: int = 0
-
-# dicas
 var _toast: PanelContainer
 var _rotulo_toast: Label
 var _tween_toast: Tween
@@ -34,68 +27,12 @@ var _usou_reserva: bool = false
 
 
 func _ao_iniciar() -> void:
-	if config.recorde_da_mostra_ativo:
-		if config.persistir_recorde_em_arquivo:
-			EstadoDaSessao.carregar_recorde()
-		_criar_rotulo_recorde()
-		AutoBus.jogada_resolvida.connect(_on_jogada_resolvida)
-		AutoBus.partida_perdida.connect(_on_fim_de_fase_ou_partida)
-		AutoBus.fase_concluida.connect(_on_fim_de_fase_ou_partida)
-	
 	if config.dicas_contextuais_ativas:
 		_criar_toast()
 		tabuleiro.peca_travada.connect(_on_peca_travada)
 		tabuleiro.peca_armazenada_alterada.connect(_on_peca_armazenada_alterada)
 	set_process(config.dicas_contextuais_ativas)
 
-
-# ---------- recorde ----------
-
-func _criar_rotulo_recorde() -> void:
-	_rotulo_recorde = Label.new()
-	_rotulo_recorde.theme = TEMA
-	_rotulo_recorde.theme_type_variation = &"Secundario"
-	_rotulo_recorde.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_rotulo_recorde.position = Vector2(24.0, 56.0)
-	camada.add_child(_rotulo_recorde)
-	_mostrar_recorde(false)
-
-
-func _mostrar_recorde(novo: bool) -> void:
-	if EstadoDaSessao.recorde <= 0:
-		_rotulo_recorde.text = "RECORDE DA MOSTRA: -"
-	elif novo:
-		_rotulo_recorde.text = "NOVO RECORDE! %s" % formatar_numero(EstadoDaSessao.recorde)
-	else:
-		_rotulo_recorde.text = "RECORDE DA MOSTRA: %s" % formatar_numero(EstadoDaSessao.recorde)
-	_rotulo_recorde.add_theme_color_override("font_color", COR_OURO if novo else Color(0.8, 0.805, 0.831))
-	if novo:
-		_rotulo_recorde.reset_size()
-		_rotulo_recorde.pivot_offset = Vector2(0.0, _rotulo_recorde.size.y / 2.0)
-		_rotulo_recorde.scale = Vector2(1.15, 1.15)
-		create_tween().tween_property(_rotulo_recorde, "scale", Vector2.ONE, 0.25) \
-				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-
-
-func _on_jogada_resolvida(contexto: ContextoPontuacao) -> void:
-	# as estatísticas são recriadas a cada partida nova: é aí que se guarda o recorde de partida
-	if jogo.estatisticas != _estatisticas_vistas:
-		_estatisticas_vistas = jogo.estatisticas
-		_recorde_ao_comecar = EstadoDaSessao.recorde
-	
-	# a estatística só soma a jogada DEPOIS deste signal
-	var total: int = jogo.estatisticas.pontos_totais + contexto.obter_pontuacao_final()
-	if EstadoDaSessao.registrar_pontos(total):
-		# só comemora quando existia um recorde anterior pra superar
-		_mostrar_recorde(_recorde_ao_comecar > 0)
-
-
-func _on_fim_de_fase_ou_partida(_pontuacao: int) -> void:
-	if config.persistir_recorde_em_arquivo:
-		EstadoDaSessao.salvar_recorde()
-
-
-# ---------- dicas ----------
 
 func _criar_toast() -> void:
 	_toast = PanelContainer.new()

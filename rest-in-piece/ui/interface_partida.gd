@@ -6,8 +6,10 @@ const LARGURA_PAINEL_PONTUACAO: float = 420.0
 const ESPACO: float = 32.0
 const Y_PAINEL_INFERIOR_ESQUERDO: float = 492.0
 const TAMANHO_TABULEIRO_PADRAO := Vector2(491.52, 901.12)
+const ESPACO_ENTRE_PAINEIS: float = 28.0
 
 var _hud: CanvasLayer
+var _origem_direita: Vector2
 
 
 func _ready() -> void:
@@ -15,6 +17,9 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_organizar)
 	_organizar.call_deferred()
 	sincronizar_modal.call_deferred()
+	var painel_proxima := _hud.get_node_or_null("Panel") as Control
+	if painel_proxima != null:
+		painel_proxima.minimum_size_changed.connect(_posicionar_reserva)
 
 
 func _organizar() -> void:
@@ -36,10 +41,13 @@ func _organizar() -> void:
 	_definir_rect("LabelFaseAtual", direito - Vector2(0, 74), Vector2(LARGURA_PAINEL, 36))
 	_definir_rect("LabelReliquias", origem - Vector2(0, 126), Vector2(tamanho.x, 24))
 	_definir_rect("PanelContainer", origem - Vector2(0, 96), Vector2(tamanho.x, 80))
+	
 	_definir_rect("PainelMeta", esquerdo, Vector2(LARGURA_PAINEL, 176))
 	_definir_rect("PainelPontuacao", esquerdo + Vector2(LARGURA_PAINEL - LARGURA_PAINEL_PONTUACAO, 192), Vector2(LARGURA_PAINEL_PONTUACAO, 196))
+	
 	_definir_rect("Panel", direito, Vector2(LARGURA_PAINEL, 280))
-	_definir_rect("PainelReserva", direito + Vector2(0, 296), Vector2(LARGURA_PAINEL, 176))
+	_origem_direita = direito
+	_posicionar_reserva()
 	var tooltip: Control = _hud.get_node("PainelInfoReliquia")
 	tooltip.position = esquerdo + Vector2(0, Y_PAINEL_INFERIOR_ESQUERDO)
 	tooltip.custom_minimum_size.x = LARGURA_PAINEL
@@ -79,3 +87,13 @@ func sincronizar_modal() -> void:
 		or _hud.get_node("PainelRecompensasPecas").visible
 	_hud.get_node("Veu").visible = resultado or transicao or recompensa
 	_hud.get_node("PainelResultado").visible = resultado or transicao
+
+
+func _posicionar_reserva() -> void:
+	if _hud == null or _origem_direita == Vector2.ZERO:
+		return
+	var proxima := _hud.get_node("Panel") as Control
+	var reserva := _hud.get_node("PainelReserva") as Control
+	var altura: float = maxf(proxima.size.y, proxima.get_combined_minimum_size().y)
+	reserva.position = Vector2(_origem_direita.x, _origem_direita.y + altura + ESPACO_ENTRE_PAINEIS)
+	reserva.size = Vector2(LARGURA_PAINEL, 176)

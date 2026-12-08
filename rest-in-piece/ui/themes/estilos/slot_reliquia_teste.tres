@@ -1,0 +1,19 @@
+[gd_resource type="StyleBox" script_class="EstiloPixelArt" format=3 uid="uid://gh2ftsei1ade"]
+
+[ext_resource type="Script" uid="uid://hrvvvejwtj2r" path="res://ui/estilo_pixel_art.gd" id="1_estilo"]
+[ext_resource type="Texture2D" uid="uid://7bwcjxeird3q" path="res://assets/ui/ItemSlotSquare_normal.png" id="2_tex"]
+
+[resource]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+script = ExtResource("1_estilo")
+textura = ExtResource("2_tex")
+margem_esquerda = 3
+margem_superior = 3
+margem_direita = 3
+margem_inferior = 3
+escala = 3.0

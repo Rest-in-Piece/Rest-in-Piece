@@ -1,5 +1,4 @@
 
-
 # informações de um quadro de jogo entregues às relíquias que reagem ao TEMPO. A relíquia
 # lê o que precisa e, se quiser mudar algo, pede pelos métodos (quem aplica é o GameManager).
 
@@ -18,6 +17,11 @@ var posicoes_peca: Array[Vector2i] = []
 var candidatas_substituicao: Array[Peca] = []
 var reliquia_proponente: Reliquia
 
+# aviso visual sobre a peça em jogo (ex: Camaleão prestes a transformar). Vale SÓ para este
+# quadro: se a relíquia não pedir de novo, o brilho some. Intensidade de 0 a 1
+var aviso_intensidade: float = 0.0
+var aviso_cor: Color = Color.WHITE
+
 # usado pelo gerenciador pra saber se a relíquia atual participou
 var ativou_reliquia: bool = false
 
@@ -27,3 +31,10 @@ var ativou_reliquia: bool = false
 func propor_substituicao(candidatas: Array[Peca], proponente: Reliquia):
 	candidatas_substituicao = candidatas
 	reliquia_proponente = proponente
+
+
+# pede um brilho sobre a peça em jogo neste quadro. Se várias relíquias pedirem, vale o maior
+func definir_aviso(intensidade: float, cor: Color) -> void:
+	if intensidade > aviso_intensidade:
+		aviso_intensidade = intensidade
+		aviso_cor = cor

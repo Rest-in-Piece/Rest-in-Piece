@@ -106,7 +106,7 @@ func _criar_card(personagem: Personagem, grupo: ButtonGroup) -> Button:
 	conteudo.add_child(_criar_label(personagem.titulo, &"Secundario"))
 
 	var imagem := TextureRect.new()
-	imagem.texture = personagem.retrato
+	imagem.texture = personagem.obter_retrato()
 	imagem.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	imagem.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	imagem.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
