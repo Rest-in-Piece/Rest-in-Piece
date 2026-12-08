@@ -3,7 +3,7 @@
 class_name PainelPersonagem
 extends PanelContainer
 
-const ESTILO_PAPEL: StyleBox = preload("res://ui/themes/estilos/painel_papel.tres")
+const ESTILO_PAPEL: StyleBox = preload("res://ui/themes/panel_interface_principal.tres")
 const ESTILO_TRILHO: EstiloPixelArt = preload("res://ui/themes/estilos/barra_trilho.tres")
 const ESTILO_PREENCHIMENTO: EstiloPixelArt = preload("res://ui/themes/estilos/barra_preenchimento.tres")
 
