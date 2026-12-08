@@ -81,13 +81,13 @@ layout_mode = 2
 text = "Modo Infinito"
 script = ExtResource("3_animacao")
 
-[node name="Tutorial" type="Button" parent="Menu/ContainerBotoes"]
+[node name="Tutorial" type="Button" parent="Menu/ContainerBotoes" unique_id=2036171675]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Tutorial"
 script = ExtResource("3_animacao")
 
-[node name="Guia" type="Button" parent="Menu/ContainerBotoes"]
+[node name="Guia" type="Button" parent="Menu/ContainerBotoes" unique_id=1250430245]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "Guia do jogo"
@@ -230,7 +230,7 @@ layout_mode = 1
 [node name="TelaConfiguracoes" parent="." unique_id=868135968 instance=ExtResource("5_configuracoes")]
 layout_mode = 1
 
-[node name="TelaTutorial" parent="." instance=ExtResource("6_tutorial")]
+[node name="TelaTutorial" parent="." unique_id=1737157408 instance=ExtResource("6_tutorial")]
 layout_mode = 1
 
 [connection signal="pressed" from="Creditos/ContainerCreditos/Titulo/FecharCreditos" to="." method="_quando_botao_fechar_creditos_pressionado"]

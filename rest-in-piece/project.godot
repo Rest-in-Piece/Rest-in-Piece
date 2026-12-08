@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Rest in Piece"
-run/main_scene="uid://ctf7ybv4w2hvt"
+run/main_scene="uid://0hqj4af7wstw"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://assets/icons/godot.svg"
 

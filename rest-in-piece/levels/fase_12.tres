@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="Fase" format=3]
+[gd_resource type="Resource" script_class="Fase" format=3 uid="uid://kq5hybowt67t"]
 
 [ext_resource type="Script" uid="uid://b103p3gbf0tcp" path="res://levels/fase.gd" id="1_fase"]
+[ext_resource type="Script" uid="uid://dof1c2f4yw6ko" path="res://entities/reliquias/scripts/reliquia.gd" id="1_s7ky5"]
 
 [resource]
 script = ExtResource("1_fase")
@@ -8,6 +9,6 @@ meta = 1950
 pecas_maximas = 26
 velocidade_inicial = 4.5
 aceleracao = 0.16
-total_etapas_fixacao = 85.0
-max_resets_fixacao = 12
+total_etapas_fixacao = 40.0
+max_resets_fixacao = 6
 metadata/_custom_type_script = "uid://b103p3gbf0tcp"

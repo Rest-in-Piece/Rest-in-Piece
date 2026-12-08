@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PecasIniciais" format=3 uid="uid://w1ts0olb6fy6"]
+
+[ext_resource type="Script" uid="uid://bpwodnk3jua2h" path="res://entities/pecas/peca.gd" id="1_5u18c"]
+[ext_resource type="Resource" uid="uid://dguon0fxwequy" path="res://entities/pecas/peca_i.tres" id="2_4rxww"]
+[ext_resource type="Resource" uid="uid://dfd5rsig2m2sk" path="res://entities/pecas/peca_j.tres" id="3_x2mwt"]
+[ext_resource type="Resource" uid="uid://c688au05wdx4w" path="res://entities/pecas/peca_l.tres" id="4_1wb5c"]
+[ext_resource type="Resource" uid="uid://ckbdb2osctv1d" path="res://entities/pecas/peca_o.tres" id="5_ewpng"]
+[ext_resource type="Resource" uid="uid://cc5u8vixjh3jd" path="res://entities/pecas/peca_s.tres" id="6_0v4oj"]
+[ext_resource type="Resource" uid="uid://b3gt607mbqwgt" path="res://entities/pecas/peca_t.tres" id="7_ij0e3"]
+[ext_resource type="Resource" uid="uid://c08uth3g2u3jr" path="res://entities/pecas/peca_z.tres" id="8_xvxbu"]
+[ext_resource type="Resource" uid="uid://h880f1iuhun8" path="res://entities/pecas/peca_vidro_j.tres" id="9_78pje"]
+[ext_resource type="Script" uid="uid://cr7j46vgd4b62" path="res://entities/pecas/iniciais/lista_pecas_iniciais.gd" id="9_jn31m"]
+[ext_resource type="Resource" uid="uid://brl4o8rx0wu4t" path="res://entities/pecas/peca_vidro_l.tres" id="10_881y5"]
+[ext_resource type="Resource" uid="uid://l02b6fdwtjps" path="res://entities/pecas/peca_vidro_i.tres" id="11_gbflt"]
+[ext_resource type="Resource" uid="uid://bl12c7b4jkiqr" path="res://entities/pecas/peca_areia_s.tres" id="15_5uk85"]
+[ext_resource type="Resource" uid="uid://m74gnr2mafi6" path="res://entities/pecas/peca_cofre_o.tres" id="15_xvxbu"]
+[ext_resource type="Resource" uid="uid://gfb14ldcmiph" path="res://entities/pecas/peca_areia_z.tres" id="16_gxwsg"]
+[ext_resource type="Resource" uid="uid://bo4axfoyhkolh" path="res://entities/pecas/peca_areia_j.tres" id="17_fcrci"]
+
+[resource]
+script = ExtResource("9_jn31m")
+pecas = Array[ExtResource("1_5u18c")]([ExtResource("2_4rxww"), ExtResource("3_x2mwt"), ExtResource("4_1wb5c"), ExtResource("5_ewpng"), ExtResource("6_0v4oj"), ExtResource("7_ij0e3"), ExtResource("8_xvxbu"), ExtResource("9_78pje"), ExtResource("10_881y5"), ExtResource("11_gbflt"), ExtResource("15_5uk85"), ExtResource("16_gxwsg"), ExtResource("17_fcrci"), ExtResource("15_xvxbu"), ExtResource("15_xvxbu")])
+metadata/_custom_type_script = "uid://cr7j46vgd4b62"

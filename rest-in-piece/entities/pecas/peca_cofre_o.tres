@@ -1,13 +1,13 @@
-[gd_resource type="Resource" script_class="Peca" format=3]
+[gd_resource type="Resource" script_class="Peca" format=3 uid="uid://m74gnr2mafi6"]
 
-[ext_resource type="Script" path="res://entities/pecas/peca.gd" id="1_peca"]
-[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
+[ext_resource type="Script" uid="uid://bpwodnk3jua2h" path="res://entities/pecas/peca.gd" id="1_peca"]
+[ext_resource type="Script" uid="uid://iupcfct7kksr" path="res://entities/pecas/efeitos/efeito_de_peca.gd" id="1_ysyvj"]
 [ext_resource type="Resource" uid="uid://2ne04mnqc8nm" path="res://assets/visual_fx/pecas/resources/efeito_brilho.tres" id="vfx_0_efeito_brilho"]
+[ext_resource type="Script" uid="uid://b7s2kvxrww7si" path="res://assets/visual_fx/pecas/scripts/efeito_visual.gd" id="vfx_base"]
 
 [resource]
 script = ExtResource("1_peca")
 nome = "Cofre_O"
-coords_no_atlas = Vector2i(0, 0)
 id_fonte_tiles = 3
 pontos_por_bloco = 0
 fichas_guardadas_por_peca = 10
