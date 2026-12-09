@@ -52,35 +52,29 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Paineis" type="HBoxContainer" parent="TelaPausa/Centro"]
-custom_minimum_size = Vector2(1740, 860)
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="Painel" type="PanelContainer" parent="TelaPausa/Centro/Paineis"]
+[node name="Painel" type="PanelContainer" parent="TelaPausa/Centro"]
 custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
-size_flags_vertical = 4
 theme_type_variation = &"Modal"
 
-[node name="Conteudo" type="VBoxContainer" parent="TelaPausa/Centro/Paineis/Painel"]
+[node name="Conteudo" type="VBoxContainer" parent="TelaPausa/Centro/Painel"]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Titulo" type="Label" parent="TelaPausa/Centro/Paineis/Painel/Conteudo"]
+[node name="Titulo" type="Label" parent="TelaPausa/Centro/Painel/Conteudo"]
 layout_mode = 2
 theme_type_variation = &"ResultadoPixel"
 theme_override_font_sizes/font_size = 40
 text = "JOGO PAUSADO"
 horizontal_alignment = 1
 
-[node name="Subtitulo" type="Label" parent="TelaPausa/Centro/Paineis/Painel/Conteudo"]
+[node name="Subtitulo" type="Label" parent="TelaPausa/Centro/Painel/Conteudo"]
 layout_mode = 2
 theme_type_variation = &"Secundario"
 text = "Respire. Sua próxima jogada pode esperar."
 horizontal_alignment = 1
 
-[node name="RetomarJogo" type="Button" parent="TelaPausa/Centro/Paineis/Painel/Conteudo"]
+[node name="RetomarJogo" type="Button" parent="TelaPausa/Centro/Painel/Conteudo"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
@@ -88,44 +82,85 @@ theme_type_variation = &"PrimarioPixel"
 text = "RETOMAR JOGO"
 script = ExtResource("3_animacao")
 
-[node name="Controles" type="Button" parent="TelaPausa/Centro/Paineis/Painel/Conteudo"]
+[node name="VerBuild" type="Button" parent="TelaPausa/Centro/Painel/Conteudo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "VER BUILD  ›"
+script = ExtResource("3_animacao")
+
+[node name="Controles" type="Button" parent="TelaPausa/Centro/Painel/Conteudo"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "EDITAR CONTROLES"
 script = ExtResource("3_animacao")
 
-[node name="Configuracoes" type="Button" parent="TelaPausa/Centro/Paineis/Painel/Conteudo"]
+[node name="Configuracoes" type="Button" parent="TelaPausa/Centro/Painel/Conteudo"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "CONFIGURAÇÕES"
 script = ExtResource("3_animacao")
 
-[node name="VoltarAoMenu" type="Button" parent="TelaPausa/Centro/Paineis/Painel/Conteudo"]
+[node name="VoltarAoMenu" type="Button" parent="TelaPausa/Centro/Painel/Conteudo"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "VOLTAR AO MENU PRINCIPAL"
 script = ExtResource("3_animacao")
 
-[node name="SairDoJogo" type="Button" parent="TelaPausa/Centro/Paineis/Painel/Conteudo"]
+[node name="SairDoJogo" type="Button" parent="TelaPausa/Centro/Painel/Conteudo"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 text = "SAIR DO JOGO"
 script = ExtResource("3_animacao")
 
-[node name="AtalhoRetomar" type="Label" parent="TelaPausa/Centro/Paineis/Painel/Conteudo"]
+[node name="AtalhoRetomar" type="Label" parent="TelaPausa/Centro/Painel/Conteudo"]
 layout_mode = 2
 theme_type_variation = &"Secundario"
 theme_override_font_sizes/font_size = 18
 text = "Esc também retoma a partida"
 horizontal_alignment = 1
 
-[node name="ConsultaPartida" parent="TelaPausa/Centro/Paineis" instance=ExtResource("6_consulta")]
+[node name="TelaBuild" type="Control" parent="TelaPausa"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Centro" type="CenterContainer" parent="TelaPausa/TelaBuild"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Conteudo" type="VBoxContainer" parent="TelaPausa/TelaBuild/Centro"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1400, 860)
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="ConsultaPartida" parent="TelaPausa/TelaBuild/Centro/Conteudo" instance=ExtResource("6_consulta")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FecharBuild" type="Button" parent="TelaPausa/TelaBuild/Centro/Conteudo"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+text = "‹  VOLTAR AO MENU DE PAUSA"
+script = ExtResource("3_animacao")
 
 [node name="TelaControles" parent="TelaPausa" instance=ExtResource("4_controles")]
 layout_mode = 1

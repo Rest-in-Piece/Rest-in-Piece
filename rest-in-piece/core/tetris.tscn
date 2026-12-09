@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://ctf7ybv4w2hvt"]
 
-[ext_resource type="Script" uid="uid://dt682djovwjie" path="res://core/game_manager.gd" id="1_oismu"]
+[ext_resource type="Script" uid="uid://dgbo0yav4pcba" path="res://core/game_manager.gd" id="1_oismu"]
 [ext_resource type="Texture2D" uid="uid://chy1h8jd6be03" path="res://entities/pecas/texturas/tetrominoes.png" id="1_uppkp"]
 [ext_resource type="Script" uid="uid://b103p3gbf0tcp" path="res://levels/fase.gd" id="2_aril8"]
 [ext_resource type="Script" uid="uid://bmhjollnq5ugp" path="res://core/tetris.gd" id="2_uppkp"]
@@ -42,8 +42,8 @@
 [ext_resource type="Resource" uid="uid://bhlprohd3eylm" path="res://levels/fase_6.tres" id="fase_6"]
 [ext_resource type="Resource" uid="uid://6bydw7lnxoqk" path="res://levels/fase_7.tres" id="fase_7"]
 [ext_resource type="Resource" uid="uid://b4a0vh6pnv06d" path="res://levels/fase_8.tres" id="fase_8"]
-[ext_resource type="Resource" path="res://levels/fase_9.tres" id="fase_9"]
-[ext_resource type="Resource" path="res://levels/fase_10.tres" id="fase_10"]
+[ext_resource type="Resource" uid="uid://c1yuadgjhqqf5" path="res://levels/fase_9.tres" id="fase_9"]
+[ext_resource type="Resource" uid="uid://ihfqxwo0d7gp" path="res://levels/fase_10.tres" id="fase_10"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uppkp"]
 texture = ExtResource("1_uppkp")

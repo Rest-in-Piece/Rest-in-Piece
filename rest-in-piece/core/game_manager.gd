@@ -18,9 +18,12 @@ extends Node
 @export_category("Efeitos sonoros")
 @export var som_completar_linha: Array[AudioStreamMP3]
 @export var som_passar_fase: Array[AudioStreamMP3]
+## tocado uma vez quando a partida termina em derrota
+@export var som_derrota: AudioStream = preload("res://assets/audio/sound_fx/mori_sound-fx-error-piano-514787.mp3")
 ## ajuste de volume de cada SFX, em dB (0 = original, negativo = mais baixo)
 @export_range(-40.0, 30.0, 0.5, "suffix:dB") var volume_completar_linha_db: float = 0.0
 @export_range(-40.0, 30.0, 0.5, "suffix:dB") var volume_passar_fase_db: float = 0.0
+@export_range(-40.0, 30.0, 0.5, "suffix:dB") var volume_derrota_db: float = 0.0
 
 @export_category("Recompensa de peças")
 ## Tipos especiais que podem aparecer na recompensa de peças. Arraste peças especiais
@@ -580,6 +583,10 @@ func _perder_partida():
 	hud.atualizar_pontuacao(pontuacao)   # mostra o valor real caso tenha cortado uma animação
 	_resetar_congelamento()
 	tabuleiro.parar_jogo()
+	if som_derrota != null:
+		sound_fx.stream = som_derrota
+		sound_fx.volume_db = volume_derrota_db
+		sound_fx.play()
 	hud.mostrar_tela_derrota(_obter_resumo_da_partida(false))
 	AutoBus.partida_perdida.emit(pontuacao)
 
