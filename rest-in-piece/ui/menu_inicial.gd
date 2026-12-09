@@ -4,7 +4,19 @@ class_name MenuIncial
 const CENA_DO_JOGO: String = "res://core/tetris.tscn"
 const CENA_DO_TUTORIAL: String = "res://ui/tutorial/tutorial_jogavel.tscn"
 const CENA_DA_SELECAO: String = "res://ui/selecao/selecao_personagem.tscn"
-const VOLUME_MUSICA_MENU_DB: float = -8.0
+const FORMAS_QUEDA: Array = [
+	[Vector2i(0,0), Vector2i(1,0), Vector2i(2,0), Vector2i(3,0)],  # I
+	[Vector2i(0,0), Vector2i(1,0), Vector2i(0,1), Vector2i(1,1)],  # O
+	[Vector2i(1,0), Vector2i(0,1), Vector2i(1,1), Vector2i(2,1)],  # T
+	[Vector2i(0,0), Vector2i(0,1), Vector2i(1,1), Vector2i(2,1)],  # J
+	[Vector2i(2,0), Vector2i(0,1), Vector2i(1,1), Vector2i(2,1)],  # L
+	[Vector2i(1,0), Vector2i(2,0), Vector2i(0,1), Vector2i(1,1)],  # S
+	[Vector2i(0,0), Vector2i(1,0), Vector2i(1,1), Vector2i(2,1)],  # Z
+]
+const CORES_QUEDA: Array[Color] = [
+	Color(0.8, 0.149, 0.286), Color(0.4, 0.196, 0.298), Color(0.16, 0.45, 0.92),
+	Color(1.0, 0.85, 0.35), Color(0.55, 0.85, 1.0),
+]
 
 @export var musica_do_menu: AudioStream = preload("uid://b56v0ylhyj7io")
 
@@ -70,6 +82,28 @@ void fragment() {
 @export var chamada_ativa: bool = true
 @export_range(0.0, 3.0, 0.05) var chamada_intensidade: float = 1.0
 
+@export_group("Peças caindo no fundo")
+@export var pecas_caindo_ativas: bool = true
+## multiplica a quantidade e a velocidade das peças
+@export_range(0.0, 3.0, 0.05) var pecas_caindo_intensidade: float = 1.0
+@export_range(0.02, 0.6, 0.01) var pecas_caindo_opacidade: float = 0.14
+
+@export_group("Recorde na tela inicial")
+@export var recorde_ativo: bool = true
+
+@export_group("Frases rotativas")
+@export var frases_ativas: bool = true
+@export_range(2.0, 15.0, 0.5, "suffix:s") var frases_intervalo: float = 4.0
+## a primeira deve ser igual ao subtítulo do .tscn
+@export var frases: Array[String] = [
+	"Encaixe. Pontue. Enterre.", "Monte sua build de relíquias.",
+	"Escolha um personagem e use sua ultimate.", "Até onde você chega no Modo Infinito?",
+]
+
+@export_group("Música do menu")
+@export var musica_ativa: bool = true
+@export_range(-40.0, 0.0, 0.5, "suffix:dB") var volume_musica_db: float = -8.0
+
 @onready var tela_controles: Control = $TelaControles
 @onready var tela_configuracoes: Control = $TelaConfiguracoes
 @onready var tela_tutorial: Control = $TelaTutorial
@@ -89,6 +123,11 @@ var _brasas: CPUParticles2D
 var _flash: ColorRect
 var _tween_flash: Tween
 var _proximo_relampago: float = 0.0
+var _camada_pecas: Control
+var _pecas_caindo: Array[Dictionary] = []
+var _recorde: Label
+var _tempo_frase: float = 0.0
+var _indice_frase: int = 0
 
 
 func _ready() -> void:
@@ -113,6 +152,8 @@ func _f(local: float) -> float:
 # música em loop no bus "Musica" (respeita o slider de volume das configurações).
 # O player é filho do menu: ao trocar de cena ele some junto e a música para sozinha.
 func _tocar_musica_do_menu() -> void:
+	if not musica_ativa or musica_do_menu == null:
+		return
 	var stream: AudioStream = musica_do_menu.duplicate()
 	if stream is AudioStreamMP3:
 		stream.loop = true
@@ -123,7 +164,7 @@ func _tocar_musica_do_menu() -> void:
 	player.volume_db = -60.0
 	add_child(player)
 	player.play()
-	create_tween().tween_property(player, "volume_db", VOLUME_MUSICA_MENU_DB, 2.0)
+	create_tween().tween_property(player, "volume_db", volume_musica_db, 2.0)
 
 
 # entrada da logo e dos botões; depois disso os efeitos do chamariz assumem (_process)
@@ -146,7 +187,10 @@ func _decorar_titulo() -> void:
 	_titulo.modulate.a = 0.0
 	if chamariz_ativo:
 		_criar_efeitos()
-
+	
+	if chamariz_ativo and recorde_ativo:
+		_criar_recorde()
+	
 	var entrada := create_tween().set_parallel(true)
 	entrada.tween_property(_titulo, "position:y", _y_base, 0.9) \
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -160,6 +204,9 @@ func _decorar_titulo() -> void:
 
 	await entrada.finished
 	_entrada_concluida = true
+	
+	if _recorde != null:
+		create_tween().tween_property(_recorde, "modulate:a", 1.0, 1.0).set_delay(0.9)
 
 
 # ---------- criação dos efeitos ----------
@@ -230,6 +277,16 @@ func _criar_efeitos() -> void:
 		_flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		move_child(_flash, menu.get_index())  # atrás do menu, pra não apagar a logo
 		_agendar_relampago()
+		
+		if pecas_caindo_ativas:
+			_camada_pecas = Control.new()
+			_camada_pecas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(_camada_pecas)
+			_camada_pecas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			move_child(_camada_pecas, menu.get_index())  # atrás do menu
+			_camada_pecas.draw.connect(_desenhar_pecas_caindo)
+			for i in range(maxi(roundi(14.0 * clampf(_f(pecas_caindo_intensidade), 0.1, 3.0)), 2)):
+				_pecas_caindo.append(_nova_peca_caindo(true))
 
 
 func _posicionar_brasas() -> void:
@@ -242,8 +299,10 @@ func _posicionar_brasas() -> void:
 func _process(delta: float) -> void:
 	_tempo += delta
 	_atualizar_relampago(delta)
+	_atualizar_pecas_caindo(delta)
 	if not _entrada_concluida:
 		return
+	_atualizar_frases(delta)
 	
 	if logo_flutua_ativo:
 		_titulo.position.y = _y_base + sin(_tempo * 1.9) * 7.0 * _f(logo_flutua_intensidade)
@@ -373,3 +432,78 @@ func _editar_controles_pelo_tutorial() -> void:
 	_controles_pelo_tutorial = true
 	tela_tutorial.hide()
 	tela_controles.abrir()
+
+func _criar_recorde() -> void:
+	EstadoDaSessao.carregar_recordes()
+	_recorde = Label.new()
+	_recorde.theme_type_variation = &"SecundarioPixel"
+	_recorde.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_recorde.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_recorde.modulate.a = 0.0
+	if EstadoDaSessao.recordes.is_empty():
+		_recorde.text = "Seja o primeiro no ranking!"
+	else:
+		var melhor: Dictionary = EstadoDaSessao.recordes[0]
+		_recorde.text = "RECORDE: %s · FASE %02d · %s PTS" % [melhor["iniciais"],
+				melhor["fase"], ComponenteDinamico.formatar_numero(melhor["pontos"])]
+	$Menu.add_child(_recorde)
+	_recorde.anchor_left = 0.5
+	_recorde.anchor_right = 0.5
+	_recorde.anchor_top = 0.5
+	_recorde.anchor_bottom = 0.5
+	_recorde.offset_left = -400.0
+	_recorde.offset_right = 400.0
+	_recorde.offset_top = 440.0
+	_recorde.offset_bottom = 476.0
+
+func _nova_peca_caindo(espalhada: bool) -> Dictionary:
+	return {
+		"forma": FORMAS_QUEDA.pick_random(),
+		"lado": randf_range(22.0, 44.0),
+		"x": randf_range(0.0, size.x),
+		"y": randf_range(-100.0, size.y) if espalhada else -150.0,
+		"vel": randf_range(30.0, 85.0),
+		"rot": randf_range(0.0, TAU),
+		"vel_rot": randf_range(-0.6, 0.6),
+		"cor": CORES_QUEDA.pick_random(),
+	}
+
+
+func _atualizar_pecas_caindo(delta: float) -> void:
+	if _camada_pecas == null:
+		return
+	var f: float = _f(pecas_caindo_intensidade)
+	for i in range(_pecas_caindo.size()):
+		var p: Dictionary = _pecas_caindo[i]
+		p["y"] += p["vel"] * f * delta
+		p["rot"] += p["vel_rot"] * delta
+		if p["y"] > size.y + 150.0:
+			_pecas_caindo[i] = _nova_peca_caindo(false)
+	_camada_pecas.queue_redraw()
+
+
+func _desenhar_pecas_caindo() -> void:
+	for p in _pecas_caindo:
+		var lado: float = p["lado"]
+		var cor: Color = p["cor"]
+		cor.a = pecas_caindo_opacidade
+		_camada_pecas.draw_set_transform(Vector2(p["x"], p["y"]), p["rot"])
+		for celula: Vector2i in p["forma"]:
+			var topo := Vector2(celula) * lado - Vector2(1.5, 1.0) * lado
+			_camada_pecas.draw_rect(Rect2(topo, Vector2.ONE * lado).grow(-1.5), cor)
+	_camada_pecas.draw_set_transform(Vector2.ZERO)
+
+
+func _atualizar_frases(delta: float) -> void:
+	if not frases_ativas or frases.size() < 2:
+		return
+	_tempo_frase += delta
+	if _tempo_frase < frases_intervalo:
+		return
+	_tempo_frase = 0.0
+	_indice_frase = (_indice_frase + 1) % frases.size()
+	var subtitulo: Label = $Menu/Subtitulo
+	var tween := create_tween()
+	tween.tween_property(subtitulo, "modulate:a", 0.0, 0.3)
+	tween.tween_callback(func(): subtitulo.text = frases[_indice_frase])
+	tween.tween_property(subtitulo, "modulate:a", 1.0, 0.3)
